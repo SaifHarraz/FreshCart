@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FreshCart
 
-## Getting Started
+FreshCart is a responsive e-commerce frontend built as a learning project. Its UI follows the FreshCart Figma design and uses the Route Misr e-commerce API for product, category, subcategory, and brand data.
 
-First, run the development server:
+## Features
+
+- Responsive storefront with home, product listing, product details, search, categories, subcategories, and brands pages.
+- Search results with filtering and sorting controls.
+- Account and checkout screens, plus sign-in, sign-up, and password recovery screens.
+- Shared site header, benefits strip, and footer.
+
+> Account, checkout, and authentication screens currently provide frontend UI only. They are not connected to an authentication or checkout backend.
+
+## Tech stack
+
+- Next.js 16 (App Router) and React 19
+- TypeScript
+- Tailwind CSS 4
+- shadcn/ui components using the Base Nova style and Base UI
+- Lucide React icons
+- React Hook Form and Zod for form UI and validation
+
+## Getting started
+
+### Requirements
+
+- Node.js compatible with Next.js 16
+- npm
+
+### Install and run
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the app. The current API services use the public Route Misr API directly, so no local environment variables are required for the existing setup.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the local development server. |
+| `npm run build` | Create a production build. |
+| `npm run start` | Serve the production build locally. |
+| `npm run lint` | Run ESLint. |
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+```text
+src/
+├── app/             # App Router routes, layouts, and page composition
+├── assets/images/   # Local project images and logo
+├── components/
+│   ├── layout/      # Shared site shell
+│   └── ui/          # shadcn/ui components
+└── features/        # Feature-specific components, data, services, and types
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Routes are grouped under `src/app/(site)`:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Storefront: `/`, `/products`, `/products/[id]`, `/search`, `/categories`, `/categories/[id]/subcategories`, `/brands`, and `/brands/[id]`.
+- Account: `/cart`, `/checkout`, `/orders`, `/wishlist`, `/profile`, and `/profile/addresses`.
+- Authentication UI: `/login`, `/signup`, `/forgot-password`, `/verify-code`, and `/reset-password`.
 
-## Deploy on Vercel
+## Design and project references
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- [Figma design](https://www.figma.com/design/7GOjynvDWj2Lnbb4IKjbXK/Freshcart---E-Commerce-?node-id=12-2477)
+- [API documentation](https://documenter.getpostman.com/view/5709532/2s93JqTRWN)
+- [GitHub repository](https://github.com/SaifHarraz/FreshCart)
+- [Development deployment](https://fresh-cart-git-dev-saifharrazs-projects.vercel.app/)
+- [Main deployment](https://fresh-cart-git-main-saifharrazs-projects.vercel.app/)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Contributing
+
+Keep changes aligned with the existing design and feature boundaries. Before changing a page, inspect the relevant Figma frame and the current implementation. See [AGENTS.md](AGENTS.md) and [docs/FreshCart-Master-Context.md](docs/FreshCart-Master-Context.md) for project conventions and implementation guidance.
