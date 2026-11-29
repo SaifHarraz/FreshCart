@@ -1,0 +1,845 @@
+[{"figma-manifest":{
+  "project_name": "Freshcart  [E-Commerce]",
+  "last_modified": "2026-09-26T18:17:13Z",
+  "version": "2403569857583213816",
+  "access_verification": {
+    "account_id": "1659212075106527216",
+    "account_name": "Saif Harraz",
+    "account_email": "saifharraz6@gmail.com",
+    "status": "Authorized (Read-only via Personal Access Token)"
+  },
+  "document_stats": {
+    "pages_discovered": 2,
+    "total_top_level_frames": 69,
+    "ui_screen_frames": 51,
+    "canvas_labels": 17,
+    "foundation_frames": 1,
+    "components_in_library": 4702,
+    "component_sets": 19,
+    "component_instances": 4814,
+    "screenshots_captured": 51
+  },
+  "pages": [
+    {
+      "name": "01 Foundation",
+      "id": "54:25108",
+      "frames_count": 1
+    },
+    {
+      "name": "\ud83d\udd25 High-Fidelity",
+      "id": "12:2477",
+      "frames_count": 68
+    }
+  ],
+  "screen_inventory": [
+    {
+      "screen_name": "Home Page - Desktop",
+      "node_id": "16:4856",
+      "viewport": "Desktop",
+      "dimensions": "1920.0x6446.0",
+      "screenshot_file": "/mnt/documents/screenshots/Home_Page_-_Desktop_16_4856.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/ba0e9c65-ab7c-4f3d-998c-35543b95a099"
+    },
+    {
+      "screen_name": "Home Page - Tablet",
+      "node_id": "16:7342",
+      "viewport": "Tablet",
+      "dimensions": "1024.0x7519.0",
+      "screenshot_file": "/mnt/documents/screenshots/Home_Page_-_Tablet_16_7342.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/ef11df27-c46e-4ed5-8f5d-f504efaff2c8"
+    },
+    {
+      "screen_name": "Home Page - Mobile",
+      "node_id": "16:9742",
+      "viewport": "Mobile",
+      "dimensions": "390.0x23138.25",
+      "screenshot_file": "/mnt/documents/screenshots/Home_Page_-_Mobile_16_9742.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/ad44e6f4-343d-446c-8d14-5158559196ed"
+    },
+    {
+      "screen_name": "Product Details Page - Desktop",
+      "node_id": "24:2340",
+      "viewport": "Desktop",
+      "dimensions": "1920.0x2566.25",
+      "screenshot_file": "/mnt/documents/screenshots/Product_Details_Page_-_Desktop_24_2340.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/f4b3e9bb-a67e-4a9a-860c-fac28a8851b8"
+    },
+    {
+      "screen_name": "Product Details Page - Tablet",
+      "node_id": "24:3176",
+      "viewport": "Tablet",
+      "dimensions": "1024.0x2609.0",
+      "screenshot_file": "/mnt/documents/screenshots/Product_Details_Page_-_Tablet_24_3176.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/eb6ccccf-9ce9-4472-9612-5c8c8618188e"
+    },
+    {
+      "screen_name": "Product Details Page - Mobile",
+      "node_id": "24:3897",
+      "viewport": "Mobile",
+      "dimensions": "390.0x4749.7998046875",
+      "screenshot_file": "/mnt/documents/screenshots/Product_Details_Page_-_Mobile_24_3897.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/fa4ff59f-e6af-4871-b9bc-968d38dfd6d7"
+    },
+    {
+      "screen_name": "Sign up Page - Desktop",
+      "node_id": "24:4988",
+      "viewport": "Desktop",
+      "dimensions": "1920.0x1838.25",
+      "screenshot_file": "/mnt/documents/screenshots/Sign_up_Page_-_Desktop_24_4988.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/2bdc26c2-a046-44bb-9dd2-7d0c56cd7d87"
+    },
+    {
+      "screen_name": "Sign up Page - Tablet",
+      "node_id": "24:5437",
+      "viewport": "Tablet",
+      "dimensions": "1024.0x1881.0",
+      "screenshot_file": "/mnt/documents/screenshots/Sign_up_Page_-_Tablet_24_5437.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/7318d9d9-a187-4a8b-8656-2468afac27ae"
+    },
+    {
+      "screen_name": "Sign up Page - Mobile",
+      "node_id": "24:5849",
+      "viewport": "Mobile",
+      "dimensions": "390.0x3712.0",
+      "screenshot_file": "/mnt/documents/screenshots/Sign_up_Page_-_Mobile_24_5849.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/24fc814b-c85c-4df2-ba21-c0304d9a5c86"
+    },
+    {
+      "screen_name": "Login Page - Desktop",
+      "node_id": "24:6713",
+      "viewport": "Desktop",
+      "dimensions": "1920.0x1676.25",
+      "screenshot_file": "/mnt/documents/screenshots/Login_Page_-_Desktop_24_6713.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/1d01c741-081c-4068-9942-a0ccce4b1ba7"
+    },
+    {
+      "screen_name": "Login Page - Tablet",
+      "node_id": "24:7144",
+      "viewport": "Tablet",
+      "dimensions": "1024.0x1719.0",
+      "screenshot_file": "/mnt/documents/screenshots/Login_Page_-_Tablet_24_7144.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/f29a73e9-266f-4da8-ba3a-ddb1a9a18d9d"
+    },
+    {
+      "screen_name": "Login Page - Mobile",
+      "node_id": "24:7557",
+      "viewport": "Mobile",
+      "dimensions": "390.0x2750.0",
+      "screenshot_file": "/mnt/documents/screenshots/Login_Page_-_Mobile_24_7557.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/6982785b-d327-4a33-b36f-68bc038b944f"
+    },
+    {
+      "screen_name": "Cart Page - Desktop",
+      "node_id": "38:3164",
+      "viewport": "Desktop",
+      "dimensions": "1920.0x1895.25",
+      "screenshot_file": "/mnt/documents/screenshots/Cart_Page_-_Desktop_38_3164.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/56dfee73-ad4c-4806-92e6-ebe94cda6f04"
+    },
+    {
+      "screen_name": "Cart Page - Tablet",
+      "node_id": "38:3790",
+      "viewport": "Tablet",
+      "dimensions": "1024.0x1888.0",
+      "screenshot_file": "/mnt/documents/screenshots/Cart_Page_-_Tablet_38_3790.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/f0509aba-263e-4e1a-851f-ded1f05f0473"
+    },
+    {
+      "screen_name": "Cart Page - Mobile",
+      "node_id": "38:4391",
+      "viewport": "Mobile",
+      "dimensions": "390.0x3995.0",
+      "screenshot_file": "/mnt/documents/screenshots/Cart_Page_-_Mobile_38_4391.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/57ed67e2-7740-4005-87d2-f184d09f064e"
+    },
+    {
+      "screen_name": "Checkout Page - Desktop",
+      "node_id": "38:5629",
+      "viewport": "Desktop",
+      "dimensions": "1920.0x2275.25",
+      "screenshot_file": "/mnt/documents/screenshots/Checkout_Page_-_Desktop_38_5629.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/ec939ab2-3211-4246-917d-3cb8faf91f33"
+    },
+    {
+      "screen_name": "Checkout Page - Tablet",
+      "node_id": "38:6212",
+      "viewport": "Tablet",
+      "dimensions": "1024.0x2318.0",
+      "screenshot_file": "/mnt/documents/screenshots/Checkout_Page_-_Tablet_38_6212.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/0fd8e4eb-ed0d-4a32-b5c0-f683b46b9c22"
+    },
+    {
+      "screen_name": "Checkout Page - Mobile",
+      "node_id": "38:6777",
+      "viewport": "Mobile",
+      "dimensions": "390.0x4342.0",
+      "screenshot_file": "/mnt/documents/screenshots/Checkout_Page_-_Mobile_38_6777.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/0311a7b6-29dd-4dcd-9489-fcc04c07f412"
+    },
+    {
+      "screen_name": "Orders Page - Desktop",
+      "node_id": "38:8450",
+      "viewport": "Desktop",
+      "dimensions": "1920.0x2967.25",
+      "screenshot_file": "/mnt/documents/screenshots/Orders_Page_-_Desktop_38_8450.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/22775d12-6abc-4c50-b35e-ba00ac992f27"
+    },
+    {
+      "screen_name": "Orders Page - Tablet",
+      "node_id": "38:9230",
+      "viewport": "Tablet",
+      "dimensions": "1024.0x3010.0",
+      "screenshot_file": "/mnt/documents/screenshots/Orders_Page_-_Tablet_38_9230.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/2174293a-327c-44ff-b79a-fea28818aeac"
+    },
+    {
+      "screen_name": "Orders Page - Mobile",
+      "node_id": "38:9986",
+      "viewport": "Mobile",
+      "dimensions": "390.0x4635.75",
+      "screenshot_file": "/mnt/documents/screenshots/Orders_Page_-_Mobile_38_9986.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/e0d6dfa4-e820-47a5-b040-0536fb6e0a2e"
+    },
+    {
+      "screen_name": "Products Search page - Desktop",
+      "node_id": "38:12457",
+      "viewport": "Desktop",
+      "dimensions": "1920.0x2290.25",
+      "screenshot_file": "/mnt/documents/screenshots/Products_Search_page_-_Desktop_38_12457.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/02007e64-6778-4366-85ec-b8d1b3c1da0c"
+    },
+    {
+      "screen_name": "Products Search page - Tablet",
+      "node_id": "38:13544",
+      "viewport": "Tablet",
+      "dimensions": "1024.0x2453.0",
+      "screenshot_file": "/mnt/documents/screenshots/Products_Search_page_-_Tablet_38_13544.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/97368f83-a79a-4aa7-9af6-6d9d939492ef"
+    },
+    {
+      "screen_name": "Products Search page - Mobile",
+      "node_id": "38:14611",
+      "viewport": "Mobile",
+      "dimensions": "390.0x4997.0",
+      "screenshot_file": "/mnt/documents/screenshots/Products_Search_page_-_Mobile_38_14611.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/020c29ef-b511-46b6-a4f8-9732205ca271"
+    },
+    {
+      "screen_name": "Wishlist page - Desktop",
+      "node_id": "38:16020",
+      "viewport": "Desktop",
+      "dimensions": "1920.0x1895.25",
+      "screenshot_file": "/mnt/documents/screenshots/Wishlist_page_-_Desktop_38_16020.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/2105144d-fb8f-48f4-a39c-cb4eddd2d492"
+    },
+    {
+      "screen_name": "Wishlist page - Tablet",
+      "node_id": "38:16520",
+      "viewport": "Tablet",
+      "dimensions": "1024.0x1666.0",
+      "screenshot_file": "/mnt/documents/screenshots/Wishlist_page_-_Tablet_38_16520.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/e8a52c6e-99c7-4ab3-b6b6-901ce7f220ab"
+    },
+    {
+      "screen_name": "Wishlist page - Mobile",
+      "node_id": "38:17007",
+      "viewport": "Mobile",
+      "dimensions": "390.0x3448.0",
+      "screenshot_file": "/mnt/documents/screenshots/Wishlist_page_-_Mobile_38_17007.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/b6707d5c-9b8c-43ca-a442-baa866631c62"
+    },
+    {
+      "screen_name": "Profile page - settings | Desktop",
+      "node_id": "51:4193",
+      "viewport": "Desktop",
+      "dimensions": "1920.0x2256.25",
+      "screenshot_file": "/mnt/documents/screenshots/Profile_page_-_settings___Desktop_51_4193.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/d298ca69-f2ac-420e-b169-51f213309d7e"
+    },
+    {
+      "screen_name": "Profile page - settings | Tablet",
+      "node_id": "51:4543",
+      "viewport": "Tablet",
+      "dimensions": "1024.0x2299.0",
+      "screenshot_file": "/mnt/documents/screenshots/Profile_page_-_settings___Tablet_51_4543.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/f1c5cd3d-8bf7-42f2-a185-e74a2c0a4012"
+    },
+    {
+      "screen_name": "Profile page - settings | Mobile",
+      "node_id": "51:4883",
+      "viewport": "Mobile",
+      "dimensions": "390.0x3669.0",
+      "screenshot_file": "/mnt/documents/screenshots/Profile_page_-_settings___Mobile_51_4883.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/6afdf829-80ba-48e3-82e5-81bf67c6b8b6"
+    },
+    {
+      "screen_name": "Profile Page - Addresses | Desktop",
+      "node_id": "52:5730",
+      "viewport": "Desktop",
+      "dimensions": "1920.0x1895.25",
+      "screenshot_file": "/mnt/documents/screenshots/Profile_Page_-_Addresses___Desktop_52_5730.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/5dad2e51-47d4-4f63-b6a4-50bb2aab7bf1"
+    },
+    {
+      "screen_name": "Profile Page - Addresses | Tablet",
+      "node_id": "52:6015",
+      "viewport": "Tablet",
+      "dimensions": "1024.0x1378.0",
+      "screenshot_file": "/mnt/documents/screenshots/Profile_Page_-_Addresses___Tablet_52_6015.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/8e347839-4593-4946-9d27-193085fa20a5"
+    },
+    {
+      "screen_name": "Profile Page - Addresses | Mobile",
+      "node_id": "52:6290",
+      "viewport": "Mobile",
+      "dimensions": "390.0x2693.0",
+      "screenshot_file": "/mnt/documents/screenshots/Profile_Page_-_Addresses___Mobile_52_6290.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/fc9cf3a5-9fb6-473a-b4f3-d1554ec03cb6"
+    },
+    {
+      "screen_name": "Brands Page | Desktop",
+      "node_id": "52:7253",
+      "viewport": "Desktop",
+      "dimensions": "1920.0x3151.25",
+      "screenshot_file": "/mnt/documents/screenshots/Brands_Page___Desktop_52_7253.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/8ec0e356-7013-4b53-b192-445a9d439cef"
+    },
+    {
+      "screen_name": "Brands Page | Tablet",
+      "node_id": "52:7888",
+      "viewport": "Tablet",
+      "dimensions": "1024.0x2596.699951171875",
+      "screenshot_file": "/mnt/documents/screenshots/Brands_Page___Tablet_52_7888.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/722c0e5e-2574-448f-afbd-7fe9a5cf9f08"
+    },
+    {
+      "screen_name": "Brands Page | Mobile",
+      "node_id": "52:8513",
+      "viewport": "Mobile",
+      "dimensions": "390.0x7001.0",
+      "screenshot_file": "/mnt/documents/screenshots/Brands_Page___Mobile_52_8513.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/8febcf77-4137-4031-befa-217b74b62887"
+    },
+    {
+      "screen_name": "Categories Page | Desktop",
+      "node_id": "52:9833",
+      "viewport": "Desktop",
+      "dimensions": "1920.0x1895.25",
+      "screenshot_file": "/mnt/documents/screenshots/Categories_Page___Desktop_52_9833.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/a896b364-3afb-46d5-adb3-d0fb20eebe7d"
+    },
+    {
+      "screen_name": "Categories Page | Tablet",
+      "node_id": "52:10168",
+      "viewport": "Tablet",
+      "dimensions": "1024.0x1592.4100341796875",
+      "screenshot_file": "/mnt/documents/screenshots/Categories_Page___Tablet_52_10168.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/1c545ace-25d6-4441-a3cc-2d233a7c034a"
+    },
+    {
+      "screen_name": "Categories Page | Mobile",
+      "node_id": "52:10493",
+      "viewport": "Mobile",
+      "dimensions": "390.0x3460.0",
+      "screenshot_file": "/mnt/documents/screenshots/Categories_Page___Mobile_52_10493.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/d03611fa-0d23-4a14-8123-255442162970"
+    },
+    {
+      "screen_name": "Products Page | Desktop",
+      "node_id": "54:13500",
+      "viewport": "Desktop",
+      "dimensions": "1920.0x4515.25",
+      "screenshot_file": "/mnt/documents/screenshots/Products_Page___Desktop_54_13500.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/34dd41be-b37f-4452-abfa-691e6a862bf8"
+    },
+    {
+      "screen_name": "Products Page | Tablet",
+      "node_id": "54:15244",
+      "viewport": "Tablet",
+      "dimensions": "1024.0x4714.0",
+      "screenshot_file": "/mnt/documents/screenshots/Products_Page___Tablet_54_15244.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/159f3c96-d595-417c-9ec3-a6401418a13f"
+    },
+    {
+      "screen_name": "Products Page | Mobile",
+      "node_id": "54:16978",
+      "viewport": "Mobile",
+      "dimensions": "390.0x19025.0",
+      "screenshot_file": "/mnt/documents/screenshots/Products_Page___Mobile_54_16978.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/8d0381f5-521c-454e-bf25-13d7a42ab960"
+    },
+    {
+      "screen_name": "Forgot Password  Page | Desktop",
+      "node_id": "54:20254",
+      "viewport": "Desktop",
+      "dimensions": "1920.0x1424.25",
+      "screenshot_file": "/mnt/documents/screenshots/Forgot_Password__Page___Desktop_54_20254.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/30f6dc4a-1541-4b6d-9bbc-a9560c5a095c"
+    },
+    {
+      "screen_name": "Forgot Password  Page | Tablet",
+      "node_id": "54:20557",
+      "viewport": "Tablet",
+      "dimensions": "1024.0x1467.0",
+      "screenshot_file": "/mnt/documents/screenshots/Forgot_Password__Page___Tablet_54_20557.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/fe95b038-52b9-44e0-9c59-3941a0506457"
+    },
+    {
+      "screen_name": "Forgot Password  Page | Mobile",
+      "node_id": "54:20850",
+      "viewport": "Mobile",
+      "dimensions": "390.0x2610.0",
+      "screenshot_file": "/mnt/documents/screenshots/Forgot_Password__Page___Mobile_54_20850.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/20233ea0-cc14-4b10-8f44-f44f63eb78b4"
+    },
+    {
+      "screen_name": "Reset Verify Code | Desktop",
+      "node_id": "54:22665",
+      "viewport": "Desktop",
+      "dimensions": "1920.0x1395.25",
+      "screenshot_file": "/mnt/documents/screenshots/Reset_Verify_Code___Desktop_54_22665.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/c07306be-2963-474a-92e7-6f579a8b17a1"
+    },
+    {
+      "screen_name": "Reset Verify Code | Tablet",
+      "node_id": "54:22969",
+      "viewport": "Tablet",
+      "dimensions": "1024.0x1462.0",
+      "screenshot_file": "/mnt/documents/screenshots/Reset_Verify_Code___Tablet_54_22969.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/b0a40737-9ed8-44b2-818e-608085e66399"
+    },
+    {
+      "screen_name": "Reset Verify Code | Mobile",
+      "node_id": "54:23263",
+      "viewport": "Mobile",
+      "dimensions": "390.0x2605.0",
+      "screenshot_file": "/mnt/documents/screenshots/Reset_Verify_Code___Mobile_54_23263.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/cdce239d-5c46-4c1c-8b58-4cdadc9aee35"
+    },
+    {
+      "screen_name": "Reset Password | Desktop",
+      "node_id": "54:23995",
+      "viewport": "Desktop",
+      "dimensions": "1920.0x1399.25",
+      "screenshot_file": "/mnt/documents/screenshots/Reset_Password___Desktop_54_23995.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/7877cb6a-5b85-4b90-93a3-3506c444b37b"
+    },
+    {
+      "screen_name": "Reset Password | Tablet",
+      "node_id": "54:24303",
+      "viewport": "Tablet",
+      "dimensions": "1024.0x1466.0",
+      "screenshot_file": "/mnt/documents/screenshots/Reset_Password___Tablet_54_24303.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/09ce1e46-5827-402d-b657-22b0215b9ec0"
+    },
+    {
+      "screen_name": "Reset Password | Mobile",
+      "node_id": "54:24601",
+      "viewport": "Mobile",
+      "dimensions": "390.0x2609.0",
+      "screenshot_file": "/mnt/documents/screenshots/Reset_Password___Mobile_54_24601.png",
+      "screenshot_url": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/7bf0c5ee-d6de-47b3-be39-1686e97b9247"
+    }
+  ],
+  "extraction_status": {
+    "document_node_tree": "Full extracted (45.9 MB JSON)",
+    "auto_layout_and_spacing": "Extracted",
+    "typography_and_fonts": "Extracted (Exo 500, 600, 700)",
+    "color_palette_and_fills": "Extracted",
+    "strokes_and_radii": "Extracted",
+    "component_hierarchy": "Extracted (19 sets, 4,702 components)",
+    "screenshots": "51 High-Resolution PNGs rendered and saved to /mnt/documents/screenshots/",
+    "variables_api": "Unavailable (403 Forbidden - requires Figma Enterprise/Organization seat)"
+  }
+}}
+,{"component-inventory":{
+  "summary": {
+    "component_sets_count": 19,
+    "total_components_count": 4702,
+    "total_instances_in_canvas": 4814
+  },
+  "component_sets": [
+    {
+      "id": "16:3650",
+      "name": "Component 1",
+      "key": "1c407c55600bb2419a5eaec8b37d0c8ceac3b379",
+      "variants_count": 1195
+    },
+    {
+      "id": "19:1332",
+      "name": "command",
+      "key": "4d2ef6538ae6376c6292d50a00826eb8e693487a",
+      "variants_count": 1
+    },
+    {
+      "id": "24:2089",
+      "name": "Component 1",
+      "key": "e77e9334685def6086738a98e860323984ce57a0",
+      "variants_count": 247
+    },
+    {
+      "id": "24:4877",
+      "name": "Component 1",
+      "key": "a638aebd3976d7be01b096425a1eac3a7de41d68",
+      "variants_count": 102
+    },
+    {
+      "id": "24:6605",
+      "name": "Component 1",
+      "key": "f553dfafb538273d39b464f4da411d8c1e1ec01d",
+      "variants_count": 99
+    },
+    {
+      "id": "38:3012",
+      "name": "Component 1",
+      "key": "721d6b7b5b69aa82f3ad2e5f6b74dc0abdb60dd4",
+      "variants_count": 141
+    },
+    {
+      "id": "38:5480",
+      "name": "Component 1",
+      "key": "2468410a19ae15ddf048d2cceb07f73d1e1f9f95",
+      "variants_count": 145
+    },
+    {
+      "id": "38:8181",
+      "name": "Component 1",
+      "key": "c96b82deccdf19e1dcc007680863c917f7ee2b0c",
+      "variants_count": 259
+    },
+    {
+      "id": "38:8444",
+      "name": "Component 2",
+      "key": "db33e99b34ab3d2ad10e3f002e6c6e1f329f0f6e",
+      "variants_count": 3
+    },
+    {
+      "id": "38:12037",
+      "name": "Component 1",
+      "key": "dfc775c13bfeb80ccff6a5f64029c4c5169a1572",
+      "variants_count": 416
+    },
+    {
+      "id": "38:15907",
+      "name": "Component 1",
+      "key": "dd38551c9728322f8f91d414fd69241352b0422b",
+      "variants_count": 102
+    },
+    {
+      "id": "51:3856",
+      "name": "Component 1",
+      "key": "68bcd1aa4f91492828fb6ebda3195353f9d45522",
+      "variants_count": 112
+    },
+    {
+      "id": "52:5486",
+      "name": "Component 1",
+      "key": "83b2d897c379580743d08c70d626a75cec055d91",
+      "variants_count": 109
+    },
+    {
+      "id": "52:6828",
+      "name": "Component 1",
+      "key": "9362446c6c43bd05e96aa590fd2168193edb21c0",
+      "variants_count": 197
+    },
+    {
+      "id": "52:9596",
+      "name": "Component 1",
+      "key": "4b97c1e58c42ffc551b04664c875d5a63c424320",
+      "variants_count": 107
+    },
+    {
+      "id": "54:11071",
+      "name": "Component 1",
+      "key": "307c1c3b5be9db84c51a05cc20ad86b5be7a0142",
+      "variants_count": 1157
+    },
+    {
+      "id": "54:20018",
+      "name": "Component 1",
+      "key": "c2b695b7c3def3a5fbf9f39c5b2937589a216937",
+      "variants_count": 101
+    },
+    {
+      "id": "54:21346",
+      "name": "Component 1",
+      "key": "fa131886dafc6e6dadf7bc954391313b2e690b6c",
+      "variants_count": 101
+    },
+    {
+      "id": "54:23760",
+      "name": "Component 1",
+      "key": "b7261c059c59d9cd8a8f99c1db267939e24fc874",
+      "variants_count": 107
+    }
+  ],
+  "patterns_and_reusable_sections": [
+    {
+      "name": "Announcement & Utility Top Bar",
+      "selector": "div.hidden",
+      "height_px": 41.0,
+      "content": [
+        "Left: Promotional highlight (e.g., 'Free Shipping on Orders 500 EGP')",
+        "Center: Value badge (e.g., 'New Arrivals Daily')",
+        "Right: Contact phone (+1 800 123-4567), support email (support@freshcart.com), User Profile dropdown / Sign Out"
+      ]
+    },
+    {
+      "name": "Header & Main Navigation",
+      "selector": "header.sticky / Slider",
+      "height_px": 72.0,
+      "content": [
+        "FreshCart Logo (Green grocery bag / cart wordmark)",
+        "Global Search Input ('Search for products, brands and more...') with search icon",
+        "Navigation links: Home, Shop, Categories, Brands, Support",
+        "Action icons: Wishlist (with counter badge), Cart (with count and total EGP), Account avatar"
+      ]
+    },
+    {
+      "name": "Feature Trust Bar",
+      "selector": "div.bg-primary-50 / section.py-8",
+      "height_px": 98.0,
+      "background": "#F0FDF4 or #DCFCE7",
+      "items": [
+        {
+          "title": "Free Shipping",
+          "subtitle": "On orders over 500 EGP",
+          "icon": "truck"
+        },
+        {
+          "title": "Easy Returns",
+          "subtitle": "14-day return policy",
+          "icon": "rotate-ccw"
+        },
+        {
+          "title": "Secure Payment",
+          "subtitle": "100% secure checkout",
+          "icon": "shield-check"
+        },
+        {
+          "title": "24/7 Support",
+          "subtitle": "Dedicated support team",
+          "icon": "headphones"
+        }
+      ]
+    },
+    {
+      "name": "Product Card",
+      "dimensions_desktop_px": {
+        "width": 288,
+        "height": 412
+      },
+      "elements": [
+        "Product Image thumbnail with hover zoom",
+        "Category tag / pill (12px, muted)",
+        "Wishlist toggle button (heart icon, top right)",
+        "Product title (14-16px, 2-line clamp)",
+        "Rating stars (#FCC800) + review count in parentheses",
+        "Price in EGP (bold, green/black)",
+        "Add to Cart button (Primary green #16A34A, rounded-md, with cart icon)"
+      ]
+    },
+    {
+      "name": "Footer",
+      "selector": "footer#footer",
+      "height_px": 484.25,
+      "columns": [
+        "Brand Column: FreshCart description, phone, email, physical address",
+        "Shop Column: All Products, Categories, Brands, Deals",
+        "Customer Service Column: Orders, Track Order, FAQ, Contact Us",
+        "Payment & Security: Payment partner badges, copyright notice 2026"
+      ]
+    }
+  ]
+}}
+,{"design-tokens":{
+  "metadata": {
+    "file_name": "Freshcart  [E-Commerce]",
+    "last_modified": "2026-09-26T18:17:13Z",
+    "source": "Figma REST API extraction",
+    "currency": "EGP",
+    "primary_font": "Exo, sans-serif"
+  },
+  "breakpoints": {
+    "desktop": {
+      "width": 1920,
+      "container": 1536,
+      "columns": 12
+    },
+    "tablet": {
+      "width": 1024,
+      "container": 960,
+      "columns": 8
+    },
+    "mobile": {
+      "width": 390,
+      "container": 358,
+      "columns": 4
+    }
+  },
+  "colors": {
+    "brand": {
+      "primary": {
+        "hex": "#16A34A",
+        "rgb": "rgb(22, 163, 74)",
+        "role": "Primary CTA, active states, brand badges, pricing highlights"
+      },
+      "primary_light": {
+        "hex": "#DCFCE7",
+        "rgb": "rgb(220, 252, 231)",
+        "role": "Tag background, subtle alert background"
+      },
+      "primary_dark": {
+        "hex": "#15803D",
+        "rgb": "rgb(21, 128, 61)",
+        "role": "Hover state for primary buttons"
+      }
+    },
+    "semantic": {
+      "warning_star": {
+        "hex": "#FCC800",
+        "rgb": "rgb(252, 200, 0)",
+        "role": "Star rating icons and reviews"
+      },
+      "danger_discount": {
+        "hex": "#FB2C36",
+        "rgb": "rgb(251, 44, 54)",
+        "role": "Discount badge, deal timer, delete/remove buttons"
+      },
+      "accent_purple": {
+        "hex": "#7F22FE",
+        "rgb": "rgb(127, 34, 254)",
+        "role": "Accent promotional badge / special tag"
+      }
+    },
+    "neutrals": {
+      "text_primary": {
+        "hex": "#101828",
+        "rgb": "rgb(16, 24, 40)",
+        "role": "Main headings, high-emphasis text"
+      },
+      "text_secondary": {
+        "hex": "#1E2939",
+        "rgb": "rgb(30, 41, 57)",
+        "role": "Body copy, section titles"
+      },
+      "text_body": {
+        "hex": "#4A5565",
+        "rgb": "rgb(74, 85, 101)",
+        "role": "Secondary description copy"
+      },
+      "text_muted": {
+        "hex": "#6A7282",
+        "rgb": "rgb(106, 114, 130)",
+        "role": "Subtext, breadcrumbs, icons"
+      },
+      "text_placeholder": {
+        "hex": "#99A1AF",
+        "rgb": "rgb(153, 161, 175)",
+        "role": "Input placeholder text, disabled states"
+      },
+      "border_light": {
+        "hex": "#E5E7EB",
+        "rgb": "rgb(229, 231, 235)",
+        "role": "Card borders, table dividers, inputs"
+      },
+      "border_subtle": {
+        "hex": "#F3F4F6",
+        "rgb": "rgb(243, 244, 246)",
+        "role": "Soft dividers"
+      },
+      "bg_page": {
+        "hex": "#F9FAFB",
+        "rgb": "rgb(249, 250, 251)",
+        "role": "Page background (slate/neutral tint)"
+      },
+      "bg_white": {
+        "hex": "#FFFFFF",
+        "rgb": "rgb(255, 255, 255)",
+        "role": "Card surface, modal, inputs, header"
+      }
+    }
+  },
+  "typography": {
+    "font_family": "Exo, system-ui, -apple-system, sans-serif",
+    "styles": [
+      {
+        "name": "display-hero",
+        "font_size_px": 30.0,
+        "line_height_px": 36.0,
+        "font_weight": 700,
+        "usage": "Main hero banner headline, major section headings"
+      },
+      {
+        "name": "heading-lg",
+        "font_size_px": 24.0,
+        "line_height_px": 32.0,
+        "font_weight": 700,
+        "usage": "Product title on detail page, cart/checkout headings"
+      },
+      {
+        "name": "heading-md",
+        "font_size_px": 18.0,
+        "line_height_px": 28.0,
+        "font_weight": 700,
+        "usage": "Section headers ('Featured Products', 'Deal of the Day')"
+      },
+      {
+        "name": "heading-sm",
+        "font_size_px": 16.0,
+        "line_height_px": 24.0,
+        "font_weight": 600,
+        "usage": "Product card titles, subheadings, modal titles"
+      },
+      {
+        "name": "body-default",
+        "font_size_px": 14.0,
+        "line_height_px": 20.0,
+        "font_weight": 500,
+        "usage": "Default body text, form labels, navigation links, buttons"
+      },
+      {
+        "name": "body-bold",
+        "font_size_px": 14.0,
+        "line_height_px": 20.0,
+        "font_weight": 600,
+        "usage": "Key numbers, prices, bold list items"
+      },
+      {
+        "name": "caption",
+        "font_size_px": 12.0,
+        "line_height_px": 16.0,
+        "font_weight": 500,
+        "usage": "Category pill, product rating count, badges, timestamps"
+      }
+    ]
+  },
+  "border_radius": {
+    "none": "0px",
+    "xs": "4px",
+    "sm": "6px",
+    "md": "8px",
+    "lg": "12px",
+    "xl": "16px",
+    "2xl": "24px",
+    "full": "9999px"
+  },
+  "spacing_scale_px": [
+    2,
+    4,
+    6,
+    8,
+    12,
+    16,
+    20,
+    24,
+    32,
+    40,
+    48,
+    64
+  ]
+}}
+]
+
+

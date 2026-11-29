@@ -1,0 +1,3 @@
+use these domains besides repository link to check how the components appear  
+https://fresh-cart-git-dev-saifharrazs-projects.vercel.app/
+https://fresh-cart-git-main-saifharrazs-projects.vercel.app/
