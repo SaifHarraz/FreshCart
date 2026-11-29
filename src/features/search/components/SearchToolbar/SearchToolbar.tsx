@@ -109,8 +109,8 @@ export default function SearchResultsToolbar({
 
   return (
     <>
-      <div className="flex flex-col gap-3 border-b border-[#E5E7EB] pb-5">
-       <div className="grid grid-cols-1 gap-3 border-b border-[#E5E7EB] pb-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+      <div className="flex flex-col gap-3 pb-5">
+       <div className="grid grid-cols-1 gap-3  border-b border-[#E5E7EB]  pb-7 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
   {/* Filters and Clear Search */}
   <div className="flex min-w-0 flex-wrap items-center gap-2">
     <Button
