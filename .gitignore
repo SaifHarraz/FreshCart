@@ -39,20 +39,3 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-
-# AI / agent tooling and skill bundles
-/.agents/
-/.claude/
-/.commandcode/
-/.codex/
-/.windsurf/
-/AGENTS.md
-/skills-lock.json
-
-# Project context and agent handoff notes
-/docs/CURRENT_HANDOFF.md
-/docs/FreshCart-Master-Context.md
-/docs/PROJECT_CONTEXT.md
-/docs/PROJECT-AGENT-INSTRUCTIONS.md
-/docs/PROJECT-LINKS.md
-/docs/START-HERE.md
