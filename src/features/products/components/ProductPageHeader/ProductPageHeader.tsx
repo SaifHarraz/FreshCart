@@ -4,8 +4,8 @@ import { ShoppingBasket } from "lucide-react";
 
 export default function ProductPageHeader() {
   return (
-<section className="h-[212px] bg-gradient-to-br from-[#00A63E] via-[#00C875] to-[#00D492] md:h-[224px]">
-        <div className="mx-auto h-full max-w-[1536px] px-4">
+<section className="h-53 bg-gradient-to-br from-green-600 via-[#00C875] to-emerald-400 md:h-56">
+        <div className="mx-auto h-full max-w-screen-2xl px-4">
         <nav
           aria-label="Breadcrumb"
          className="flex items-center gap-2 pt-10 text-sm text-white md:pt-14"

@@ -122,6 +122,14 @@
   --radius: 0.625rem;
 }
 
+@utility fc-content-container {
+  @apply mx-auto w-full max-w-screen-2xl px-4;
+}
+
+@utility fc-browse-card {
+  @apply rounded-2xl border border-gray-100 bg-white hover:border-[#16A34A];
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -136,46 +144,36 @@
   }
 }
 
-/* Custom page scrollbar */
+/* Slim, subtle scrollbar across the application */
 html {
-  scrollbar-width: auto;
-  scrollbar-color: #bdbdbd #292929;
+  scrollbar-width: thin;
+  scrollbar-color: #22c55e99 transparent;
 }
 
 /* Chrome, Edge, Safari */
 html::-webkit-scrollbar {
-  width: 12px;
+  width: 8px;
+  height: 8px;
 }
 
 html::-webkit-scrollbar-track {
-  background: #292929;
+  background: transparent;
 }
 
 html::-webkit-scrollbar-thumb {
-  background: #bdbdbd;
-  border: 2px solid #292929;
+  background: #22c55e99;
+  border: 2px solid transparent;
   border-radius: 10px;
+  background-clip: content-box;
 }
 
 html::-webkit-scrollbar-thumb:hover {
-  background: #d0d0d0;
+  background: #16a34a;
+  background-clip: content-box;
 }
 
-/* Scrollbar arrow buttons */
 html::-webkit-scrollbar-button {
-  display: block;
-  height: 16px;
-  background-color: #292929;
-  background-repeat: no-repeat;
-  background-position: center;
-}
-
-html::-webkit-scrollbar-button:vertical:decrement {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath fill='%23bdbdbd' d='M5 2 9 8H1z'/%3E%3C/svg%3E");
-}
-
-html::-webkit-scrollbar-button:vertical:increment {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath fill='%23bdbdbd' d='M1 2h8L5 8z'/%3E%3C/svg%3E");
+  display: none;
 }
 /* Pagination container */
 .home-slider .swiper-pagination {

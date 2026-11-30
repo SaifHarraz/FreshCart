@@ -65,20 +65,20 @@ export default function ProductInfo({ product }: ProductInfoProps) {
   };
 
   return (
-    <section className="flex h-fit flex-col rounded-xl bg-white p-6 shadow-sm md:min-h-[776px]">
+    <section className="flex h-fit flex-col rounded-xl bg-white p-6 shadow-sm md:min-h-194">
       {/* Category and Brand */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="rounded-full bg-[#F0FDF4] px-3 py-1.5 text-xs font-medium text-[#15803D]">
+        <span className="rounded-full bg-green-50 px-3 py-1.5 text-xs font-medium text-[#15803D]">
           {product.category.name}
         </span>
 
-        <span className="rounded-full bg-[#F3F4F6] px-3 py-1.5 text-xs font-medium text-[#364153]">
+        <span className="rounded-full bg-gray-100 px-3 py-1.5 text-xs font-medium text-gray-700">
           {product.brand.name}
         </span>
       </div>
 
       {/* Title */}
-      <h1 className="mt-4 text-2xl leading-9 font-bold text-[#101828] md:text-[30px]">
+      <h1 className="mt-4 text-2xl leading-9 font-bold text-gray-900 md:text-3xl">
         {product.title}
       </h1>
 
@@ -93,13 +93,13 @@ export default function ProductInfo({ product }: ProductInfoProps) {
                   className={`size-4 ${
                     index < Math.round(rating)
                       ? "text-[#FACC15]"
-                      : "text-[#E5E7EB]"
+                      : "text-gray-200"
                   }`}
                 />
               ))}
             </div>
 
-            <span className="text-sm text-[#4A5565]">
+            <span className="text-sm text-gray-600">
               {rating.toFixed(1)} ({product.ratingsQuantity} reviews)
             </span>
           </>
@@ -110,7 +110,7 @@ export default function ProductInfo({ product }: ProductInfoProps) {
 
       {/* Price */}
       <div className="mt-5 flex flex-wrap items-center gap-3">
-        <span className="text-[30px] leading-9 font-bold text-[#101828]">
+        <span className="text-3xl leading-9 font-bold text-gray-900">
           {unitPrice} EGP
         </span>
 
@@ -126,13 +126,13 @@ export default function ProductInfo({ product }: ProductInfoProps) {
         <span
           className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium ${
             isInStock
-              ? "bg-[#F0FDF4] text-[#008236]"
+              ? "bg-green-50 text-green-700"
               : "bg-red-50 text-red-600"
           }`}
         >
           <span
             className={`size-2 rounded-full ${
-              isInStock ? "bg-[#00C950]" : "bg-red-500"
+              isInStock ? "bg-green-500" : "bg-red-500"
             }`}
           />
           {isInStock ? "In Stock" : "Out of Stock"}
@@ -140,18 +140,18 @@ export default function ProductInfo({ product }: ProductInfoProps) {
       </div>
 
       {/* Description and Quantity */}
-      <div className="mt-6 border-t border-[#F3F4F6] pt-5">
-        <p className="text-base leading-[26px] text-[#4A5565]">
+      <div className="mt-6 border-t border-gray-100 pt-5">
+        <p className="text-base leading-6.5 text-gray-600">
           {product.description}
         </p>
 
         <div className="mt-6">
-          <label className="text-sm font-medium text-[#364153]">
+          <label className="text-sm font-medium text-gray-700">
             Quantity
           </label>
 
           <div className="mt-2 flex flex-wrap items-center gap-4">
-            <div className="flex h-12 items-center overflow-hidden rounded-lg border-2 border-[#E5E7EB]">
+            <div className="flex h-12 items-center overflow-hidden rounded-lg border-2 border-gray-200">
               <Button
                 type="button"
                 variant="ghost"
@@ -164,7 +164,7 @@ export default function ProductInfo({ product }: ProductInfoProps) {
                 <Minus className="size-4" />
               </Button>
 
-              <span className="min-w-16 text-center text-lg font-medium text-[#364153]">
+              <span className="min-w-16 text-center text-lg font-medium text-gray-700">
                 {quantity}
               </span>
 
@@ -181,7 +181,7 @@ export default function ProductInfo({ product }: ProductInfoProps) {
               </Button>
             </div>
 
-            <span className="text-sm text-[#6A7282]">
+            <span className="text-sm text-gray-500">
               {product.quantity} available
             </span>
           </div>
@@ -189,8 +189,8 @@ export default function ProductInfo({ product }: ProductInfoProps) {
       </div>
 
       {/* Total Price */}
-      <div className="mt-5 flex items-center justify-between rounded-lg bg-[#F9FAFB] p-3">
-        <span className="text-sm font-medium text-[#6A7282]">
+      <div className="mt-5 flex items-center justify-between rounded-lg bg-gray-50 p-3">
+        <span className="text-sm font-medium text-gray-500">
           Total Price:
         </span>
 
@@ -213,7 +213,7 @@ export default function ProductInfo({ product }: ProductInfoProps) {
         <Button
           type="button"
           disabled={!isInStock}
-          className="h-12 bg-[#101828] text-sm font-semibold text-white hover:bg-[#1E2939]"
+          className="h-12 bg-gray-900 text-sm font-semibold text-white hover:bg-gray-800"
         >
           <Zap className="size-4" />
           Buy Now
@@ -225,7 +225,7 @@ export default function ProductInfo({ product }: ProductInfoProps) {
         <Button
           type="button"
           variant="outline"
-          className="h-12 flex-1 border-[#E5E7EB] text-[#364153]"
+          className="h-12 flex-1 border-gray-200 text-gray-700"
         >
           <Heart className="size-4" />
           Add to Wishlist
@@ -236,25 +236,25 @@ export default function ProductInfo({ product }: ProductInfoProps) {
           variant="outline"
           size="icon"
           aria-label="Share product"
-          className="size-12 shrink-0 border-[#E5E7EB] text-[#364153]"
+          className="size-12 shrink-0 border-gray-200 text-gray-700"
         >
           <Share2 className="size-4" />
         </Button>
       </div>
 
       {/* Benefits */}
-      <div className="mt-auto grid grid-cols-1 gap-4 border-t border-[#F3F4F6] pt-5 sm:grid-cols-3">
+      <div className="mt-auto grid grid-cols-1 gap-4 border-t border-gray-100 pt-5 sm:grid-cols-3">
         {benefits.map(({ icon: Icon, title, description }) => (
           <div key={title} className="flex items-center gap-3">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#DCFCE7] text-[#16A34A]">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-green-100 text-[#16A34A]">
               <Icon className="size-5" />
             </span>
 
             <div className="min-w-0">
-              <p className="text-xs font-medium text-[#364153]">
+              <p className="text-xs font-medium text-gray-700">
                 {title}
               </p>
-              <p className="text-[10px] text-[#6A7282]">
+              <p className="text-[10px] text-gray-500">
                 {description}
               </p>
             </div>

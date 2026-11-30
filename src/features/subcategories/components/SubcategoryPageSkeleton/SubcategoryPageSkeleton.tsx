@@ -5,7 +5,7 @@ export default function SubcategoryPageSkeleton() {
         {Array.from({ length: 8 }).map((_, index) => (
           <div
             key={index}
-            className="min-h-[120px] animate-pulse rounded-2xl border border-gray-100 bg-gray-200"
+            className="min-h-30 animate-pulse rounded-2xl border border-gray-100 bg-gray-200"
           />
         ))}
       </div>

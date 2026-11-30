@@ -10,7 +10,7 @@ export default function BrandPageHeader() {
           "linear-gradient(172.875deg, #7f22fe 0%, #8e51ff 50%, #c27aff 100%)",
       }}
     >
-      <div className="mx-auto flex w-full max-w-[1536px] flex-col gap-6 px-4 py-12 md:py-16">
+      <div className="mx-auto flex w-full max-w-screen-2xl flex-col gap-6 px-4 py-12 md:py-16">
         <nav
           aria-label="Breadcrumb"
           className="flex items-center gap-2 text-sm font-medium"
@@ -33,7 +33,7 @@ export default function BrandPageHeader() {
           </div>
 
           <div className="flex flex-col">
-            <h1 className="text-[30px] leading-9 font-bold tracking-[-0.75px] md:text-4xl md:leading-10 md:tracking-[-0.9px]">
+            <h1 className="text-3xl leading-9 font-bold tracking-tight md:text-4xl md:leading-10 md:tracking-tight">
               Top Brands
             </h1>
 

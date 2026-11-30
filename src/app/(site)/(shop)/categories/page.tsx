@@ -8,7 +8,7 @@ export default async function CategoriesPage() {
   return (
     <>
       <CategoryPageHeader />
-      <main className="mx-auto min-h-[600px] w-full max-w-[1536px] px-4 py-6 md:py-9">
+      <main className="mx-auto min-h-150 w-full max-w-screen-2xl px-4 py-6 md:py-9">
   <CategoryGrid categories={categories} />
 </main>
     </>

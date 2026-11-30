@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Exo, Geist_Mono, Noto_Sans_Arabic } from "next/font/google";
 
 import "./globals.css";
+import { Toaster } from "@/components/ui/toast";
 
 const exo = Exo({
   variable: "--font-exo",
@@ -37,7 +38,7 @@ export default function RootLayout({
     >
       <body className="flex min-h-full flex-col">
         {children}
-        
+        <Toaster />
       </body>
     </html>
   );

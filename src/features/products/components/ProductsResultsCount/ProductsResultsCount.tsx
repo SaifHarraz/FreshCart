@@ -4,7 +4,7 @@ export default function ProductsResultsCount({
   total,
 }: ProductsResultsCountProps) {
   return (
-    <p className="text-sm leading-5 text-[#6A7282]">
+    <p className="text-sm leading-5 text-gray-500">
       Showing {total} products
     </p>
   );

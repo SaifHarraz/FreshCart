@@ -12,11 +12,7 @@ import {
   parseSearchParams,
 } from "@/features/search/utils/parse-search-params";
 
-import type { SearchPageSearchParams } from "@/features/search/types/search-page.types";
-
-interface SearchPageContentProps {
-  searchParams: Promise<SearchPageSearchParams>;
-}
+import type { SearchPageContentProps } from "@/features/search/types/search-page.types";
 
 export default async function SearchPageContent({
   searchParams,
@@ -64,7 +60,7 @@ export default async function SearchPageContent({
         categoryName={categoryName}
       />
 
-      <section className="mx-auto w-full max-w-[1536px] px-4 py-8 md:py-10">
+      <section className="mx-auto w-full max-w-screen-2xl px-4 py-8 md:py-10">
         <SearchResultsToolbar
           keyword={keyword}
           sort={sort}
@@ -90,12 +86,12 @@ export default async function SearchPageContent({
               </div>
             </>
           ) : (
-            <div className="flex min-h-[300px] flex-col items-center justify-center text-center">
-              <h2 className="text-xl font-semibold text-[#1E2939]">
+            <div className="flex min-h-75 flex-col items-center justify-center text-center">
+              <h2 className="text-xl font-semibold text-gray-800">
                 No products found
               </h2>
 
-              <p className="mt-2 text-sm text-[#6A7282]">
+              <p className="mt-2 text-sm text-gray-500">
                 Try adjusting your search or filters.
               </p>
             </div>

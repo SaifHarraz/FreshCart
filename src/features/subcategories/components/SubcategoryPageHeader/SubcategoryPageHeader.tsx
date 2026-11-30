@@ -4,8 +4,8 @@ import { Layers3 } from "lucide-react";
 
 export default function SubcategoryPageHeader() {
   return (
-    <section className="h-[228px] bg-gradient-to-r from-[#00A63E] via-[#00C875] to-[#00D492] md:h-[240px] lg:h-[180px]">
-      <div className="mx-auto h-full max-w-[1536px] px-4">
+    <section className="h-57 bg-gradient-to-r from-green-600 via-[#00C875] to-emerald-400 md:h-60 lg:h-45">
+      <div className="mx-auto h-full max-w-screen-2xl px-4">
         <nav
           aria-label="Breadcrumb"
           className="flex items-center gap-2 pt-12 text-xs text-white md:pt-16 lg:pt-10"

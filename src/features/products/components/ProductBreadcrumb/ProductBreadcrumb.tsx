@@ -19,7 +19,7 @@ export default function ProductBreadcrumb({
   return (
     <nav
       aria-label="Breadcrumb"
-      className="flex flex-wrap items-center gap-2 text-xs text-[#6A7282]"
+      className="flex flex-wrap items-center gap-2 text-xs text-gray-500"
     >
       <Link href="/" className="transition-colors hover:text-[#16A34A]">
         Home
@@ -32,7 +32,7 @@ export default function ProductBreadcrumb({
           <span
             className={
               index === items.length - 2
-                ? "font-medium truncate text-[#364153]"
+                ? "font-medium truncate text-gray-700"
                 : ""
             }
           >

@@ -9,8 +9,8 @@ export default async function Page() {
     <>
       <BrandPageHeader />
 
-      <section className="min-h-[1200px] bg-[#f9fafb]/50 py-6 md:py-10">
-        <div className="mx-auto w-full max-w-[1536px] px-4">
+      <section className="min-h-300 bg-gray-50/50 py-6 md:py-10">
+        <div className="fc-content-container">
           <BrandGrid brands={brands} />
         </div>
       </section>

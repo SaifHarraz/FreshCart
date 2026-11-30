@@ -7,7 +7,7 @@ export default function ProductPage({
   params,
 }: ProductPageProps) {
   return (
-    <main className="mx-auto w-full max-w-[1536px] px-4 py-8">
+    <main className="mx-auto w-full max-w-screen-2xl px-4 py-8">
       <Suspense fallback={<ProductDetailsSkeleton />}>
         <ProductContent params={params} />
       </Suspense>

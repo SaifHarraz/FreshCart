@@ -22,9 +22,9 @@ export default function YouMayAlsoLike({
       {/* Section Header */}
       <div className="mb-5 flex items-center justify-between">
         <div className="flex items-center gap-2">
-         <span className="h-6 w-1.5 shrink-0 rounded-full bg-gradient-to-b from-[#00BC7D] to-[#007A55]"></span>
+         <span className="h-6 w-1.5 shrink-0 rounded-full bg-gradient-to-b from-emerald-500 to-emerald-700"></span>
 
-          <h2 className="text-lg leading-7 font-bold text-[#101828]">
+          <h2 className="text-lg leading-7 font-bold text-gray-900">
             You May Also{" "}
             <span className="text-[#16A34A]">Like</span>
           </h2>
@@ -37,7 +37,7 @@ export default function YouMayAlsoLike({
             aria-label="Previous products"
            
             onClick={() => swiper?.slidePrev()}
-            className="flex cursor-pointer size-10 items-center justify-center rounded-full bg-[#F3F4F6] text-[#4A5565] transition-colors hover:bg-[#DCFCE7] hover:text-[#16A34A] disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex cursor-pointer size-10 items-center justify-center rounded-full bg-gray-100 text-gray-600 transition-colors hover:bg-green-100 hover:text-[#16A34A] disabled:cursor-not-allowed disabled:opacity-40"
           >
             <ChevronLeft className="size-5" />
           </button>
@@ -47,7 +47,7 @@ export default function YouMayAlsoLike({
             aria-label="Next products"
            
             onClick={() => swiper?.slideNext()}
-            className="flex cursor-pointer size-10 items-center justify-center rounded-full bg-[#F3F4F6] text-[#4A5565] transition-colors hover:bg-[#DCFCE7] hover:text-[#16A34A] disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex cursor-pointer size-10 items-center justify-center rounded-full bg-gray-100 text-gray-600 transition-colors hover:bg-green-100 hover:text-[#16A34A] disabled:cursor-not-allowed disabled:opacity-40"
           >
             <ChevronRight className="size-5" />
           </button>

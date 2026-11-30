@@ -9,7 +9,6 @@ import {
 } from "lucide-react";  
 import {
   FaStar,
-  FaStarHalfStroke,
 } from "react-icons/fa6";
 
 import type { Product } from "../../types/product.types";
@@ -28,10 +27,6 @@ const rating = hasRatings
   ? Math.min(5, Math.max(0, product.ratingsAverage))
   : 0;
 
-const fullStars = Math.floor(rating);
-const partialStar = rating - fullStars;
-
-
   const hasDiscount =
     product.priceAfterDiscount != null &&
     product.priceAfterDiscount > 0 &&
@@ -44,14 +39,14 @@ const partialStar = rating - fullStars;
     : 0;
 
   return (
-<article className="group relative cursor-pointer overflow-hidden rounded-lg border border-[#E5E7EB] bg-white">
+<article className="group relative cursor-pointer overflow-hidden rounded-lg border border-gray-200 bg-white">
   <Link
   href={`/products/${product._id}`}
   aria-label={`View ${product.title} details`}
   className="absolute inset-0 z-10 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16A34A]"
 />
         {/* Product Image */}
-      <div className="relative h-[240px] bg-white">
+      <div className="relative h-60 bg-white">
         <Image
           src={product.imageCover}
           alt={product.title}
@@ -79,23 +74,23 @@ const partialStar = rating - fullStars;
               }
               className="flex size-8 items-center justify-center rounded-full bg-white shadow-sm"
             >
-              <Icon className="size-4 text-[#364153]" />
+              <Icon className="size-4 text-gray-700" />
             </button>
           ))}
         </div>
       </div>
 
       {/* Product Information */}
-      <div className="flex min-h-[152px] flex-col p-4">
+      <div className="flex min-h-38 flex-col p-4">
         {/* Category */}
         {product.subcategory?.[0]?.name && (
-          <span className="text-xs leading-4 font-medium text-[#6A7282]">
+          <span className="text-xs leading-4 font-medium text-gray-500">
             {product.subcategory[0].name}
           </span>
         )}
 
         {/* Title */}
-        <h3 title={product.title}  className="mt-1 line-clamp-2 text-base leading-6 font-medium text-[#364153]">
+        <h3 title={product.title}  className="mt-1 line-clamp-2 text-base leading-6 font-medium text-gray-700">
           {product.title}
         </h3>
 
@@ -113,7 +108,7 @@ const partialStar = rating - fullStars;
 
           return (
             <span key={index} className="relative inline-flex">
-              <FaStar className="size-4 text-[#E5E7EB]" />
+              <FaStar className="size-4 text-gray-200" />
 
               <span
                 className="absolute inset-0 overflow-hidden"
@@ -126,7 +121,7 @@ const partialStar = rating - fullStars;
         })}
       </div>
 
-      <span className="ml-2 text-xs font-medium text-[#6A7282]">
+      <span className="ml-2 text-xs font-medium text-gray-500">
         {rating.toFixed(1)} ({product.ratingsQuantity})
       </span>
     </>
@@ -147,12 +142,12 @@ const partialStar = rating - fullStars;
                   {product.priceAfterDiscount} EGP
                 </span>
 
-                <span className="text-sm text-[#6A7282] line-through">
+                <span className="text-sm text-gray-500 line-through">
                   {product.price} EGP
                 </span>
               </>
             ) : (
-              <span className="text-lg leading-7 font-bold text-[#1E2939]">
+              <span className="text-lg leading-7 font-bold text-gray-800">
                 {product.price} EGP
               </span>
             )}

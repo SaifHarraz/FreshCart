@@ -23,7 +23,7 @@ export default async function ProductsContent({
   } = await getProducts({ page: requestedPage, limit: 10 });
 
   return (
-    <main className="mx-auto w-full max-w-[1536px] px-4">
+    <main className="fc-content-container">
       <div className="pt-8">
         <ProductsResultsCount total={total} />
       </div>

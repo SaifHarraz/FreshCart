@@ -1,3 +1,6 @@
+import CartPageView from "@/features/account/components/CartPageView/CartPageView";
+import { cartItems } from "@/features/account/data/account-page.data";
+
 export default function Page() {
-  return <main></main>;
+  return <CartPageView items={cartItems} />;
 }

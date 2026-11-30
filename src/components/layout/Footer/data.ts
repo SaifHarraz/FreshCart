@@ -1,4 +1,4 @@
-import type { FooterLinkGroup, SocialLink } from "./types";
+import type { SocialLink } from "./types";
 
 export const shopLinks = [
   { label: "All Products", href: "/products" },

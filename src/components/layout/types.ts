@@ -51,7 +51,6 @@ export interface TopInfoBarProps {
 
 export interface NavbarProps {
   user?: HeaderUser | null;
-  logoSrc?: string;
   navItems?: HeaderNavItem[];
   categories?: HeaderLink[];
   cartCount?: number;

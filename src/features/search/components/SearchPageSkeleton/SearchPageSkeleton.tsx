@@ -1,7 +1,7 @@
 export default function SearchPageSkeleton() {
   return (
     <div
-      className="mx-auto w-full max-w-[1536px] animate-pulse px-4 py-8 md:py-10"
+      className="mx-auto w-full max-w-screen-2xl animate-pulse px-4 py-8 md:py-10"
       aria-busy="true"
       aria-label="Loading search results"
     >

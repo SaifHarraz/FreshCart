@@ -8,11 +8,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-
-interface SortSelectProps {
-  sort: string;
-  onSortChange: (value: string) => void;
-}
+import type { SortSelectProps } from "@/features/search/types/search-page.types";
 
 const sortOptions = [
   { label: "Recommended", value: "recommended" },

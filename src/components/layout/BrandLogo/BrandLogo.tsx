@@ -24,7 +24,7 @@ export default function BrandLogo({
         src={logo}
         alt="FreshCart"
         priority
-        className="h-auto w-[160px]"
+        className="h-auto w-40"
       />
     </Link>
   );

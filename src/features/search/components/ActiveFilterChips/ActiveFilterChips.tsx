@@ -3,17 +3,7 @@ import { X } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-
-export type ActiveFilter = {
-  id: string;
-  label: string;
-};
-
-type ActiveFilterChipsProps = {
-  filters: ActiveFilter[];
-  onRemove: (id: string) => void;
-  onClearAll: () => void;
-};
+import type { ActiveFilterChipsProps } from "@/features/search/types/search-filters.types";
 
 export default function ActiveFilterChips({
   filters,
@@ -28,14 +18,14 @@ export default function ActiveFilterChips({
         <Badge
           key={filter.id}
           variant="outline"
-          className="h-8 max-w-full gap-2 whitespace-normal break-words rounded-full border-[#D1D5DC] bg-white py-1 pr-2 pl-3 text-sm font-normal text-[#364153]">
+          className="h-8 max-w-full gap-2 whitespace-normal break-words rounded-full border-gray-300 bg-white py-1 pr-2 pl-3 text-sm font-normal text-gray-700">
           {filter.label}
 
           <button
             type="button"
             aria-label={`Remove ${filter.label} filter`}
             onClick={() => onRemove(filter.id)}
-            className="rounded-full cursor-pointer p-0.5 text-[#6A7282] transition-colors hover:bg-[#E5E7EB] hover:text-[#364153]"
+            className="rounded-full cursor-pointer p-0.5 text-gray-500 transition-colors hover:bg-gray-200 hover:text-gray-700"
           >
             <X className="size-3.5" />
           </button>

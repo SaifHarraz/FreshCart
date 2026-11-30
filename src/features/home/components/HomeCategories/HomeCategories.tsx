@@ -2,7 +2,6 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { ChevronRight } from "lucide-react";
 import { getCategories } from "@/features/categories/services/categories.service";
 import HomeSectionHeader from "../HomeSectionHeader/HomeSectionHeader";
 
@@ -11,13 +10,13 @@ export default async function HomeCategories() {
 
   return (
     <section className="px-4 py-8">
-      <div className="mx-auto max-w-[1536px]">
+      <div className="mx-auto max-w-screen-2xl">
        {/* Section Header */}
 <div className="py-8">
   <HomeSectionHeader
     title={
       <>
-        Shop By <span className="text-[#009966]">Category</span>
+        Shop By <span className="text-emerald-600">Category</span>
       </>
     }
     action={{ label: "View All Categories", href: "/categories" }}
@@ -32,7 +31,7 @@ export default async function HomeCategories() {
               href={`/categories/${category._id}`}
               className="flex flex-col items-center gap-3 rounded-lg bg-white p-4 category-card-shadow"
             >
-              <div className="relative flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#DCFCE7]">
+              <div className="relative flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-full bg-green-100">
                 <Image
                   src={category.image}
                   alt={category.name}
@@ -43,7 +42,7 @@ export default async function HomeCategories() {
                 />
               </div>
 
-              <h3 className="text-center text-base font-medium text-[#364153]">
+              <h3 className="text-center text-base font-medium text-gray-700">
                 {category.name}
               </h3>
             </Link>

@@ -2,8 +2,8 @@ import { homeBenefits } from "../../data/home-benefits.data";
 
 export default function HomeBenefits() {
   return (
-    <section className="bg-[#F9FAFB] px-4 py-8">
-      <div className="mx-auto grid max-w-[1472px] grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <section className="bg-gray-50 px-4 py-8">
+      <div className="mx-auto grid max-w-368 grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {homeBenefits.map(
           ({
             id,
@@ -29,11 +29,11 @@ export default function HomeBenefits() {
               </div>
 
               <div className="min-w-0">
-                <h3 className="text-sm leading-5 font-semibold text-[#1E2939]">
+                <h3 className="text-sm leading-5 font-semibold text-gray-800">
                   {title}
                 </h3>
 
-                <p className="text-xs leading-4 font-medium text-[#6A7282]">
+                <p className="text-xs leading-4 font-medium text-gray-500">
                   {description}
                 </p>
               </div>

@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
-  ChevronDown,
   CircleUserRound,
   Contact,
   Heart,
@@ -63,13 +63,15 @@ export default function AccountMenu({
             <div className="border-b border-gray-100 p-4">
               <div className="flex items-center gap-3">
                 {user.avatarUrl ? (
-                  <img
+                  <Image
                     src={user.avatarUrl}
                     alt=""
+                    width={40}
+                    height={40}
                     className="h-10 w-10 rounded-full object-cover"
                   />
                 ) : (
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-100">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full ">
                     <CircleUserRound className="h-6 w-6 text-primary" />
                   </div>
                 )}

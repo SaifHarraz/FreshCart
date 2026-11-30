@@ -7,7 +7,7 @@ export default async function HomeProducts() {
   const { data: products } = await getProducts();
 
   return (
-    <section className="mx-auto w-full max-w-[1536px] px-4 py-8 md:px-8">
+    <section className="mx-auto w-full max-w-screen-2xl px-4 py-8 md:px-8">
       {/* Section Header */}
       <HomeSectionHeader title="Featured Products" />
 

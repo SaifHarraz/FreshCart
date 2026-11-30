@@ -14,8 +14,8 @@ export default function CategoryListingCard({
 }: CategoryListingCardProps) {
   return (
     <Link
-      href={`/categories/${category._id}/subcategories`}
-      className="group flex min-h-[235px] flex-col rounded-2xl border border-[#F3F4F6] bg-white p-[17px] transition-colors duration-300 hover:border-[#16A34A] md:min-h-[267px] md:p-6 xl:min-h-[346px]"
+      href={`/search?category=${encodeURIComponent(category._id)}`}
+      className="fc-browse-card group flex min-h-58.75 flex-col p-4.25 transition-colors duration-300 md:min-h-66.75 md:p-6 xl:min-h-86.5"
     >
      <div className="relative aspect-square w-full overflow-hidden rounded-xl">
         <Image
@@ -34,7 +34,7 @@ export default function CategoryListingCard({
         </h3>
 
         <span className="mt-2 flex items-center gap-2 text-base leading-6 font-medium text-[#16A34A] opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-          View Subcategories
+          View Products
           <ArrowRight className="size-4" />
         </span>
       </div>

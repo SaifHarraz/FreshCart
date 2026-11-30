@@ -18,6 +18,7 @@ Verify current repository state before relying on snapshots or this handoff.
 
 ## Project links
 - Repository: https://github.com/SaifHarraz/FreshCart
+- API Documentation: https://documenter.getpostman.com/view/5709532/2s93JqTRWN
 - Figma: https://www.figma.com/design/7GOjynvDWj2Lnbb4IKjbXK/Freshcart---E-Commerce-?node-id=12-2477
 - Dev deployment: https://fresh-cart-git-dev-saifharrazs-projects.vercel.app/
 - Main deployment: https://fresh-cart-git-main-saifharrazs-projects.vercel.app/
@@ -125,3 +126,79 @@ Do not immediately edit. First:
 3. Inspect the latest implementation of the Product Search/search-filter area and relevant API query handling.
 4. Summarize what is actually implemented vs missing, reconcile it with the checkpoint, and propose the smallest next step.
 5. Wait for the user’s go-ahead before broad changes. If the next step is clearly a small explicitly requested fix, proceed.
+
+
+
+### FreshCart — Code Quality & Refactoring Rules
+
+When reviewing or refactoring existing code:
+
+1. **Preserve the UI:** Never change the Figma design, visual appearance, spacing, colors, typography, responsive behaviour, or existing interactions unless explicitly requested.
+2. **Prefer shadcn:** Before implementing a custom UI component, check whether an existing shadcn component can provide the same functionality and appearance.
+3. **Preserve the current preset:** Respect the existing Base Nova configuration and component customizations.
+4. **Organize code:** Keep types in appropriate type files, reusable pure functions in utils, constants in constants files, and feature-specific code inside its feature.
+5. **Avoid duplication:** Identify duplicated logic and repeated Tailwind patterns. Extract only when doing so improves maintainability.
+6. **Keep components focused:** Separate components, hooks, and utilities when they have distinct responsibilities.
+7. **Avoid unnecessary abstraction:** Don't create files, wrappers, hooks, or components just to follow a pattern.
+8. **Review before changing:** Explain the proposed changes and identify any possible visual or functional impact.
+9. **Verify after refactoring:** Run linting and TypeScript checks, and compare screenshots or browser behaviour against the original.
+10. **Work incrementally:** Don't refactor the entire project at once. Preserve existing functionality and review each meaningful change.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+## Global Engineering Principle: Simplicity Over Engineering
+
+Apply this principle to the entire codebase and every task, not just authentication.
+
+**Keep the code as simple as possible while meeting the actual requirements.**
+
+Before introducing any implementation, ask yourself:
+
+- Is this actually necessary?
+- Is there a simpler way to achieve the same result?
+- Am I solving a real problem or anticipating a problem that doesn't exist?
+- Does this abstraction provide meaningful value?
+- Is this logic already handled by an existing library, framework, or API?
+- Will another developer easily understand and maintain this code?
+
+### Specific rules
+
+1. Avoid unnecessary abstractions, wrappers, helpers, factories, and utility functions.
+2. Avoid creating generic solutions for functionality that is only used once.
+3. Don't create additional interfaces, types, or response transformations without a real need.
+4. Don't add defensive checks for impossible or irrelevant scenarios.
+5. Avoid excessive nesting, chaining, mapping, filtering, and object transformations when straightforward code would work.
+6. Don't duplicate functionality already provided by React, Next.js, TypeScript, Zod, React Hook Form, or existing project dependencies.
+7. Prefer straightforward, readable functions over clever or overly generic implementations.
+8. Keep state local unless multiple components genuinely need to share it.
+9. Don't introduce dependencies or architectural patterns just because they are commonly used in production applications.
+10. Don't refactor working code unnecessarily when implementing a feature.
+
+### Important distinction
+
+Simplicity does NOT mean:
+- Removing necessary error handling.
+- Sacrificing type safety.
+- Ignoring API response variations.
+- Putting everything into one file.
+- Writing unreadable one-liners.
+- Ignoring security or maintainability.
+
+The goal is the simplest implementation that correctly satisfies the requirements.
+
+**Challenge unnecessary complexity in existing code too.** 
+If you encounter an overcomplicated implementation, inspect whether it can be simplified without breaking functionality.
+
+Do not preserve complexity just because it already exists.
+
+When choosing between two solutions, prefer the simpler one unless the more complex solution provides a concrete, demonstrable benefit.
+
+Do not introduce speculative features, future-proofing, or infrastructure that the current requirements do not justify.
+Don't measure code quality by the number of abstractions, interfaces, utility functions, or architectural layers. Measure it by correctness, readability, maintainability, and whether it solves the actual problem with minimal complexity.
+<!-- END:nextjs-agent-rules -->

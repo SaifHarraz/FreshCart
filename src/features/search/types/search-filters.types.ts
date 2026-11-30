@@ -11,6 +11,17 @@ export type SearchFilters = {
   brand: string;
 };
 
+export type ActiveFilter = {
+  id: string;
+  label: string;
+};
+
+export type ActiveFilterChipsProps = {
+  filters: ActiveFilter[];
+  onRemove: (id: string) => void;
+  onClearAll: () => void;
+};
+
 export type SearchFiltersDrawerProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;

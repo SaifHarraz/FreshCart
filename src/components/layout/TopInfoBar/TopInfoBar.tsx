@@ -16,7 +16,7 @@ export default function TopInfoBar({ user, onLogout }: TopInfoBarProps) {
             email={topInfoBarData.email}
           />
 
-          <span aria-hidden="true" className="h-4 w-px bg-[#E5E7EB]" />
+          <span aria-hidden="true" className="h-4 w-px bg-gray-200" />
 
           <AccountLinks user={user} onSignOut={onLogout} />
         </div>

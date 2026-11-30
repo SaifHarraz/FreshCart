@@ -15,7 +15,7 @@ export default function SiteHeader(props: NavbarProps) {
 
       <Suspense
         fallback={
-          <div className="h-16 bg-white shadow-sm lg:h-[72px]" />
+          <div className="h-16 bg-white shadow-sm lg:h-18" />
         }
       >
         <Navbar {...props} />

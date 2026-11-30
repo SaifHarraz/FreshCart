@@ -3,7 +3,7 @@ export default function ProductsSkeleton() {
     <main
       aria-busy="true"
       aria-label="Loading products"
-      className="mx-auto w-full max-w-[1536px] px-4"
+      className="fc-content-container"
     >
       {/* Results count */}
       <div className="pt-8">
@@ -18,10 +18,10 @@ export default function ProductsSkeleton() {
             className="overflow-hidden rounded-lg border border-gray-200"
           >
             {/* Image */}
-            <div className="h-[240px] animate-pulse bg-gray-200" />
+            <div className="h-60 animate-pulse bg-gray-200" />
 
             {/* Product information */}
-            <div className="flex min-h-[152px] flex-col gap-3 p-4">
+            <div className="flex min-h-38 flex-col gap-3 p-4">
               <div className="h-3 w-20 animate-pulse rounded bg-gray-200" />
               <div className="h-5 w-full animate-pulse rounded bg-gray-200" />
               <div className="h-4 w-28 animate-pulse rounded bg-gray-200" />

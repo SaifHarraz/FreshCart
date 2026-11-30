@@ -48,7 +48,7 @@ export default function ProductGallery({ product }: ProductGalleryProps) {
   return (
     <section className="h-fit rounded-xl bg-white p-4 shadow-sm">
       {/* Main Image */}
-      <div className="relative aspect-[344/469] w-full overflow-hidden rounded-lg bg-white">
+      <div className="relative aspect-344/469 w-full overflow-hidden rounded-lg bg-white">
         <Image
           src={selectedImage}
           alt={product.title}
@@ -69,14 +69,14 @@ export default function ProductGallery({ product }: ProductGalleryProps) {
         }}
         className="mt-3 w-full"
       >
-        <CarouselContent className="h-[143px] -ml-0 gap-0.5">
+        <CarouselContent className="h-35.75 -ml-0 gap-0.5">
           {images.map((image, index) => {
             const isSelected = selectedIndex === index;
 
             return (
               <CarouselItem
                 key={image}
-                className="h-[133px] basis-[81px] pl-0 md:basis-[100px]"
+                className="h-33.25 basis-20.25 pl-0 md:basis-25"
               >
                 <Button
                   type="button"
@@ -86,11 +86,11 @@ export default function ProductGallery({ product }: ProductGalleryProps) {
                   onClick={() => handleThumbnailClick(index)}
                   className={`relative h-full w-full rounded-none border-4 p-0 hover:bg-transparent ${
                     isSelected
-                      ? "border-[#6A7282]"
+                      ? "border-gray-500"
                       : "border-transparent"
                   }`}
                 >
-                  <span className="relative block aspect-[92/125] w-full">
+                  <span className="relative block aspect-92/125 w-full">
                     <Image
                       src={image}
                       alt={`${product.title} - image ${index + 1}`}

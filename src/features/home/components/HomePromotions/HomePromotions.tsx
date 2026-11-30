@@ -13,7 +13,7 @@ const promotions = [
     href: "/products",
     gradient:
       "bg-[linear-gradient(147.34deg,#00BC7D_0%,#007A55_100%)]",
-    buttonText: "text-[#009966]",
+    buttonText: "text-emerald-600",
   },
   {
     badge: "✨ New Arrivals",
@@ -32,33 +32,33 @@ const promotions = [
 
 export default function HomePromotions() {
   return (
-    <section className="mx-auto my-8 w-[calc(100%-32px)] max-w-[1472px] md:w-[calc(100%-64px)]">
+    <section className="mx-auto my-8 w-[calc(100%-32px)] max-w-368 md:w-[calc(100%-64px)]">
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {promotions.map((promotion) => (
           <div
             key={promotion.code}
-            className={`relative min-h-[320px] overflow-hidden rounded-2xl p-8 md:min-h-[300px] ${promotion.gradient}`}
+            className={`relative min-h-[320px] overflow-hidden rounded-2xl p-8 md:min-h-75 ${promotion.gradient}`}
           >
             {/* Decorative circles */}
             <div className="absolute -top-20 -right-20 size-40 rounded-full bg-white/10" />
             <div className="absolute -bottom-16 -left-16 size-32 rounded-full bg-white/10" />
 
             {/* Content */}
-            <div className="relative h-64 md:h-[236px]">
+            <div className="relative h-64 md:h-59">
               <span className="absolute top-0 inline-flex items-center gap-2 rounded-full bg-white/20 px-3 py-1 text-sm font-medium text-white">
                 {promotion.badge}
               </span>
 
-              <h3 className="absolute top-11 text-2xl leading-8 font-bold text-white md:text-[30px] md:leading-9">
+              <h3 className="absolute top-11 text-2xl leading-8 font-bold text-white md:text-3xl md:leading-9">
                 {promotion.title}
               </h3>
 
-              <p className="absolute top-[84px] text-base leading-6 text-white/80 md:top-[88px]">
+              <p className="absolute top-21 text-base leading-6 text-white/80 md:top-22">
                 {promotion.description}
               </p>
 
-              <div className="absolute top-[148px] flex items-center gap-4 md:top-32">
-                <span className="text-[30px] leading-9 font-bold text-white">
+              <div className="absolute top-37 flex items-center gap-4 md:top-32">
+                <span className="text-3xl leading-9 font-bold text-white">
                   {promotion.discount}
                 </span>
 

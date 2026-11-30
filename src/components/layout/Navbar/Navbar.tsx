@@ -20,8 +20,8 @@ import BrandLogo from "../BrandLogo/BrandLogo";
 
 export default function Navbar({
   user,
-  logoSrc,
   navItems = navigationItems,
+  categories,
   cartCount = 0,
   wishlistCount = 0,
   supportHref = headerConfig.supportHref,
@@ -30,6 +30,21 @@ export default function Navbar({
 }: NavbarProps) {
   const [isMobileSheetOpen, setIsMobileSheetOpen] = useState(false);
 const router = useRouter();
+  const resolvedNavItems = navItems.map((item) => {
+    if (item.href !== "/categories") return item;
+
+    const allCategoriesLink = item.children?.find(
+      (child) => child.href === "/categories",
+    ) ?? { label: "All Categories", href: "/categories" };
+    const categoryLinks = categories ?? item.children?.filter(
+      (child) => child.href !== "/categories",
+    ) ?? [];
+
+    return {
+      ...item,
+      children: [allCategoriesLink, ...categoryLinks],
+    };
+  });
 
 function handleSearch(query: string) {
   if (onSearch) {
@@ -45,14 +60,10 @@ function handleSearch(query: string) {
       : "/search",
   );
 }
-  function closeMobileMenu() {
-    setIsMobileSheetOpen(false);
-  }
-
   return (
     <header className="sticky top-0 z-40 bg-white shadow-sm">
       <div className="container mx-auto px-4">
-        <div className="flex h-16 items-center justify-between gap-4 lg:h-[72px] lg:gap-8">
+        <div className="flex h-16 items-center justify-between gap-4 lg:h-18 lg:gap-8">
           {/* Logo */}
           <BrandLogo variant="navbar" />
 
@@ -60,7 +71,7 @@ function handleSearch(query: string) {
           <SearchBar onSearch={handleSearch} />
 
           {/* Desktop navigation */}
-          <NavigationLinks items={navItems} />
+          <NavigationLinks items={resolvedNavItems} />
 
           {/* Header actions */}
           <div className="flex items-center gap-1 lg:gap-2">
@@ -101,7 +112,7 @@ function handleSearch(query: string) {
             ) : (
               <Link
                 href="/login"
-                className="ml-2 hidden items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-primary/20 transition-colors hover:bg-primary-hover lg:flex"
+                className="ml-2 hidden items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-primary/20 transition-colors  lg:flex"
               >
                 <UserRound className="h-4 w-4" />
                 Sign In
@@ -126,8 +137,7 @@ function handleSearch(query: string) {
             open={isMobileSheetOpen}
             onOpenChange={setIsMobileSheetOpen}
             user={user}
-            logoSrc={logoSrc}
-            navItems={navItems}
+            navItems={resolvedNavItems}
             supportHref={supportHref}
             onLogout={onLogout}
             onSearch={handleSearch}

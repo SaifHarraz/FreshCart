@@ -22,7 +22,7 @@ export default function HomeSlider() {
   return (
     <section
       aria-label="Featured promotions"
-      className="relative h-[400px] w-full overflow-hidden"
+      className="relative h-100 w-full overflow-hidden"
     >
       {/* Slides */}
       <Swiper
@@ -41,7 +41,7 @@ export default function HomeSlider() {
         {homeSliderSlides.map((slide, index) => (
           <SwiperSlide key={slide.id} className="h-full">
             {({ isActive }) => (
-              <div className="relative flex h-[400px] w-full items-center">
+              <div className="relative flex h-100 w-full items-center">
                 {/* Background image */}
                 <Image
                   src={backgroundImage}
@@ -53,19 +53,19 @@ export default function HomeSlider() {
                 />
 
                 {/* Green overlay */}
-                <div className="absolute inset-0 bg-gradient-to-r from-[#00C950]/90 to-[#05DF72]/50" />
+                <div className="absolute inset-0 bg-gradient-to-r from-green-500/90 to-green-400/50" />
 
                 {/* Slide content */}
                 <div
                   aria-hidden={!isActive}
-                  className={`relative z-10 mx-auto flex h-full w-full max-w-[1536px] flex-col justify-center gap-4 px-8 transition-all duration-700 md:px-[102px] lg:px-4 ${
+                  className={`relative z-10 mx-auto flex h-full w-full max-w-screen-2xl flex-col justify-center gap-4 px-8 transition-all duration-700 md:px-[102px] lg:px-4 ${
                     isActive
                       ? "translate-y-0 opacity-100"
                       : "translate-y-5 opacity-0 pointer-events-none"
                   }`}
                 >
                   {/* Heading */}
-                  <h2 className="max-w-[384px] text-[30px] leading-9 font-bold text-white">
+                  <h2 className="max-w-96 text-3xl leading-9 font-bold text-white">
                     {slide.title}
                   </h2>
 
@@ -79,7 +79,7 @@ export default function HomeSlider() {
                     <Link
                       href={slide.primaryAction.href}
                       tabIndex={isActive ? 0 : -1}
-                      className="inline-flex items-center justify-center rounded-lg border-2 border-white/50 bg-white px-[26px] py-[10px] text-base leading-6 font-semibold transition-transform hover:scale-105"
+                      className="inline-flex items-center justify-center rounded-lg border-2 border-white/50 bg-white px-6.5 py-2.5 text-base leading-6 font-semibold transition-transform hover:scale-105"
                       style={{ color: slide.primaryAction.textColor }}
                     >
                       {slide.primaryAction.label}
@@ -88,7 +88,7 @@ export default function HomeSlider() {
                     <Link
                       href={slide.secondaryAction.href}
                       tabIndex={isActive ? 0 : -1}
-                      className="inline-flex items-center justify-center rounded-lg border-2 border-white/50 bg-transparent px-[26px] py-[10px] text-base leading-6 font-semibold text-white transition-colors hover:bg-white/10"
+                      className="inline-flex items-center justify-center rounded-lg border-2 border-white/50 bg-transparent px-6.5 py-2.5 text-base leading-6 font-semibold text-white transition-colors hover:bg-white/10"
                     >
                       {slide.secondaryAction.label}
                     </Link>
@@ -105,7 +105,7 @@ export default function HomeSlider() {
         type="button"
         aria-label="Previous slide"
         onClick={() => swiper?.slidePrev()}
-        className="absolute cursor-pointer top-1/2 left-4 z-20 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#00C950] shadow-lg transition-all duration-300 hover:scale-110 hover:bg-white md:flex"
+        className="absolute cursor-pointer top-1/2 left-4 z-20 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-green-500 shadow-lg transition-all duration-300 hover:scale-110 hover:bg-white md:flex"
       >
         <ChevronLeft className="size-6" />
       </button>
@@ -115,7 +115,7 @@ export default function HomeSlider() {
         type="button"
         aria-label="Next slide"
         onClick={() => swiper?.slideNext()}
-        className="absolute top-1/2 cursor-pointer right-4 z-20 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#00C950] shadow-lg transition-all duration-300 hover:scale-110 hover:bg-white md:flex"
+        className="absolute top-1/2 cursor-pointer right-4 z-20 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-green-500 shadow-lg transition-all duration-300 hover:scale-110 hover:bg-white md:flex"
       >
         <ChevronRight className="size-6" />
       </button>

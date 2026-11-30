@@ -1,4 +1,4 @@
-
+"use client";
 import {
   Apple,
   ArrowRight,
@@ -9,6 +9,11 @@ import {
   Tag,
   Truck,
 } from "lucide-react";
+import { Controller, useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Field, FieldError } from "@/components/ui/field";
+import { newsletterSchema, type NewsletterFormValues } from "@/features/home/schemas/newsletter.schema";
+import { showFormResultToast, showValidationToast } from "@/lib/form-feedback";
 
 const benefits = [
   { label: "Fresh Picks Weekly", icon: Leaf },
@@ -17,12 +22,25 @@ const benefits = [
 ];
 
 export default function HomeNewsletter() {
+  const form = useForm<NewsletterFormValues>({
+    resolver: zodResolver(newsletterSchema),
+    defaultValues: { email: "" },
+  });
+
+  function onSubmit() {
+    const message = "Newsletter subscriptions are not connected to the API yet.";
+    form.setError("root.server", {
+      message,
+    });
+    showFormResultToast({ success: false, message }, { success: "Subscribed", error: "Subscription unavailable", successFallback: "You are subscribed to FreshCart updates.", errorFallback: message });
+  }
+
   return (
     <section className="w-full bg-[linear-gradient(to_bottom,#FFFFFF_0%,#F9FAFB_100%)] px-4 py-16 md:px-8">
       <div
         className="
-          relative mx-auto max-w-[1472px] rounded-[40px] border
-          border-[#D0FAE5]/50 p-px
+          relative mx-auto max-w-368 rounded-[40px] border
+          border-emerald-100/50 p-px
           shadow-[0px_25px_50px_-12px_rgba(0,188,125,0.1)]
         "
       >
@@ -37,8 +55,8 @@ export default function HomeNewsletter() {
           {/* Main card decorative gradients */}
           <div
             className="
-              pointer-events-none absolute top-[-161px] right-[-81px]
-              size-[320px] rounded-full
+              pointer-events-none absolute -top-40.25 -right-20.25
+              size-80 rounded-full
               bg-[linear-gradient(135deg,rgba(164,244,207,0.4)_0%,rgba(164,244,207,0)_100%)]
               blur-[32px]
             "
@@ -46,8 +64,8 @@ export default function HomeNewsletter() {
 
           <div
             className="
-              pointer-events-none absolute bottom-[-129px] left-[-65px]
-              size-[256px] rounded-full
+              pointer-events-none absolute -bottom-32.25 -left-16.25
+              size-64 rounded-full
               bg-[linear-gradient(45deg,rgba(150,247,228,0.3)_0%,rgba(150,247,228,0)_100%)]
               blur-[32px]
             "
@@ -68,7 +86,7 @@ export default function HomeNewsletter() {
                 <div
                   className="
                     flex size-14 shrink-0 items-center justify-center
-                    rounded-2xl bg-gradient-to-br from-[#00BC7D] to-[#00BBA7]
+                    rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-500
                     text-white
                     shadow-[0px_10px_15px_-3px_rgba(0,188,125,0.3)]
                   "
@@ -77,11 +95,11 @@ export default function HomeNewsletter() {
                 </div>
 
                 <div className="flex flex-col gap-1">
-                  <span className="text-sm font-semibold tracking-[0.35px] text-[#009966]">
+                  <span className="text-sm font-semibold tracking-wide text-emerald-600">
                     NEWSLETTER
                   </span>
 
-                  <span className="text-xs font-medium text-[#6A7282]">
+                  <span className="text-xs font-medium text-gray-500">
                     50,000+ subscribers
                   </span>
                 </div>
@@ -91,15 +109,15 @@ export default function HomeNewsletter() {
               <div className="flex flex-col gap-3">
                 <h2
                   className="
-                    text-[30px] leading-[1.375] font-bold text-[#101828]
-                    xl:text-[36px] xl:leading-[1.375]
+                    text-3xl leading-snug font-bold text-gray-900
+                    xl:text-4xl xl:leading-snug
                   "
                 >
                   Get the Freshest Updates{" "}
-                  <span className="text-[#009966]">Delivered Free</span>
+                  <span className="text-emerald-600">Delivered Free</span>
                 </h2>
 
-                <p className="text-base leading-7 font-medium text-[#6A7282] xl:text-lg">
+                <p className="text-base leading-7 font-medium text-gray-500 xl:text-lg">
                   Weekly recipes, seasonal offers &amp; exclusive member perks.
                 </p>
               </div>
@@ -110,23 +128,23 @@ export default function HomeNewsletter() {
                   <div
                     key={label}
                     className="
-                      flex h-[50px] shrink-0 items-center gap-[10px]
-                      rounded-full border border-[#D0FAE5]
-                      bg-white/80 px-[17px] py-[11px]
+                      flex h-12.5 shrink-0 items-center gap-2.5
+                      rounded-full border border-emerald-100
+                      bg-white/80 px-4.25 py-2.75
                       shadow-[0px_1px_3px_0px_rgba(0,0,0,0.1),0px_1px_2px_-1px_rgba(0,0,0,0.1)]
-                      backdrop-blur-[4px]
+                      backdrop-blur-xs
                     "
                   >
                     <span
                       className="
                         flex size-7 shrink-0 items-center justify-center
-                        rounded-full bg-[#D0FAE5] text-[#009966]
+                        rounded-full bg-emerald-100 text-emerald-600
                       "
                     >
                       <Icon size={15} fill="currentColor" />
                     </span>
 
-                    <span className="whitespace-nowrap text-sm font-medium text-[#364153]">
+                    <span className="whitespace-nowrap text-sm font-medium text-gray-700">
                       {label}
                     </span>
                   </div>
@@ -134,28 +152,31 @@ export default function HomeNewsletter() {
               </div>
 
               {/* Subscribe form */}
-              <form className="pt-2">
+              <form className="pt-2" noValidate onSubmit={form.handleSubmit(onSubmit, (errors) => showValidationToast(errors, "Subscription failed"))}>
                 <div className="flex flex-col gap-3 sm:flex-row">
-                  <input
-                    type="email"
-                    placeholder="you@example.com"
-                    className="
-                      h-[60px] min-w-0 flex-1 rounded-2xl
-                      border-2 border-[#E5E7EB] bg-white
-                      px-[22px] text-sm text-[#364153]
-                      shadow-sm outline-none
-                      placeholder:text-[#98A2B3]
-                      focus:border-[#00BC7D]
-                      focus:ring-2 focus:ring-[#00BC7D]/20
-                    "
-                  />
+                  <Controller name="email" control={form.control} render={({ field, fieldState }) => (
+                    <Field data-invalid={fieldState.invalid} className="min-w-0 flex-1 gap-1">
+                      <label htmlFor="newsletter-email" className="sr-only">Email address</label>
+                      <input
+                        {...field}
+                        id="newsletter-email"
+                        type="email"
+                        autoComplete="email"
+                        placeholder="you@example.com"
+                        aria-invalid={fieldState.invalid}
+                        className="h-15 min-w-0 flex-1 rounded-2xl border-2 border-gray-200 bg-white px-5.5 text-sm text-gray-700 shadow-sm outline-none placeholder:text-[#98A2B3] focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+                      />
+                      <FieldError errors={[fieldState.error]}/>
+                    </Field>
+                  )}/>
 
                   <button
-                    type="button"
+                    type="submit"
+                    disabled={form.formState.isSubmitting}
                     className="
-                      flex h-[60px] shrink-0 items-center justify-center
+                      flex h-15 shrink-0 items-center justify-center
                       gap-3 rounded-2xl
-                      bg-gradient-to-r from-[#009966] to-[#00BC7D]
+                      bg-gradient-to-r from-emerald-600 to-emerald-500
                       px-8 text-base font-semibold text-white
                       shadow-[0px_10px_15px_-3px_rgba(0,188,125,0.25)]
                       transition hover:brightness-95
@@ -170,13 +191,19 @@ export default function HomeNewsletter() {
                   ✨ Unsubscribe anytime. No spam, ever.
                 </p>
               </form>
+
+              {form.formState.errors.root?.server?.message && (
+                <p role="status" className="text-sm text-amber-700">
+                  {form.formState.errors.root.server.message}
+                </p>
+              )}
             </div>
 
             {/* App promotion */}
             <div
               className="
                 min-w-0
-                lg:border-l lg:border-[#D0FAE5] lg:pl-[33px]
+                lg:border-l lg:border-emerald-100 lg:pl-8.25
               "
             >
               <div
@@ -191,15 +218,15 @@ export default function HomeNewsletter() {
                 {/* App card decorative gradients */}
                 <div
                   className="
-                    pointer-events-none absolute top-[-64px] right-[-64px]
-                    size-32 rounded-full bg-[#00BC7D]/20 blur-[20px]
+                    pointer-events-none absolute -top-16 -right-16
+                    size-32 rounded-full bg-emerald-500/20 blur-[20px]
                   "
                 />
 
                 <div
                   className="
-                    pointer-events-none absolute bottom-[-48px] left-[-48px]
-                    size-24 rounded-full bg-[#00BC7D]/20 blur-[20px]
+                    pointer-events-none absolute -bottom-12 -left-12
+                    size-24 rounded-full bg-emerald-500/20 blur-[20px]
                   "
                 />
 
@@ -208,9 +235,9 @@ export default function HomeNewsletter() {
                   <span
                     className="
                       inline-flex items-center rounded-full
-                      border border-[#00BC7D]/30
-                      bg-[#00BC7D]/20 px-[13px] py-[7px]
-                      text-xs font-semibold text-[#00D492]
+                      border border-emerald-500/30
+                      bg-emerald-500/20 px-3.25 py-1.75
+                      text-xs font-semibold text-emerald-400
                     "
                   >
                     📱 MOBILE APP
@@ -220,7 +247,7 @@ export default function HomeNewsletter() {
                     Shop Faster on Our App
                   </h3>
 
-                  <p className="mt-4 text-sm leading-6 text-[#99A1AF]">
+                  <p className="mt-4 text-sm leading-6 text-gray-400">
                     Get app-exclusive deals &amp; 15% off your first order.
                   </p>
 
@@ -231,15 +258,15 @@ export default function HomeNewsletter() {
                       className="
                         flex items-center gap-3 rounded-xl
                         border border-white/10 bg-white/10
-                        px-[17px] py-[13px]
-                        backdrop-blur-[4px] transition
+                        px-4.25 py-3.25
+                        backdrop-blur-xs transition
                         hover:bg-white/15
                       "
                     >
                       <Apple size={25} fill="white" />
 
                       <span className="flex flex-col">
-                        <span className="text-[10px] text-[#99A1AF]">
+                        <span className="text-[10px] text-gray-400">
                           DOWNLOAD ON
                         </span>
 
@@ -254,15 +281,15 @@ export default function HomeNewsletter() {
                       className="
                         flex items-center gap-3 rounded-xl
                         border border-white/10 bg-white/10
-                        px-[17px] py-[13px]
-                        backdrop-blur-[4px] transition
+                        px-4.25 py-3.25
+                        backdrop-blur-xs transition
                         hover:bg-white/15
                       "
                     >
                       <Play size={25} fill="white" />
 
                       <span className="flex flex-col">
-                        <span className="text-[10px] text-[#99A1AF]">
+                        <span className="text-[10px] text-gray-400">
                           GET IT ON
                         </span>
 
@@ -287,7 +314,7 @@ export default function HomeNewsletter() {
                     ))}
                   </div>
 
-                  <span className="text-xs text-[#99A1AF]">
+                  <span className="text-xs text-gray-400">
                     4.9 · 100K+ downloads
                   </span>
                 </div>

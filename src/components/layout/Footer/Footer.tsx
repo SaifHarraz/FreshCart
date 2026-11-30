@@ -1,12 +1,9 @@
 
-import Image from "next/image";
-import Link from "next/link";
 import {
   Phone,
   Mail,
   MapPin,
   CreditCard,
-  ShoppingCart,
 } from "lucide-react";
 import {
   FaFacebookF,
@@ -37,16 +34,15 @@ const socialIcons = {
 };
 export default function Footer({
   user,
-  logoSrc,
 }: FooterProps) {
   const accountLinks = user
     ? authenticatedAccountLinks
     : guestAccountLinks;
 
   return (
-    <footer className="bg-[#101828] text-white">
+    <footer className="bg-gray-900 text-white">
       {/* Main Footer */}
-<div className="mx-auto max-w-[1536px] px-4 pt-12 pb-12">
+<div className="mx-auto max-w-screen-2xl px-4 pt-12 pb-12">
 <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-[2.23fr_repeat(4,minmax(0,1fr))] lg:gap-12">            {/* Brand & Contact */}
           <div className="flex flex-col items-start">
             {/* Logo */}
@@ -55,7 +51,7 @@ export default function Footer({
 </div>
 
             {/* Description */}
-            <p className="mb-6 text-sm font-medium leading-[22.75px] text-[#99A1AF]">
+            <p className="mb-6 text-sm font-medium leading-[22.75px] text-gray-400">
               FreshCart is your one-stop destination for quality products.
               From fashion to electronics, we bring you the best brands at
               competitive prices with a seamless shopping experience.
@@ -65,7 +61,7 @@ export default function Footer({
             <div className="mb-6 flex flex-col gap-3">
               <a
                 href={footerContact.phoneHref}
-                className="flex items-center gap-3 text-sm font-medium text-[#99A1AF] transition-colors duration-200 hover:text-primary"
+                className="flex items-center gap-3 text-sm font-medium text-gray-400 transition-colors duration-200 hover:text-primary"
               >
                 <Phone className="size-4 shrink-0 text-primary" />
                 {footerContact.phone}
@@ -73,13 +69,13 @@ export default function Footer({
 
               <a
                 href={footerContact.emailHref}
-                className="flex items-center gap-3 text-sm font-medium text-[#99A1AF] transition-colors duration-200 hover:text-primary"
+                className="flex items-center gap-3 text-sm font-medium text-gray-400 transition-colors duration-200 hover:text-primary"
               >
                 <Mail className="size-4 shrink-0 text-primary" />
                 {footerContact.email}
               </a>
 
-              <div className="flex items-start gap-3 text-sm font-medium text-[#99A1AF]">
+              <div className="flex items-start gap-3 text-sm font-medium text-gray-400">
                 <MapPin className="mt-0.5 size-4 shrink-0 text-primary" />
                 {footerContact.address}
               </div>
@@ -95,7 +91,7 @@ export default function Footer({
                     key={social.label}
                     href={social.href}
                     aria-label={social.label}
-                    className="flex size-10 items-center justify-center rounded-full bg-[#1E2939] text-[#99A1AF] transition-colors hover:bg-primary hover:text-white"
+                    className="flex size-10 items-center justify-center rounded-full bg-gray-800 text-gray-400 transition-colors hover:bg-primary hover:text-white"
                   >
                     <Icon className="size-4" />
                   </a>
@@ -129,7 +125,7 @@ export default function Footer({
 
       {/* Bottom Bar */}
       <div className="border-t border-[#293548]">
-        <div className="mx-auto flex max-w-[1504px] flex-col items-center justify-between gap-4 px-4 py-6 text-xs text-[#667085] sm:flex-row">
+        <div className="mx-auto flex max-w-376 flex-col items-center justify-between gap-4 px-4 py-6 text-xs text-[#667085] sm:flex-row">
 
           {/* Copyright */}
          <p>

@@ -110,7 +110,7 @@ export default function SearchResultsToolbar({
   return (
     <>
       <div className="flex flex-col gap-3 pb-5">
-       <div className="grid grid-cols-1 gap-3  border-b border-[#E5E7EB]  pb-7 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+       <div className="grid grid-cols-1 gap-3  border-b border-gray-200  pb-7 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
   {/* Filters and Clear Search */}
   <div className="flex min-w-0 flex-wrap items-center gap-2">
     <Button
@@ -130,7 +130,7 @@ export default function SearchResultsToolbar({
         variant="ghost"
         size="sm"
         onClick={handleClearSearch}
-        className="shrink-0 cursor-pointer gap-1.5 whitespace-nowrap text-[#6A7282] hover:text-[#16A34A]"
+        className="shrink-0 cursor-pointer gap-1.5 whitespace-nowrap text-gray-500 hover:text-[#16A34A]"
       >
         <Search className="size-4" />
         Clear Search
@@ -142,7 +142,7 @@ export default function SearchResultsToolbar({
   <div className="flex shrink-0 items-center justify-end gap-2">
     <label
       htmlFor="search-sort"
-      className="hidden text-sm font-medium text-[#4A5565] sm:block"
+      className="hidden text-sm font-medium text-gray-600 sm:block"
     >
       Sort by
     </label>

@@ -5,11 +5,6 @@ export interface FooterLink {
   href: string;
 }
 
-export interface FooterLinkGroup {
-  title: string;
-  links: FooterLink[];
-}
-
 export interface SocialLink {
   label: string;
   href: string;
@@ -18,7 +13,6 @@ export interface SocialLink {
 
 export interface FooterProps {
   user?: HeaderUser | null;
-  logoSrc?: string;
 }
 
 export interface FooterLinkColumnProps {

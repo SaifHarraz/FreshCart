@@ -18,6 +18,8 @@ import {
 
 import type { ProductTabsProps } from "@/features/products/types/product-tabs.types";
 
+const productTabTriggerClassName =
+  "h-full flex-none gap-2 rounded-none border-0 px-6 py-4 text-base font-medium text-gray-600 shadow-none after:bottom-[-1px] after:bg-[#16A34A] after:opacity-0 data-active:!bg-green-50/50 data-active:text-[#16A34A] data-active:after:opacity-100";
 
 function RatingStars({ rating }: { rating: number }) {
   const safeRating = Number.isFinite(rating)
@@ -37,7 +39,7 @@ function RatingStars({ rating }: { rating: number }) {
 
         return (
           <span key={index} className="relative inline-flex">
-            <FaStar className="size-4 text-[#E5E7EB]" />
+            <FaStar className="size-4 text-gray-200" />
 
             <span
               className="absolute inset-0 overflow-hidden"
@@ -66,16 +68,16 @@ function ReviewCard({
     .toUpperCase();
 
   return (
-    <article className="rounded-lg border border-[#E5E7EB] bg-white p-4 transition-colors hover:border-[#D1D5DB] sm:p-5">
+    <article className="rounded-lg border border-gray-200 bg-white p-4 transition-colors hover:border-[#D1D5DB] sm:p-5">
       <div className="flex items-start gap-3">
-        <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#F0FDF4] text-sm font-semibold text-[#15803D]">
+        <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-green-50 text-sm font-semibold text-[#15803D]">
           {initials}
         </div>
 
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="min-w-0">
-              <h4 className="truncate text-sm font-semibold text-[#101828]">
+              <h4 className="truncate text-sm font-semibold text-gray-900">
                 {review.user.name}
               </h4>
 
@@ -88,7 +90,7 @@ function ReviewCard({
               </p>
             </div>
 
-            <div className="flex items-center gap-2 rounded-md bg-[#FFFBEB] px-2.5 py-1">
+            <div className="flex items-center gap-2 rounded-md bg-amber-50 px-2.5 py-1">
               <RatingStars rating={review.rating} />
               <span className="text-xs font-semibold text-[#92400E]">
                 {review.rating.toFixed(1)}
@@ -96,7 +98,7 @@ function ReviewCard({
             </div>
           </div>
 
-          <p className="mt-4 line-clamp-3 whitespace-pre-line break-words text-sm leading-6 text-[#4A5565]">
+          <p className="mt-4 line-clamp-3 whitespace-pre-line break-words text-sm leading-6 text-gray-600">
             {review.review}
           </p>
         </div>
@@ -127,17 +129,17 @@ function ProductDetails({ product }: Pick<ProductTabsProps, "product">) {
   return (
     <div className="space-y-6">
       <div className="space-y-3">
-        <h3 className="text-lg font-semibold leading-7 text-[#101828]">
+        <h3 className="text-lg font-semibold leading-7 text-gray-900">
           About this Product
         </h3>
-        <p className="text-base font-medium leading-[26px] text-[#4A5565]">
+        <p className="text-base font-medium leading-6.5 text-gray-600">
           {product.description}
         </p>
       </div>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <section className="flex flex-col gap-3 rounded-lg bg-[#F9FAFB] p-4">
-          <h4 className="text-base font-medium leading-6 text-[#101828]">
+        <section className="flex flex-col gap-3 rounded-lg bg-gray-50 p-4">
+          <h4 className="text-base font-medium leading-6 text-gray-900">
             Product Information
           </h4>
 
@@ -147,8 +149,8 @@ function ProductDetails({ product }: Pick<ProductTabsProps, "product">) {
                 key={label}
                 className="flex items-start justify-between gap-4 text-sm leading-5"
               >
-                <dt className="shrink-0 text-[#6A7282]">{label}</dt>
-                <dd className="text-right font-medium text-[#101828]">
+                <dt className="shrink-0 text-gray-500">{label}</dt>
+                <dd className="text-right font-medium text-gray-900">
                   {value}
                 </dd>
               </div>
@@ -156,8 +158,8 @@ function ProductDetails({ product }: Pick<ProductTabsProps, "product">) {
           </dl>
         </section>
 
-        <section className="flex flex-col gap-3 rounded-lg bg-[#F9FAFB] p-4">
-          <h4 className="text-base font-medium leading-6 text-[#101828]">
+        <section className="flex flex-col gap-3 rounded-lg bg-gray-50 p-4">
+          <h4 className="text-base font-medium leading-6 text-gray-900">
             Key Features
           </h4>
 
@@ -165,7 +167,7 @@ function ProductDetails({ product }: Pick<ProductTabsProps, "product">) {
             {features.map((feature) => (
               <li
                 key={feature}
-                className="flex items-center gap-2 text-sm leading-5 text-[#4A5565]"
+                className="flex items-center gap-2 text-sm leading-5 text-gray-600"
               >
                 <CheckCircle2 className="size-4 shrink-0 fill-[#16A34A] text-white" />
                 <span>{feature}</span>
@@ -195,17 +197,17 @@ function ReviewsContent({
   return (
     <div className="space-y-6">
       {/* Full-width Rating Overview */}
-      <section className="rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-5 sm:p-6">
+      <section className="rounded-lg border border-gray-200 bg-gray-50 p-5 sm:p-6">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-sm font-medium text-[#4A5565]">
+            <p className="text-sm font-medium text-gray-600">
               Overall Customer Rating
             </p>
 
             {hasRatings ? (
               <>
                 <div className="mt-2 flex items-end gap-2">
-                  <span className="text-5xl font-semibold tracking-tight text-[#101828]">
+                  <span className="text-5xl font-semibold tracking-tight text-gray-900">
                     {rating.toFixed(1)}
                   </span>
                   <span className="mb-1 text-sm text-[#8A929E]">
@@ -224,12 +226,12 @@ function ReviewsContent({
             )}
           </div>
 
-          <div className="border-t border-[#E5E7EB] pt-4 sm:border-l sm:border-t-0 sm:pl-8 sm:pt-0">
-            <p className="text-3xl font-semibold text-[#101828]">
+          <div className="border-t border-gray-200 pt-4 sm:border-l sm:border-t-0 sm:pl-8 sm:pt-0">
+            <p className="text-3xl font-semibold text-gray-900">
               {product.ratingsQuantity.toLocaleString()}
             </p>
 
-            <p className="mt-1 text-sm text-[#6A7282]">
+            <p className="mt-1 text-sm text-gray-500">
               {product.ratingsQuantity === 1
                 ? "Customer review"
                 : "Customer reviews"}
@@ -242,7 +244,7 @@ function ReviewsContent({
       <section>
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="text-lg font-semibold text-[#101828]">
+            <h3 className="text-lg font-semibold text-gray-900">
               Customer Reviews
             </h3>
 
@@ -251,29 +253,29 @@ function ReviewsContent({
             </p>
           </div>
 
-          <span className="rounded-full bg-[#F3F4F6] px-3 py-1.5 text-xs font-medium text-[#4A5565]">
+          <span className="rounded-full bg-gray-100 px-3 py-1.5 text-xs font-medium text-gray-600">
             {reviewsResponse.results.toLocaleString()}{" "}
             {reviewsResponse.results === 1 ? "review" : "reviews"}
           </span>
         </div>
 
         {reviewsResponse.data.length > 0 ? (
-          <div className="max-h-[440px] space-y-3 overflow-y-auto overscroll-contain pr-2 [scrollbar-color:#D1D5DB_transparent] [scrollbar-width:thin]">
+          <div className="max-h-110 space-y-3 overflow-y-auto overscroll-contain pr-2 [scrollbar-color:#D1D5DB_transparent] [scrollbar-width:thin]">
             {reviewsResponse.data.map((review) => (
               <ReviewCard key={review._id} review={review} />
             ))}
           </div>
         ) : (
           <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-[#D1D5DB] py-14 text-center">
-            <div className="flex size-12 items-center justify-center rounded-full bg-[#F3F4F6] text-[#9CA3AF]">
+            <div className="flex size-12 items-center justify-center rounded-full bg-gray-100 text-[#9CA3AF]">
               <Star className="size-5 fill-current" />
             </div>
 
-            <h4 className="mt-4 font-semibold text-[#101828]">
+            <h4 className="mt-4 font-semibold text-gray-900">
               No reviews yet
             </h4>
 
-            <p className="mt-1 max-w-xs text-sm leading-6 text-[#6A7282]">
+            <p className="mt-1 max-w-xs text-sm leading-6 text-gray-500">
               There are no customer reviews for this product yet.
             </p>
           </div>
@@ -310,10 +312,10 @@ function ShippingContent() {
   return (
     <div className="space-y-6">
       <div>
-        <h3 className="text-lg font-semibold leading-7 text-[#101828]">
+        <h3 className="text-lg font-semibold leading-7 text-gray-900">
           Shipping & Returns
         </h3>
-        <p className="mt-2 text-sm leading-5 text-[#6A7282]">
+        <p className="mt-2 text-sm leading-5 text-gray-500">
           Everything you need to know about your order.
         </p>
       </div>
@@ -322,13 +324,13 @@ function ShippingContent() {
         {items.map(({ icon: Icon, title, description }) => (
           <article
             key={title}
-            className="rounded-lg border border-[#E5E7EB] bg-white p-5"
+            className="rounded-lg border border-gray-200 bg-white p-5"
           >
-            <div className="mb-4 flex size-10 items-center justify-center rounded-lg bg-[#DCFCE7] text-[#15803D]">
+            <div className="mb-4 flex size-10 items-center justify-center rounded-lg bg-green-100 text-[#15803D]">
               <Icon className="size-5 fill-current" strokeWidth={1.8} />
             </div>
-            <h4 className="font-semibold text-[#101828]">{title}</h4>
-            <p className="mt-2 text-sm leading-6 text-[#4A5565]">
+            <h4 className="font-semibold text-gray-900">{title}</h4>
+            <p className="mt-2 text-sm leading-6 text-gray-600">
               {description}
             </p>
           </article>
@@ -344,33 +346,33 @@ export default function ProductTabs({
 }: ProductTabsProps) {
   return (
     <section className="mt-14 w-full">
-      <div className="overflow-hidden rounded-lg border border-[#E5E7EB] bg-white shadow-[0px_1px_3px_0px_rgba(0,0,0,0.1),0px_1px_2px_-1px_rgba(0,0,0,0.1)]">
+      <div className="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-[0px_1px_3px_0px_rgba(0,0,0,0.1),0px_1px_2px_-1px_rgba(0,0,0,0.1)]">
         <Tabs defaultValue="details" className="w-full gap-0">
           <TabsList
             variant="line"
-            className="flex h-[73px] w-full justify-start gap-0 overflow-x-auto rounded-none border-b border-[#E5E7EB] bg-white p-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:h-[58px]"
+            className="flex h-18.25 w-full justify-start gap-0 overflow-x-auto rounded-none border-b border-gray-200 bg-white p-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:h-14.5"
           >
             <TabsTrigger
               value="details"
-              className="h-full flex-none gap-2 rounded-none border-0 px-6 py-4 text-base font-medium text-[#4A5565] shadow-none after:bottom-[-1px] after:bg-[#16A34A] after:opacity-0 data-active:!bg-[#F0FDF4]/50 data-active:text-[#16A34A] data-active:after:opacity-100"
+              className={productTabTriggerClassName}
             >
-              <Package className="size-[18px] shrink-0 fill-current" strokeWidth={1.8} />
+              <Package className="size-4.5 shrink-0 fill-current" strokeWidth={1.8} />
               <span>Product Details</span>
             </TabsTrigger>
 
             <TabsTrigger
               value="reviews"
-              className="h-full flex-none gap-2 rounded-none border-0 px-6 py-4 text-base font-medium text-[#4A5565] shadow-none after:bottom-[-1px] after:bg-[#16A34A] after:opacity-0 data-active:!bg-[#F0FDF4]/50 data-active:text-[#16A34A] data-active:after:opacity-100"
+              className={productTabTriggerClassName}
             >
-              <Star className="size-[18px] shrink-0 fill-current" strokeWidth={1.8} />
+              <Star className="size-4.5 shrink-0 fill-current" strokeWidth={1.8} />
               <span>Reviews ({reviewsResponse.results})</span>
             </TabsTrigger>
 
             <TabsTrigger
               value="shipping"
-              className="h-full flex-none gap-2 rounded-none border-0 px-6 py-4 text-base font-medium text-[#4A5565] shadow-none after:bottom-[-1px] after:bg-[#16A34A] after:opacity-0 data-active:!bg-[#F0FDF4]/50 data-active:text-[#16A34A] data-active:after:opacity-100"
+              className={productTabTriggerClassName}
             >
-              <Truck className="size-[18px] shrink-0 fill-current" strokeWidth={1.8} />
+              <Truck className="size-4.5 shrink-0 fill-current" strokeWidth={1.8} />
               <span>Shipping & Returns</span>
             </TabsTrigger>
           </TabsList>

@@ -20,6 +20,15 @@ export interface SearchResultsToolbarProps {
   categories: Category[];
 }
 
+export interface SortSelectProps {
+  sort: string;
+  onSortChange: (value: string) => void;
+}
+
+export interface SearchPageContentProps {
+  searchParams: Promise<SearchPageSearchParams>;
+}
+
 export interface SearchPageSearchParams {
   keyword?: string;
   sort?: string;
