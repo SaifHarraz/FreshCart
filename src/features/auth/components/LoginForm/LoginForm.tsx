@@ -69,7 +69,7 @@ export default function LoginForm() {
       <p className="mt-2 text-sm text-gray-600 sm:text-base">Sign in to continue your fresh shopping experience</p>
       <div className="mt-7 grid gap-3">
         <Button type="button" variant="outline" className="h-12 w-full gap-3 border-gray-200 text-gray-700"><FaGoogle className="size-4 text-red-500" aria-hidden="true"/>Continue with Google</Button>
-        <Button type="button" variant="outline" className="h-12 w-full gap-3 border-gray-200 text-gray-700"><FaFacebookF className="size-4 text-blue-600" aria-hidden="true"/>Continue with Facebook</Button>
+        <Button type="button" variant="outline"   onClick={() => signIn("facebook", { callbackUrl: "/" })} className="h-12 w-full gap-3 border-gray-200 text-gray-700"><FaFacebookF className="size-4 text-blue-600" aria-hidden="true"/>Continue with Facebook</Button>
       </div>
       <div className="my-6 flex items-center gap-3 text-xs font-medium text-gray-500"><Separator className="flex-1"/><span>OR CONTINUE WITH EMAIL</span><Separator className="flex-1"/></div>
       <form onSubmit={form.handleSubmit(onSubmit, (errors) => showValidationToast(errors, "Login failed"))} noValidate className="text-left">

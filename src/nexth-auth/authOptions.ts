@@ -1,5 +1,6 @@
 import { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
+import FacebookProvider from "next-auth/providers/facebook";
 import { jwtDecode } from "jwt-decode";
 export const authOptions: NextAuthOptions = {
     providers: [
@@ -44,6 +45,10 @@ export const authOptions: NextAuthOptions = {
                 }
             },
         }),
+         FacebookProvider({
+    clientId: process.env.FACEBOOK_CLIENT_ID,
+    clientSecret: process.env.FACEBOOK_CLIENT_SECRET
+  })
 
     ],
    
