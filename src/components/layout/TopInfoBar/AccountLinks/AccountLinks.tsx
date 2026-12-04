@@ -5,11 +5,11 @@ import {
   UserPlus,
 } from "lucide-react";
 
-import type { HeaderUser } from "../../types";
+import type { HeaderUser, SessionStatus } from "../../types";
 import { Spinner } from "@/components/ui/spinner";
 
 type AccountLinksProps = {
-  sessionStatus: "loading" | "authenticated" | "unauthenticated";
+  sessionStatus: SessionStatus;
   user?: HeaderUser | null;
   onSignOut?: () => void;
 };

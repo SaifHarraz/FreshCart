@@ -1,30 +1,42 @@
 "use client";
+
 import { Suspense } from "react";
-import Navbar from "../Navbar/Navbar";
-import TopInfoBar from "../TopInfoBar/TopInfoBar";
-import type { NavbarProps } from "../types";
 import { signOut, useSession } from "next-auth/react";
 
-export default function SiteHeader(props: NavbarProps) {
-    const {data:userData,status} = useSession();
-    function SignoutHandler(){
-       signOut( {callbackUrl:"/"});
-    }
+import Navbar from "../Navbar/Navbar";
+import TopInfoBar from "../TopInfoBar/TopInfoBar";
+import type { SiteHeaderProps } from "../types";
+
+export default function SiteHeader(props: SiteHeaderProps) {
+  const { data: session, status } = useSession();
+
+  const user = session?.user
+    ? {
+        name: session.user.name ?? "My Account",
+        email: session.user.email ?? undefined,
+            }
+    : null;
+
+  function signoutHandler() {
+    signOut({ callbackUrl: "/" });
+  }
+
   return (
     <>
       <TopInfoBar
-        user={userData}
+        user={user}
         sessionStatus={status}
-        onLogout={SignoutHandler}
+        onLogout={signoutHandler}
       />
 
-        <Suspense
-        fallback={
-          <div className="h-16 bg-white shadow-sm lg:h-18" />
-        }
-        >
-        <Navbar {...props } sessionStatus={status} onLogout={SignoutHandler} user={userData} />
-        </Suspense>
+      <Suspense fallback={<div className="h-16 bg-white shadow-sm lg:h-18" />}>
+        <Navbar
+          {...props}
+          sessionStatus={status}
+          onLogout={signoutHandler}
+          user={user}
+        />
+      </Suspense>
     </>
   );
 }

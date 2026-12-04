@@ -107,7 +107,7 @@ export default function Navbar({
                   count={cartCount}
                   icon={<ShoppingCart className="h-5 w-5" />}
                 />
-                <AccountMenu user={user} onLogout={onLogout} />
+                {user && <AccountMenu user={user} onLogout={onLogout} />}
               </>
             ) : (
               <Link

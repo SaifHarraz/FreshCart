@@ -1,7 +1,12 @@
+
 import type { ReactNode } from "react";
 
+export type SessionStatus =
+  | "loading"
+  | "authenticated"
+  | "unauthenticated";
+
 export interface HeaderUser {
-  id: string;
   name: string;
   email?: string;
   avatarUrl?: string;
@@ -42,15 +47,13 @@ export interface TopInfoBarData {
 
 export interface TopInfoBarProps {
   user?: HeaderUser | null;
-  shippingMessage?: string;
-  announcementMessage?: string;
-  phone?: string;
-  email?: string;
+  sessionStatus: SessionStatus;
   onLogout?: () => void;
 }
 
 export interface NavbarProps {
   user?: HeaderUser | null;
+  sessionStatus: SessionStatus;
   navItems?: HeaderNavItem[];
   categories?: HeaderLink[];
   cartCount?: number;
@@ -59,3 +62,8 @@ export interface NavbarProps {
   onLogout?: () => void;
   onSearch?: (query: string) => void;
 }
+
+export type SiteHeaderProps = Omit<
+  NavbarProps,
+  "user" | "sessionStatus" | "onLogout"
+>;

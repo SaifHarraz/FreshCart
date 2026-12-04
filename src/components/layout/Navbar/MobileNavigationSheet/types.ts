@@ -1,9 +1,9 @@
-import type { HeaderNavItem } from "../../types";
+import type { HeaderNavItem, HeaderUser } from "../../types";
 
 export interface MobileNavigationSheetProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  user?: { name: string } | null;
+  user?: Pick<HeaderUser, "name"> | null;
   navItems: HeaderNavItem[];
   supportHref: string;
   onLogout?: () => void;
