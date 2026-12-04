@@ -2,13 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import {
-  Headset,
-  Heart,
-  Menu,
-  ShoppingCart,
-  UserRound,
-} from "lucide-react";
+import { Headset, Heart, Menu, ShoppingCart, UserRound } from "lucide-react";
 import MobileNavigationSheet from "./MobileNavigationSheet/MobileNavigationSheet";
 import { headerConfig, navigationItems } from "../header-config";
 import type { NavbarProps } from "../types";
@@ -17,6 +11,7 @@ import NavigationLinks from "./NavigationLinks/NavigationLinks";
 import HeaderAction from "./HeaderAction/HeaderAction";
 import AccountMenu from "./AccountMenu/AccountMenu";
 import BrandLogo from "../BrandLogo/BrandLogo";
+import { Spinner } from "@/components/ui/spinner";
 
 export default function Navbar({
   user,
@@ -25,20 +20,22 @@ export default function Navbar({
   cartCount = 0,
   wishlistCount = 0,
   supportHref = headerConfig.supportHref,
+  sessionStatus,
   onLogout,
   onSearch,
 }: NavbarProps) {
   const [isMobileSheetOpen, setIsMobileSheetOpen] = useState(false);
-const router = useRouter();
+  const router = useRouter();
   const resolvedNavItems = navItems.map((item) => {
     if (item.href !== "/categories") return item;
 
     const allCategoriesLink = item.children?.find(
       (child) => child.href === "/categories",
     ) ?? { label: "All Categories", href: "/categories" };
-    const categoryLinks = categories ?? item.children?.filter(
-      (child) => child.href !== "/categories",
-    ) ?? [];
+    const categoryLinks =
+      categories ??
+      item.children?.filter((child) => child.href !== "/categories") ??
+      [];
 
     return {
       ...item,
@@ -46,20 +43,20 @@ const router = useRouter();
     };
   });
 
-function handleSearch(query: string) {
-  if (onSearch) {
-    onSearch(query);
-    return;
+  function handleSearch(query: string) {
+    if (onSearch) {
+      onSearch(query);
+      return;
+    }
+
+    const trimmedQuery = query.trim();
+
+    router.push(
+      trimmedQuery
+        ? `/search?keyword=${encodeURIComponent(trimmedQuery)}`
+        : "/search",
+    );
   }
-
-  const trimmedQuery = query.trim();
-
-  router.push(
-    trimmedQuery
-      ? `/search?keyword=${encodeURIComponent(trimmedQuery)}`
-      : "/search",
-  );
-}
   return (
     <header className="sticky top-0 z-40 bg-white shadow-sm">
       <div className="container mx-auto px-4">
@@ -90,25 +87,28 @@ function handleSearch(query: string) {
               </div>
             </Link>
 
-            {/* Wishlist */}
-            <HeaderAction
-              href="/wishlist"
-              label="Wishlist"
-              count={wishlistCount}
-              icon={<Heart className="h-5 w-5" />}
-            />
-
-            {/* Cart */}
-            <HeaderAction
-              href="/cart"
-              label="Cart"
-              count={cartCount}
-              icon={<ShoppingCart className="h-5 w-5" />}
-            />
-
             {/* Signed-in account */}
-            {user ? (
-              <AccountMenu user={user} onLogout={onLogout} />
+            {sessionStatus === "loading" ? (
+              <Spinner />
+            ) : sessionStatus === "authenticated" ? (
+              <>
+                {" "}
+                {/* Wishlist */}
+                <HeaderAction
+                  href="/wishlist"
+                  label="Wishlist"
+                  count={wishlistCount}
+                  icon={<Heart className="h-5 w-5" />}
+                />
+                {/* Cart */}
+                <HeaderAction
+                  href="/cart"
+                  label="Cart"
+                  count={cartCount}
+                  icon={<ShoppingCart className="h-5 w-5" />}
+                />
+                <AccountMenu user={user} onLogout={onLogout} />
+              </>
             ) : (
               <Link
                 href="/login"
@@ -147,4 +147,3 @@ function handleSearch(query: string) {
     </header>
   );
 }
-

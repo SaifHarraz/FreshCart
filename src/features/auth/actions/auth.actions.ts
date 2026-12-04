@@ -65,7 +65,7 @@ export async function signin(values: LoginFormValues): Promise<AuthActionResult>
     const cookieStore = await cookies();
     cookieStore.set("freshcart-token", token, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
+      secure: true,
       sameSite: "lax",
       path: "/",
       ...(keepSignedIn ? { maxAge: 60 * 60 * 24 * 30 } : {}),

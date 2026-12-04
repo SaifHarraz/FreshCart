@@ -4,7 +4,7 @@ import { ContactLinks } from "./ContactLinks/ContactLinks";
 import { topInfoBarData } from "./data";
 import { PromoMessages } from "./PromoMessages/PromoMessages";
 
-export default function TopInfoBar({ user, onLogout }: TopInfoBarProps) {
+export default function TopInfoBar({ user, onLogout,sessionStatus }: TopInfoBarProps) {
   return (
     <div className="hidden bg-gray-900 text-white lg:block">
       <div className="container mx-auto flex items-center justify-between px-4 py-2 text-sm leading-5">
@@ -17,8 +17,8 @@ export default function TopInfoBar({ user, onLogout }: TopInfoBarProps) {
           />
 
           <span aria-hidden="true" className="h-4 w-px bg-gray-200" />
-
-          <AccountLinks user={user} onSignOut={onLogout} />
+          
+          <AccountLinks user={user} onSignOut={onLogout} sessionStatus={sessionStatus} />
         </div>
       </div>
     </div>

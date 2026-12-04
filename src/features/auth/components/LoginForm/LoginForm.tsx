@@ -15,6 +15,8 @@ import { Separator } from "@/components/ui/separator";
 import { signin } from "@/features/auth/actions/auth.actions";
 import { loginSchema, type LoginFormValues } from "@/features/auth/schemas/auth.schemas";
 import { showFormResultToast, showValidationToast } from "@/lib/form-feedback";
+import {signIn} from "next-auth/react"
+import { toast } from "@/components/ui/toast";
 
 export default function LoginForm() {
   const router = useRouter();
@@ -22,21 +24,42 @@ export default function LoginForm() {
   const form = useForm<LoginFormValues>({ resolver: zodResolver(loginSchema), defaultValues: { email: "", password: "", keepSignedIn: false } });
 
   async function onSubmit(values: LoginFormValues) {
-    try {
-      const result = await signin(values);
-      if (!result?.success) {
-        for (const [name, message] of Object.entries(result?.fieldErrors ?? {})) {
-          if (name === "email" || name === "password") form.setError(name, { message });
-        }
-        showFormResultToast(result, { success: "Login successful", error: "Login failed", successFallback: "Welcome back.", errorFallback: "Unable to sign in. Please try again." });
-        return;
+  
+
+     const response = await signIn("credentials", {
+        ...values,redirect: false
+      })
+      console.log("login form",response);
+      
+      // const result = await signin(values);
+      // if (!result?.success) {
+      //   for (const [name, message] of Object.entries(result?.fieldErrors ?? {})) {
+      //     if (name === "email" || name === "password") form.setError(name, { message });
+      //   }
+      //   showFormResultToast(result, { success: "Login successful", error: "Login failed", successFallback: "Welcome back.", errorFallback: "Unable to sign in. Please try again." });
+      //   return;
+      // }
+      if (response?.ok) {
+        toast.add({
+          type: "success",
+          title: "Login successful Welcome back",
+        }) 
+        router.push("/")
+        // showFormResultToast(response, { success: "Login successful", error: "Login failed", successFallback: "Welcome back.", errorFallback: "Unable to sign in. Please try again." });
+        
       }
-      showFormResultToast(result, { success: "Login successful", error: "Login failed", successFallback: "Welcome back.", errorFallback: "Unable to sign in. Please try again." });
-      router.push("/");
-      router.refresh();
-    } catch (error) {
-      showFormResultToast({ success: false, message: error instanceof Error ? error.message : undefined }, { success: "Login successful", error: "Login failed", successFallback: "Welcome back.", errorFallback: "Unable to sign in. Please try again." });
-    }
+      else {
+        toast.add({
+          type: "error",
+          title: "Login failed",
+        }) 
+        // showFormResultToast(response, { success: "Login successful", error: "Login failed", successFallback: "Welcome back.", errorFallback: "Unable to sign in. Please try again." });
+      }
+      // router.push("/");
+      // router.refresh();
+ 
+      // showFormResultToast({ success: false, message: "failed to login" ? error.message : undefined }, { success: "Login successful", error: "Login failed", successFallback: "Welcome back.", errorFallback: "Unable to sign in. Please try again." });
+    
   }
 
   return (
