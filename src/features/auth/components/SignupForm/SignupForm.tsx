@@ -141,6 +141,7 @@ export default function SignupForm() {
           type="button"
           variant="outline"
           className="h-11 gap-2 border-gray-200 text-gray-800"
+           onClick={() => signIn("google", { callbackUrl: "/" })}
         >
           <FaGoogle className="size-4 text-red-500" aria-hidden="true" />
           Google
