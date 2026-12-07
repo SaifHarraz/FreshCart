@@ -22,11 +22,11 @@ export default async function SiteLayout({
          <SiteHeader
         categories={categoryLinks}
       />
-      </Providers>
 
       <main>{children}</main>
          <BenefitsStrip />
       <Footer user={null} />
+      </Providers>
     </>
   );
 }

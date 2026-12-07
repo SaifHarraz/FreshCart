@@ -54,7 +54,7 @@ export default function Navbar({
         updateNumOfCartItems(data.numOfCartItems)
       })
     }
-   }, [updateNumOfCartItems,sessionStatus,numOfCartItems])
+   }, [updateNumOfCartItems,sessionStatus])
    // as a better solution u can initialize the value of the context using props assigned to the contextProvider
   function handleSearch(query: string) {
     if (onSearch) {

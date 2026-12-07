@@ -1,4 +1,4 @@
-"server action"
+"use server";
 import { toast } from "@/components/ui/toast";
 import { getApiToken } from "@/lib/server-utils/get-api-token";
 export async function getCartUser() {

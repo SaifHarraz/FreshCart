@@ -1,10 +1,15 @@
 "use client"
 import { createContext, ReactNode, useContext, useState } from "react"
 
-const CartContext=createContext({numOfCartItems:0,updateNumOfCartItems:(count:number)=>{}})
+interface CartContextType {
+  numOfCartItems: number;
+  updateNumOfCartItems: (count: number) => void;
+}
 interface CartProviderProps{
     children:ReactNode
 } 
+
+const CartContext = createContext<CartContextType | undefined>(undefined);
 export default function CartProvider({children}:CartProviderProps) {
    const [numOfCartItems,setNumOfCartItems]=useState(0);
    function updateNumOfCartItems(count:number) {
