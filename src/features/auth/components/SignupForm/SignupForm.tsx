@@ -80,11 +80,6 @@ export default function SignupForm() {
     try {
       const result = await signup(values);
       if (!result.success) {
-        for (const [name, fieldMessage] of Object.entries(result.fieldErrors ?? {})) {
-          if (["name", "email", "password", "rePassword", "phone", "acceptTerms"].includes(name)) {
-            form.setError(name as keyof SignupFormValues, { message: fieldMessage });
-          }
-        }
         toast.add({ title: "Signup failed", description: result.message, type: "error" });
         return;
       }

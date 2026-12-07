@@ -6,7 +6,7 @@ const CATEGORIES_API_URL =
 export async function getCategories(): Promise<Category[]> {
   const response = await fetch(CATEGORIES_API_URL, {
     next: {
-      revalidate: 60,
+      revalidate: 60*60*24*7*30,
     },
   });
 

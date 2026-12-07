@@ -13,7 +13,7 @@ export async function getSubcategories(
     `${SUBCATEGORIES_API_URL}/${categoryId}/subcategories`,
     {
       next: {
-        revalidate: 60,
+        revalidate: 60*60*24*7*30,
       },
     },
   );

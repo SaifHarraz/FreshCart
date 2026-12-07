@@ -21,7 +21,7 @@ export async function getProducts(params?: GetProductsParams) {
 
   const response = await fetch(url, {
     next: {
-      revalidate: 60,
+      revalidate: 60*60*24*7*30,
     },
   });
 
@@ -40,7 +40,7 @@ export async function getProducts(params?: GetProductsParams) {
 export async function getProductById(id: string) {
   const response = await fetch(`${PRODUCTS_API_URL}/${id}`, {
     next: {
-      revalidate: 60,
+      revalidate: 60*60*24*7*30,
     },
   });
 
@@ -69,7 +69,7 @@ export async function getProductReviews(
     `${PRODUCTS_API_URL}/${productId}/reviews?${params.toString()}`,
     {
       next: {
-        revalidate: 60,
+        revalidate: 60*60*24*7*30,
       },
     }
   );

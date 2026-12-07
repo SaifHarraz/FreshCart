@@ -28,15 +28,6 @@ export default function LoginForm() {
      const response = await signIn("credentials", {
         ...values,redirect: false
       })
-      console.log("login form",response);
-      
-      // const result = await signin(values);
-      // if (!result?.success) {
-      //   for (const [name, message] of Object.entries(result?.fieldErrors ?? {})) {
-      //     if (name === "email" || name === "password") form.setError(name, { message });
-      //   }
-      //   return;
-      // }
       if (response?.ok) {
         toast.add({
           type: "success",
