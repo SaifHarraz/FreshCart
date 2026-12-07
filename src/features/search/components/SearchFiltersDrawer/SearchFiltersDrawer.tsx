@@ -21,7 +21,7 @@ import {
   type SearchFiltersDrawerProps,
 } from "@/features/search/types/search-filters.types";
 import { searchFiltersSchema } from "../../schema/search-filters.schema";
-import { showFormResultToast, showValidationToast } from "@/lib/form-feedback";
+import { toast } from "@/components/ui/toast";
 
 export default function SearchFiltersDrawer({
   open,
@@ -68,9 +68,9 @@ export default function SearchFiltersDrawer({
         brand: values.brand === "all-brands" ? "" : values.brand,
       });
       onOpenChange(false);
-      showFormResultToast({ success: true, message: "Your search filters have been applied." }, { success: "Filters applied", error: "Could not apply filters", successFallback: "Your search filters have been applied.", errorFallback: "Unable to apply filters. Please try again." });
+      toast.add({ title: "Filters applied", description: "Your search filters have been applied.", type: "success" });
     } catch (error) {
-      showFormResultToast({ success: false, message: error instanceof Error ? error.message : undefined }, { success: "Filters applied", error: "Could not apply filters", successFallback: "Your search filters have been applied.", errorFallback: "Unable to apply filters. Please try again." });
+      toast.add({ title: "Could not apply filters", description: error instanceof Error ? error.message : "Unable to apply filters. Please try again.", type: "error" });
     }
   }
 
@@ -94,7 +94,7 @@ export default function SearchFiltersDrawer({
         }
       >
         <form
-          onSubmit={handleSubmit(handleApply, (errors) => showValidationToast(errors, "Could not apply filters"))}
+          onSubmit={handleSubmit(handleApply, (errors) => toast.add({ title: "Could not apply filters", description: errors[Object.keys(errors)[0] as keyof typeof errors]?.message ?? "Please check the highlighted fields and try again.", type: "error" }))}
           className="flex min-h-0 flex-1 flex-col"
         >
           <DrawerHeader className="border-b px-6 pb-4 text-left">

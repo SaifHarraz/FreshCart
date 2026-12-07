@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Search } from "lucide-react";
 import { Field } from "@/components/ui/field";
 import { searchQuerySchema, type SearchQueryValues } from "@/features/search/schema/search-query.schema";
-import { showFormResultToast, showValidationToast } from "@/lib/form-feedback";
+import { toast } from "@/components/ui/toast";
 import type { SearchInputProps } from "./types";
 
 export default function SearchInput({ initialValue, onSearch }: SearchInputProps) {
@@ -17,14 +17,14 @@ export default function SearchInput({ initialValue, onSearch }: SearchInputProps
   function onSubmit(values: SearchQueryValues) {
     try {
       onSearch?.(values.query);
-      showFormResultToast({ success: true, message: values.query.trim() ? `Showing results for “${values.query.trim()}”.` : "Showing all products." }, { success: "Search submitted", error: "Search failed", successFallback: "Your search was submitted.", errorFallback: "Unable to search products. Please try again." });
+      toast.add({ title: "Search submitted", description: values.query.trim() ? `Showing results for “${values.query.trim()}”.` : "Showing all products.", type: "success" });
     } catch (error) {
-      showFormResultToast({ success: false, message: error instanceof Error ? error.message : undefined }, { success: "Search submitted", error: "Search failed", successFallback: "Your search was submitted.", errorFallback: "Unable to search products. Please try again." });
+      toast.add({ title: "Search failed", description: error instanceof Error ? error.message : "Unable to search products. Please try again.", type: "error" });
     }
   }
 
   return (
-    <form onSubmit={form.handleSubmit(onSubmit, (errors) => showValidationToast(errors, "Search failed"))} className="hidden max-w-2xl flex-1 lg:flex" role="search">
+    <form onSubmit={form.handleSubmit(onSubmit, (errors) => toast.add({ title: "Search failed", description: errors[Object.keys(errors)[0] as keyof typeof errors]?.message ?? "Please check the highlighted fields and try again.", type: "error" }))} className="hidden max-w-2xl flex-1 lg:flex" role="search">
       <Controller name="query" control={form.control} render={({ field }) => (
         <Field className="w-full gap-0">
           <label htmlFor="navbar-search" className="sr-only">Search products</label>

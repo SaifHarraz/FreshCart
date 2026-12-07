@@ -16,14 +16,11 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
-import { ApiRequestError } from "@/lib/api/api-client";
+import { toast } from "@/components/ui/toast";
 import { signup } from "@/features/auth/services/auth.service";
-import {
-  signupSchema,
-  type SignupFormValues,
-} from "@/features/auth/schemas/auth.schemas";
+import { signupSchema } from "@/features/auth/schemas/auth.schemas";
+import type { SignupFormValues } from "@/features/auth/types/auth.types";
 import { useRouter } from "next/navigation";
-import { showFormResultToast, showValidationToast } from "@/lib/form-feedback";
 import { signIn } from "next-auth/react";
 
 const fields = [
@@ -82,49 +79,24 @@ export default function SignupForm() {
   async function onSubmit(values: SignupFormValues) {
     try {
       const result = await signup(values);
+      if (!result.success) {
+        for (const [name, fieldMessage] of Object.entries(result.fieldErrors ?? {})) {
+          if (["name", "email", "password", "rePassword", "phone", "acceptTerms"].includes(name)) {
+            form.setError(name as keyof SignupFormValues, { message: fieldMessage });
+          }
+        }
+        toast.add({ title: "Signup failed", description: result.message, type: "error" });
+        return;
+      }
       form.reset();
-      showFormResultToast(
-        { success: true, message: result.message },
-        {
-          success: "Account created",
-          error: "Signup failed",
-          successFallback: "You can now sign in.",
-          errorFallback: "Unable to create your account. Please try again.",
-        },
-      );
+      toast.add({ title: "Account created", description: result.message, type: "success" });
       router.push("/login");
     } catch (error) {
       const message =
         error instanceof Error
           ? error.message
           : "Unable to create your account. Please try again.";
-      if (error instanceof ApiRequestError) {
-        for (const [name, fieldMessage] of Object.entries(error.fieldErrors)) {
-          if (
-            [
-              "name",
-              "email",
-              "password",
-              "rePassword",
-              "phone",
-              "acceptTerms",
-            ].includes(name)
-          ) {
-            form.setError(name as keyof SignupFormValues, {
-              message: fieldMessage,
-            });
-          }
-        }
-      }
-      showFormResultToast(
-        { success: false, message },
-        {
-          success: "Account created",
-          error: "Signup failed",
-          successFallback: "You can now sign in.",
-          errorFallback: "Unable to create your account. Please try again.",
-        },
-      );
+      toast.add({ title: "Signup failed", description: message, type: "error" });
     }
   }
 
@@ -163,7 +135,7 @@ export default function SignupForm() {
       </div>
       <form
         onSubmit={form.handleSubmit(onSubmit, (errors) =>
-          showValidationToast(errors, "Signup failed"),
+          toast.add({ title: "Signup failed", description: errors[Object.keys(errors)[0] as keyof typeof errors]?.message ?? "Please check the highlighted fields and try again.", type: "error" }),
         )}
         noValidate
         className="text-left"

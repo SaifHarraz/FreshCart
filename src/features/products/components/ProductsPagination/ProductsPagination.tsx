@@ -8,12 +8,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
-
-type ProductsPaginationProps = {
-  currentPage: number;
-  totalPages: number;
-  getPageHref: (page: number) => string;
-};
+import type { ProductsPaginationProps } from "@/features/products/types/product-page.types";
 
 type PageItem = number | "ellipsis";
 

@@ -1,10 +1,5 @@
-import { Category } from "../../types/category.types";
+import type { CategoryGridProps } from "../../types/category.types";
 import CategoryListingCard from "../CategoryListingCard/CategoryListingCard";
-
-
-interface CategoryGridProps {
-  categories: Category[];
-}
 
 export default function CategoryGrid({ categories }: CategoryGridProps) {
   return (

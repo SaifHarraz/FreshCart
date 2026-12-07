@@ -15,12 +15,13 @@ export function parseSearchParamNumber(
 export function parseSearchParams(
   params: SearchPageSearchParams
 ): GetProductsParams {
+  const keyword = params.keyword?.trim();
   const minPrice = parseSearchParamNumber(params.minPrice);
   const maxPrice = parseSearchParamNumber(params.maxPrice);
   const page = parseSearchParamNumber(params.page);
 
   return {
-    ...(params.keyword?.trim() && { keyword: params.keyword.trim() }),
+    ...(keyword && { keyword }),
     ...(params.sort && { sort: params.sort }),
     ...(params.brand && { brand: params.brand }),
     ...(params.category && { category: params.category }),

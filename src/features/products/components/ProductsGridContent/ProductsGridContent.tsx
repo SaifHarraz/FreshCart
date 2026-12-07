@@ -2,12 +2,7 @@ import ProductsResultsCount from "@/features/products/components/ProductsResults
 import ProductGrid from "@/features/products/components/ProductGrid/ProductGrid";
 import ProductsPagination from "@/features/products/components/ProductsPagination/ProductsPagination";
 import { getProducts } from "@/features/products/services/products.service";
-
-type ProductsContentProps = {
-  searchParams: Promise<{
-    page?: string;
-  }>;
-};
+import type { ProductsContentProps } from "@/features/products/types/product-page.types";
 
 export default async function ProductsContent({
   searchParams,

@@ -1,5 +1,3 @@
-import type { ListingResponse } from "@/types/listing";
-
 export interface Category {
   _id: string;
   name: string;
@@ -9,4 +7,7 @@ export interface Category {
   updatedAt: string;
 }
 
-export type CategoriesResponse = ListingResponse<Category>;
+export type CategoriesResponse = { data: Category[] };
+export type CategoryCardProps = { category: Category };
+export type CategoryListingCardProps = CategoryCardProps;
+export type CategoryGridProps = { categories: Category[] };

@@ -1,12 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Category } from "../../types/category.types";
-
-
-
-interface CategoryCardProps {
-  category: Category;
-}
+import type { CategoryCardProps } from "../../types/category.types";
 
 export default function CategoryCard({ category }: CategoryCardProps) {
   return (

@@ -1,10 +1,6 @@
 import { Gift, Truck } from "lucide-react";
 
-import type { PromoItem } from "../../types";
-
-type PromoMessagesProps = {
-  items: PromoItem[];
-};
+import type { PromoMessagesProps } from "../../types";
 
 const promoIcons = {
   truck: Truck,

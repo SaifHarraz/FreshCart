@@ -1,10 +1,6 @@
 import { Mail, Phone } from "lucide-react";
 
-import type { TopInfoBarData } from "../../types";
-type ContactLinksProps = {
-  phone: TopInfoBarData["phone"];
-  email: TopInfoBarData["email"];
-};
+import type { ContactLinksProps } from "../../types";
 
 export function ContactLinks({ phone, email }: ContactLinksProps) {
   return (

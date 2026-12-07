@@ -1,11 +1,5 @@
 import Link from "next/link";
-import type { LucideIcon } from "lucide-react";
-
-type AccountPageHeroProps = {
-  title: string;
-  description: string;
-  icon: LucideIcon;
-};
+import type { AccountPageHeroProps } from "../../types/account.types";
 
 export default function AccountPageHero({ title, description, icon: Icon }: AccountPageHeroProps) {
   return (

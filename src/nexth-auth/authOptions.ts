@@ -30,7 +30,6 @@ export const authOptions: NextAuthOptions = {
                 );
 
                 const data = await response.json();
-                console.log("apiToken",data.token);
                 const decodedToken= jwtDecode<{id:string}>(data.token)
                 if (!response.ok) {
                     return null
@@ -62,7 +61,6 @@ export const authOptions: NextAuthOptions = {
         // or updated (i.e whenever a session is accessed in the client). Its content is forwarded to
         //  the session callback, where you can control what should be returned to the client.
         //  Anything else will be kept from your front-end.
-           console.log("JWT params","JWT the token of next without adding the apiToken",{token,user});
            if (user) {
                token.ApiToken=user.ApiToken
                token.user={
@@ -70,7 +68,6 @@ export const authOptions: NextAuthOptions = {
                    name:user.name,
                    email:user.email
                }
-               console.log("after adding api token to nex token",token);
             }
            
            return token
@@ -80,7 +77,6 @@ export const authOptions: NextAuthOptions = {
         //  By default, only a subset (email, name, image) of the token is returned for increased security.
         //  If you want to make something available you added to the token through the jwt callback,
         //  you have to explicitly forward it here to make it available to the client.
-        console.log("SESSION params",{token,session});
         if (token) {
             session.user=token.user
             

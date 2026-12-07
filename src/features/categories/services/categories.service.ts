@@ -1,11 +1,7 @@
-import type { Category } from "../types/category.types";
+import type { CategoriesResponse, Category } from "../types/category.types";
 
 const CATEGORIES_API_URL =
   "https://ecommerce.routemisr.com/api/v1/categories";
-
-interface CategoriesResponse {
-  data: Category[];
-}
 
 export async function getCategories(): Promise<Category[]> {
   const response = await fetch(CATEGORIES_API_URL, {

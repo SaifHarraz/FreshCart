@@ -1,5 +1,5 @@
-import AddressesPageView from "@/features/account/components/AddressesPageView/AddressesPageView";
-import { savedAddresses } from "@/features/account/data/account-page.data";
+import AddressesPageView from "@/features/addresses/components/AddressesPageView/AddressesPageView";
+import { savedAddresses } from "@/features/addresses/data/addresses.data";
 
 export default function Page() {
   return <AddressesPageView addresses={savedAddresses} />;

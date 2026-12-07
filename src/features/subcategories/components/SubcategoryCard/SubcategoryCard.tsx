@@ -1,9 +1,5 @@
 
-import type { Subcategory } from "../../types/subcategory.types";
-
-interface SubcategoryCardProps {
-  subcategory: Subcategory;
-}
+import type { SubcategoryCardProps } from "../../types/subcategory.types";
 
 export default function SubcategoryCard({
   subcategory,

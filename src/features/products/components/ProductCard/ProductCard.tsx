@@ -6,16 +6,10 @@ import {
   Heart,
   Plus,
   RefreshCw,
+  Star,
 } from "lucide-react";  
-import {
-  FaStar,
-} from "react-icons/fa6";
 
-import type { Product } from "../../types/product.types";
-
-interface ProductCardProps {
-  product: Product;
-}
+import type { ProductCardProps } from "../../types/product-page.types";
 
 export default function ProductCard({ product }: ProductCardProps) {
   const hasRatings =
@@ -108,13 +102,13 @@ const rating = hasRatings
 
           return (
             <span key={index} className="relative inline-flex">
-              <FaStar className="size-4 text-gray-200" />
+              <Star className="size-4 fill-current text-gray-200" strokeWidth={0} />
 
               <span
                 className="absolute inset-0 overflow-hidden"
                 style={{ width: `${fillPercentage}%` }}
               >
-                <FaStar className="size-4 max-w-none text-[#FACC15]" />
+                <Star className="size-4 max-w-none fill-current text-[#FACC15]" strokeWidth={0} />
               </span>
             </span>
           );

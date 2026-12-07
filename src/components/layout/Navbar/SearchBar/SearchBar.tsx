@@ -3,11 +3,7 @@
 
 import { useSearchParams } from "next/navigation";
 import SearchInput from "../SearchInput/SearchInput";
-
-
-interface SearchBarProps {
-  onSearch?: (query: string) => void;
-}
+import type { SearchBarProps } from "../../types";
 
 export default function SearchBar({ onSearch }: SearchBarProps) {
   const searchParams = useSearchParams();

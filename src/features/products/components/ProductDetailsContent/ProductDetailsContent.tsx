@@ -11,11 +11,7 @@ import {
 } from "@/features/products/services/products.service";
 
 import { selectRelatedProducts } from "@/features/products/utils/related-products.utils";
-export type ProductPageProps = {
-  params: Promise<{
-    id: string;
-  }>;
-};
+import type { ProductPageProps } from "@/features/products/types/product-page.types";
 
 export default async function ProductContent({ params }: ProductPageProps) {
  const { id } = await params;

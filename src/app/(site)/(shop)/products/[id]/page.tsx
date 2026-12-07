@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 
 import ProductDetailsSkeleton from "@/features/products/components/ProductDetailsSkeleton/ProductDetailsSkeleton";
-import ProductContent, { ProductPageProps } from "@/features/products/components/ProductDetailsContent/ProductDetailsContent";
+import ProductContent from "@/features/products/components/ProductDetailsContent/ProductDetailsContent";
+import type { ProductPageProps } from "@/features/products/types/product-page.types";
 
 export default function ProductPage({
   params,

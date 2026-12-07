@@ -1,11 +1,6 @@
 import SubcategoryGrid from "../SubcategoryGrid/SubcategoryGrid";
+import type { SubcategoriesPageProps } from "../../types/subcategory.types";
 import { getSubcategories } from "../../services/subcategories.service";
-
-export type SubcategoriesPageProps = {
-  params: Promise<{
-    id: string;
-  }>;
-};
 
 export default async function SubcategoryContent({
   params,

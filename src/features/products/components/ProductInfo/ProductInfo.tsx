@@ -12,8 +12,8 @@ import {
   Truck,
   RotateCcw,
   ShieldCheck,
+  Star,
 } from "lucide-react";
-import { FaStar } from "react-icons/fa6";
 
 import { Button } from "@/components/ui/button";
 import type { ProductInfoProps } from "../../types/product-page.types";
@@ -88,13 +88,14 @@ export default function ProductInfo({ product }: ProductInfoProps) {
           <>
             <div className="flex items-center gap-0.5">
               {Array.from({ length: 5 }).map((_, index) => (
-                <FaStar
+                <Star
                   key={index}
                   className={`size-4 ${
                     index < Math.round(rating)
-                      ? "text-[#FACC15]"
-                      : "text-gray-200"
+                      ? "fill-current text-[#FACC15]"
+                      : "fill-current text-gray-200"
                   }`}
+                  strokeWidth={0}
                 />
               ))}
             </div>

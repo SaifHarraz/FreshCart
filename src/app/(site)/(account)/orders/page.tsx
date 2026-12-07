@@ -1,5 +1,5 @@
-import OrdersPageView from "@/features/account/components/OrdersPageView/OrdersPageView";
-import { accountOrders } from "@/features/account/data/account-page.data";
+import OrdersPageView from "@/features/orders/components/OrdersPageView/OrdersPageView";
+import { accountOrders } from "@/features/orders/data/orders.data";
 
 export default function Page() {
   return <OrdersPageView orders={accountOrders} />;

@@ -10,3 +10,6 @@ export interface Subcategory {
 }
 
 export type SubcategoriesResponse = ListingResponse<Subcategory>;
+export type SubcategoryCardProps = { subcategory: Subcategory };
+export type SubcategoryGridProps = { subcategories: Subcategory[] };
+export type SubcategoriesPageProps = { params: Promise<{ id: string }> };

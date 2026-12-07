@@ -67,3 +67,18 @@ export type SiteHeaderProps = Omit<
   NavbarProps,
   "user" | "sessionStatus" | "onLogout"
 >;
+
+export type PromoMessagesProps = { items: PromoItem[] };
+export type ContactLinksProps = { phone: ContactItem; email: ContactItem };
+export type AccountLinksProps = {
+  sessionStatus: SessionStatus;
+  user?: HeaderUser | null;
+  onSignOut?: () => void;
+};
+export type SearchBarProps = { onSearch?: (query: string) => void };
+export type NavigationLinksProps = {
+  items: HeaderNavItem[];
+  mobile?: boolean;
+  onNavigate?: () => void;
+};
+export type AccountMenuProps = { user: HeaderUser; onLogout?: () => void };

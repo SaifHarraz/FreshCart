@@ -1,36 +1,314 @@
+
 import Link from "next/link";
-import { ArrowLeft, Check, LockKeyhole, Minus, Plus, ShoppingCart, Tag, Trash2, Truck } from "lucide-react";
+import {
+  ArrowLeft,
+  Check,
+  LockKeyhole,
+  Minus,
+  Plus,
+  ShoppingCart,
+  Tag,
+  Trash2,
+  Truck,
+} from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import AccountContentHeading from "../AccountContentHeading/AccountContentHeading";
 import AccountProductImage from "../AccountProductImage/AccountProductImage";
-import type { CartPageProps } from "../../types/account.types";
 
-const currency = (amount: number) => new Intl.NumberFormat("en-US").format(amount);
+import type { CartPageProps} from "../../types/cart.types";
 
-export default function CartPageView({ items }: CartPageProps) {
-  const count = items.reduce((sum, item) => sum + (item.quantity ?? 1), 0);
-  const subtotal = items.reduce((sum, item) => sum + item.price * (item.quantity ?? 1), 0);
+const currency = (amount: number) =>
+  new Intl.NumberFormat("en-US").format(amount);
 
-  return <div className="bg-gray-50/70">
-    <div className="mx-auto w-full max-w-screen-2xl px-4 py-7 md:py-8">
-      <AccountContentHeading title="Shopping Cart" icon={ShoppingCart} description={<span>You have <b className="text-green-600">{count} items</b> in your cart</span>} />
-      {items.length === 0 ? <div className="my-10 rounded-2xl border bg-white px-5 py-14 text-center"><ShoppingCart className="mx-auto size-10 text-gray-300"/><h2 className="mt-4 text-lg font-semibold">Your cart is empty</h2><p className="mt-1 text-sm text-gray-500">Browse the catalog and add products you love.</p><Button className="mt-5" nativeButton={false} render={<Link href="/products">Continue Shopping</Link>}/></div> : <div className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_480px] xl:gap-8">
-        <section aria-label="Cart items" className="space-y-3">{items.map((item) => <article key={item._id} className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm sm:p-5">
-          <div className="grid gap-4 sm:grid-cols-[112px_minmax(0,1fr)_auto] sm:items-center">
-            <AccountProductImage src={item.imageCover} alt={item.title} className="size-24 sm:size-28"/>
-            <div className="min-w-0 self-start sm:self-center"><h2 className="font-semibold text-gray-900">{item.title}</h2><div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-gray-500"><span className="rounded-full bg-green-50 px-2.5 py-1 text-green-700">{item.categoryName ?? "Product"}</span>{item.sku && <span>· &nbsp;SKU: {item.sku}</span>}</div><p className="mt-3 font-bold text-green-600">{currency(item.price)} EGP <span className="text-xs font-normal text-gray-400">per unit</span></p>
-              <div className="mt-4 inline-flex items-center gap-1 rounded-xl border bg-gray-50 p-1"><Button aria-label="Decrease quantity" variant="outline" size="icon" className="size-8 bg-white" type="button"><Minus className="size-4"/></Button><span className="min-w-8 text-center text-sm font-semibold">{item.quantity ?? 1}</span><Button aria-label="Increase quantity" size="icon" className="size-8" type="button"><Plus className="size-4"/></Button></div>
-            </div>
-            <div className="flex items-end justify-between gap-4 sm:flex-col sm:items-end"><div className="text-right"><span className="block text-xs text-gray-400">Total</span><b className="text-lg text-gray-900">{currency(item.price * (item.quantity ?? 1))}<span className="text-xs font-normal text-gray-400"> EGP</span></b></div><Button type="button" variant="outline" size="icon" aria-label={`Remove ${item.title}`} className="border-red-200 bg-red-50 text-red-500 hover:bg-red-100"><Trash2 className="size-4"/></Button></div>
+export default function CartPageView({
+  cart,
+  numOfCartItems,
+}: CartPageProps) {
+  const items = cart.products;
+  const count = numOfCartItems;
+  const subtotal = cart.totalCartPrice;
+
+  return (
+    <div className="bg-gray-50/70">
+      <div className="mx-auto w-full max-w-screen-2xl px-4 py-7 md:py-8">
+
+        <AccountContentHeading
+          title="Shopping Cart"
+          icon={ShoppingCart}
+          description={
+            <span>
+              You have{" "}
+              <b className="text-green-600">{count} items</b>{" "}
+              in your cart
+            </span>
+          }
+        />
+
+        {items.length === 0 ? (
+          <div className="my-10 rounded-2xl border bg-white px-5 py-14 text-center">
+            <ShoppingCart className="mx-auto size-10 text-gray-300" />
+
+            <h2 className="mt-4 text-lg font-semibold">
+              Your cart is empty
+            </h2>
+
+            <p className="mt-1 text-sm text-gray-500">
+              Browse the catalog and add products you love.
+            </p>
+
+            <Button
+              className="mt-5"
+              nativeButton={false}
+              render={<Link href="/products">Continue Shopping</Link>}
+            />
           </div>
-          <span className="ml-1 mt-2 inline-flex items-center gap-1 rounded-full bg-green-500 px-2.5 py-0.5 text-[11px] font-medium text-white"><Check className="size-3"/> In Stock</span>
-        </article>)}
-        <div className="flex items-center justify-between border-t border-gray-200 pt-4 text-sm"><Link href="/products" className="inline-flex items-center gap-2 text-green-700 hover:text-green-800"><ArrowLeft className="size-4"/> Continue Shopping</Link><Button type="button" variant="ghost" className="text-gray-400"><Trash2 className="size-4"/> Clear all items</Button></div></section>
-        <aside className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
-          <div className="bg-gradient-to-r from-green-600 to-green-700 px-5 py-4 text-white"><h2 className="flex items-center gap-2 text-lg font-semibold"><LockKeyhole className="size-4"/>Order Summary</h2><p className="mt-1 text-sm text-white/90">{count} items in your cart</p></div>
-          <div className="space-y-5 p-5"><div className="flex items-center gap-3 rounded-xl bg-gradient-to-r from-green-50 to-gray-100 p-4 text-green-700"><span className="flex size-10 items-center justify-center rounded-full bg-green-100"><Truck className="size-5"/></span><div><b>Free Shipping!</b><p className="text-sm">You qualify for free delivery</p></div></div><dl className="space-y-3 text-sm"><div className="flex justify-between text-gray-600"><dt>Subtotal</dt><dd>{currency(subtotal)} EGP</dd></div><div className="flex justify-between text-gray-600"><dt>Shipping</dt><dd className="text-green-600">FREE</dd></div><div className="flex justify-between border-t border-dashed pt-3 font-semibold text-gray-900"><dt>Total</dt><dd className="text-xl">{currency(subtotal)} <span className="text-xs font-normal text-gray-400">EGP</span></dd></div></dl><Button type="button" variant="outline" className="h-11 w-full border-dashed text-gray-600"><Tag className="size-4"/> Apply Promo Code</Button><Button className="h-12 w-full bg-gradient-to-r from-green-600 to-green-700 text-base" nativeButton={false} render={<Link href="/checkout"><LockKeyhole className="size-4"/> Secure Checkout</Link>}/><div className="flex justify-center gap-5 text-xs text-gray-500"><span className="text-green-600">♢ <span className="text-gray-500">Secure Payment</span></span><span className="text-blue-500">▣ <span className="text-gray-500">Fast Delivery</span></span></div><Link href="/products" className="block pt-1 text-center text-sm text-green-700">← Continue Shopping</Link></div>
-        </aside>
-      </div>}
+        ) : (
+          <div className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_480px] xl:gap-8">
+
+            {/* Cart Items */}
+            <section aria-label="Cart items" className="space-y-3">
+
+              {items.map((item) => {
+                const product = item.product;
+                const itemTotal = item.price * item.count;
+                const inStock = product.quantity > 0;
+
+                return (
+                  <article
+                    key={item._id}
+                    className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm sm:p-5"
+                  >
+                    <div className="grid gap-4 sm:grid-cols-[112px_minmax(0,1fr)_auto] sm:items-center">
+
+                      <AccountProductImage
+                        src={product.imageCover}
+                        alt={product.title}
+                        className="size-24 sm:size-28"
+                      />
+
+                      {/* Product Information */}
+                      <div className="min-w-0 self-start sm:self-center">
+
+                        <h2 className="font-semibold text-gray-900">
+                          {product.title}
+                        </h2>
+
+                        <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-gray-500">
+                          <span className="rounded-full bg-green-50 px-2.5 py-1 text-green-700">
+                            {product.category?.name ?? "Product"}
+                          </span>
+
+                          {product.brand?.name && (
+                            <span>· {product.brand.name}</span>
+                          )}
+                        </div>
+
+                        <p className="mt-3 font-bold text-green-600">
+                          {currency(item.price)} EGP{" "}
+                          <span className="text-xs font-normal text-gray-400">
+                            per unit
+                          </span>
+                        </p>
+
+                        {/* Quantity */}
+                        <div className="mt-4 inline-flex items-center gap-1 rounded-xl border bg-gray-50 p-1">
+
+                          <Button
+                            aria-label="Decrease quantity"
+                            variant="outline"
+                            size="icon"
+                            className="size-8 bg-white"
+                            type="button"
+                            disabled={item.count <= 1}
+                          >
+                            <Minus className="size-4" />
+                          </Button>
+
+                          <span className="min-w-8 text-center text-sm font-semibold">
+                            {item.count}
+                          </span>
+
+                          <Button
+                            aria-label="Increase quantity"
+                            size="icon"
+                            className="size-8"
+                            type="button"
+                            disabled={item.count >= product.quantity}
+                          >
+                            <Plus className="size-4" />
+                          </Button>
+
+                        </div>
+                      </div>
+
+                      {/* Item Total */}
+                      <div className="flex items-end justify-between gap-4 sm:flex-col sm:items-end">
+
+                        <div className="text-right">
+                          <span className="block text-xs text-gray-400">
+                            Total
+                          </span>
+
+                          <b className="text-lg text-gray-900">
+                            {currency(itemTotal)}
+                            <span className="text-xs font-normal text-gray-400">
+                              {" "}EGP
+                            </span>
+                          </b>
+                        </div>
+
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="icon"
+                          aria-label={`Remove ${product.title}`}
+                          className="border-red-200 bg-red-50 text-red-500 hover:bg-red-100"
+                        >
+                          <Trash2 className="size-4" />
+                        </Button>
+
+                      </div>
+                    </div>
+
+                    {/* Stock Status */}
+                    <span
+                      className={`ml-1 mt-2 inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium text-white ${
+                        inStock ? "bg-green-500" : "bg-red-500"
+                      }`}
+                    >
+                      {inStock && <Check className="size-3" />}
+                      {inStock ? "In Stock" : "Out of Stock"}
+                    </span>
+
+                  </article>
+                );
+              })}
+
+              {/* Cart Actions */}
+              <div className="flex items-center justify-between border-t border-gray-200 pt-4 text-sm">
+
+                <Link
+                  href="/products"
+                  className="inline-flex items-center gap-2 text-green-700 hover:text-green-800"
+                >
+                  <ArrowLeft className="size-4" />
+                  Continue Shopping
+                </Link>
+
+                <Button
+                  type="button"
+                  variant="ghost"
+                  className="text-gray-400"
+                >
+                  <Trash2 className="size-4" />
+                  Clear all items
+                </Button>
+
+              </div>
+            </section>
+
+            {/* Order Summary */}
+            <aside className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
+
+              <div className="bg-gradient-to-r from-green-600 to-green-700 px-5 py-4 text-white">
+
+                <h2 className="flex items-center gap-2 text-lg font-semibold">
+                  <LockKeyhole className="size-4" />
+                  Order Summary
+                </h2>
+
+                <p className="mt-1 text-sm text-white/90">
+                  {count} items in your cart
+                </p>
+
+              </div>
+
+              <div className="space-y-5 p-5">
+
+                <div className="flex items-center gap-3 rounded-xl bg-gradient-to-r from-green-50 to-gray-100 p-4 text-green-700">
+
+                  <span className="flex size-10 items-center justify-center rounded-full bg-green-100">
+                    <Truck className="size-5" />
+                  </span>
+
+                  <div>
+                    <b>Free Shipping!</b>
+                    <p className="text-sm">
+                      You qualify for free delivery
+                    </p>
+                  </div>
+
+                </div>
+
+                <dl className="space-y-3 text-sm">
+
+                  <div className="flex justify-between text-gray-600">
+                    <dt>Subtotal</dt>
+                    <dd>{currency(subtotal)} EGP</dd>
+                  </div>
+
+                  <div className="flex justify-between text-gray-600">
+                    <dt>Shipping</dt>
+                    <dd className="text-green-600">FREE</dd>
+                  </div>
+
+                  <div className="flex justify-between border-t border-dashed pt-3 font-semibold text-gray-900">
+                    <dt>Total</dt>
+
+                    <dd className="text-xl">
+                      {currency(subtotal)}
+                      <span className="text-xs font-normal text-gray-400">
+                        {" "}EGP
+                      </span>
+                    </dd>
+                  </div>
+
+                </dl>
+
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="h-11 w-full border-dashed text-gray-600"
+                >
+                  <Tag className="size-4" />
+                  Apply Promo Code
+                </Button>
+
+                <Button
+                  className="h-12 w-full bg-gradient-to-r from-green-600 to-green-700 text-base"
+                  nativeButton={false}
+                  render={
+                    <Link href="/checkout">
+                      <LockKeyhole className="size-4" />
+                      Secure Checkout
+                    </Link>
+                  }
+                />
+
+                <div className="flex justify-center gap-5 text-xs text-gray-500">
+                  <span className="text-green-600">
+                    ♢ <span className="text-gray-500">Secure Payment</span>
+                  </span>
+
+                  <span className="text-blue-500">
+                    ▣ <span className="text-gray-500">Fast Delivery</span>
+                  </span>
+                </div>
+
+                <Link
+                  href="/products"
+                  className="block pt-1 text-center text-sm text-green-700"
+                >
+                  ← Continue Shopping
+                </Link>
+
+              </div>
+            </aside>
+
+          </div>
+        )}
+      </div>
     </div>
-  </div>;
+  );
 }

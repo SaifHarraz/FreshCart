@@ -2,13 +2,7 @@
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 
-import type { HeaderNavItem } from "../../types";
-
-interface NavigationLinksProps {
-  items: HeaderNavItem[];
-  mobile?: boolean;
-  onNavigate?: () => void;
-}
+import type { NavigationLinksProps } from "../../types";
 
 export default function NavigationLinks({
   items,

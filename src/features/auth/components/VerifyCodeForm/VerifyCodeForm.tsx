@@ -10,8 +10,9 @@ import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { requestPasswordReset, verifyPasswordResetCode } from "@/features/auth/actions/auth.actions";
-import { verifyCodeSchema, type VerifyCodeFormValues } from "@/features/auth/schemas/auth.schemas";
-import { showFormResultToast, showValidationToast } from "@/lib/form-feedback";
+import { verifyCodeSchema } from "@/features/auth/schemas/auth.schemas";
+import type { VerifyCodeFormValues } from "@/features/auth/types/auth.types";
+import { toast } from "@/components/ui/toast";
 import { RecoveryProgress } from "../RecoveryLayout/RecoveryLayout";
 import type { VerifyCodeFormProps } from "../../types/recovery-page.types";
 
@@ -29,15 +30,15 @@ export default function VerifyCodeForm({ email }: VerifyCodeFormProps) {
       if (!result?.success) {
         if (result?.fieldErrors?.resetCode) form.setError("resetCode", { message: result.fieldErrors.resetCode });
         form.setError("root.server", { message: result?.message ?? "Unable to verify the code. Please try again." });
-        showFormResultToast(result, { success: "Code verified", error: "Code verification failed", successFallback: "Your reset code is verified.", errorFallback: "Unable to verify the code. Please try again." });
+        toast.add({ title: "Code verification failed", description: result.message, type: "error" });
         return;
       }
-      showFormResultToast(result, { success: "Code verified", error: "Code verification failed", successFallback: "Your reset code is verified.", errorFallback: "Unable to verify the code. Please try again." });
+      toast.add({ title: "Code verified", description: result.message, type: "success" });
       router.push(`/reset-password?email=${encodeURIComponent(email)}`);
     } catch (error) {
       const message = error instanceof Error ? error.message : "Unable to verify the code. Please try again.";
       form.setError("root.server", { message });
-      showFormResultToast({ success: false, message }, { success: "Code verified", error: "Code verification failed", successFallback: "Your reset code is verified.", errorFallback: "Unable to verify the code. Please try again." });
+      toast.add({ title: "Code verification failed", description: message, type: "error" });
     }
   }
 
@@ -48,19 +49,19 @@ export default function VerifyCodeForm({ email }: VerifyCodeFormProps) {
       const result = await requestPasswordReset({ email });
       setResendMessage(result.message);
       setResendError(!result.success);
-      showFormResultToast(result, { success: "Code resent", error: "Could not resend code", successFallback: "Check your email for the reset code.", errorFallback: "Unable to resend the code. Please try again." });
+      toast.add({ title: result.success ? "Code resent" : "Could not resend code", description: result.message, type: result.success ? "success" : "error" });
     } catch (error) {
       const message = error instanceof Error ? error.message : "Unable to resend the code. Please try again.";
       setResendMessage(message);
       setResendError(true);
-      showFormResultToast({ success: false, message }, { success: "Code resent", error: "Could not resend code", successFallback: "Check your email for the reset code.", errorFallback: "Unable to resend the code. Please try again." });
+      toast.add({ title: "Could not resend code", description: message, type: "error" });
     } finally {
       setIsResending(false);
     }
   }
 
   return <><h2 className="mt-4 text-2xl font-bold text-gray-800">Check Your Email</h2><p className="mt-2 text-sm text-gray-600">Enter the 6-digit code sent to <span className="break-all">{email}</span></p><RecoveryProgress step={2}/>
-    <form onSubmit={form.handleSubmit(onSubmit, (errors) => showValidationToast(errors, "Code verification failed"))} noValidate className="mt-7 text-left">
+    <form onSubmit={form.handleSubmit(onSubmit, (errors) => toast.add({ title: "Code verification failed", description: errors[Object.keys(errors)[0] as keyof typeof errors]?.message ?? "Please check the highlighted fields and try again.", type: "error" }))} noValidate className="mt-7 text-left">
       <FieldGroup><Controller name="resetCode" control={form.control} render={({ field, fieldState }) => (
         <Field data-invalid={fieldState.invalid} className="gap-2"><FieldLabel htmlFor={field.name} className="text-sm font-medium text-gray-700">Verification Code</FieldLabel><Input {...field} id={field.name} inputMode="numeric" autoComplete="one-time-code" maxLength={6} placeholder="• • • • • •" className="h-15 text-center text-lg tracking-[0.6em] placeholder:text-gray-400 placeholder:tracking-[0.6em]" aria-invalid={fieldState.invalid}/><ShieldCheck className="mt-1 size-4 text-gray-400"/><FieldError errors={[fieldState.error]}/></Field>
       )}/></FieldGroup>

@@ -31,7 +31,6 @@ export const signupSchema = z
     path: ["rePassword"],
     message: "Passwords do not match.",
   });
-
 export const forgotPasswordSchema = z.object({ email });
 export const verifyCodeSchema = z.object({
   resetCode: z.string().regex(/^\d{6}$/, "Enter the 6-digit code."),
@@ -47,15 +46,3 @@ export const resetPasswordSchema = z
     path: ["rePassword"],
     message: "Passwords do not match.",
   });
-
-export type LoginFormValues = z.infer<typeof loginSchema>;
-export type SignupFormValues = z.infer<typeof signupSchema>;
-export type ForgotPasswordFormValues = z.infer<typeof forgotPasswordSchema>;
-export type VerifyCodeFormValues = z.infer<typeof verifyCodeSchema>;
-export type ResetPasswordFormValues = z.infer<typeof resetPasswordSchema>;
-
-export type AuthActionResult = {
-  success: boolean;
-  message: string;
-  fieldErrors?: Record<string, string>;
-};

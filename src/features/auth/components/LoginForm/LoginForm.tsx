@@ -12,11 +12,10 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Field, FieldContent, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
-import { signin } from "@/features/auth/actions/auth.actions";
-import { loginSchema, type LoginFormValues } from "@/features/auth/schemas/auth.schemas";
-import { showFormResultToast, showValidationToast } from "@/lib/form-feedback";
-import {signIn} from "next-auth/react"
+import { loginSchema } from "@/features/auth/schemas/auth.schemas";
+import type { LoginFormValues } from "@/features/auth/types/auth.types";
 import { toast } from "@/components/ui/toast";
+import {signIn} from "next-auth/react"
 
 export default function LoginForm() {
   const router = useRouter();
@@ -36,7 +35,6 @@ export default function LoginForm() {
       //   for (const [name, message] of Object.entries(result?.fieldErrors ?? {})) {
       //     if (name === "email" || name === "password") form.setError(name, { message });
       //   }
-      //   showFormResultToast(result, { success: "Login successful", error: "Login failed", successFallback: "Welcome back.", errorFallback: "Unable to sign in. Please try again." });
       //   return;
       // }
       if (response?.ok) {
@@ -45,7 +43,6 @@ export default function LoginForm() {
           title: "Login successful Welcome back",
         }) 
         router.push("/")
-        // showFormResultToast(response, { success: "Login successful", error: "Login failed", successFallback: "Welcome back.", errorFallback: "Unable to sign in. Please try again." });
         
       }
       else {
@@ -53,12 +50,10 @@ export default function LoginForm() {
           type: "error",
           title: "Login failed",
         }) 
-        // showFormResultToast(response, { success: "Login successful", error: "Login failed", successFallback: "Welcome back.", errorFallback: "Unable to sign in. Please try again." });
       }
       // router.push("/");
       // router.refresh();
  
-      // showFormResultToast({ success: false, message: "failed to login" ? error.message : undefined }, { success: "Login successful", error: "Login failed", successFallback: "Welcome back.", errorFallback: "Unable to sign in. Please try again." });
     
   }
 
@@ -72,7 +67,7 @@ export default function LoginForm() {
         <Button type="button" variant="outline"   onClick={() => signIn("facebook", { callbackUrl: "/" })} className="h-12 w-full gap-3 border-gray-200 text-gray-700"><FaFacebookF className="size-4 text-blue-600" aria-hidden="true"/>Continue with Facebook</Button>
       </div>
       <div className="my-6 flex items-center gap-3 text-xs font-medium text-gray-500"><Separator className="flex-1"/><span>OR CONTINUE WITH EMAIL</span><Separator className="flex-1"/></div>
-      <form onSubmit={form.handleSubmit(onSubmit, (errors) => showValidationToast(errors, "Login failed"))} noValidate className="text-left">
+      <form onSubmit={form.handleSubmit(onSubmit, (errors) => toast.add({ title: "Login failed", description: errors[Object.keys(errors)[0] as keyof typeof errors]?.message ?? "Please check the highlighted fields and try again.", type: "error" }))} noValidate className="text-left">
         <FieldGroup className="gap-5">
           <Controller name="email" control={form.control} render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid} className="gap-2"><FieldLabel htmlFor={field.name} className="text-xs text-gray-700">Email Address</FieldLabel><span className="relative"><Mail className="absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-gray-400" aria-hidden="true"/><Input {...field} id={field.name} type="email" autoComplete="email" placeholder="Enter your email" className="h-13 pl-11" aria-invalid={fieldState.invalid}/></span><FieldError errors={[fieldState.error]}/></Field>

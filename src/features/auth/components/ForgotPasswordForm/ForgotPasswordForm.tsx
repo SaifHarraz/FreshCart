@@ -9,8 +9,9 @@ import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { requestPasswordReset } from "@/features/auth/actions/auth.actions";
-import { forgotPasswordSchema, type ForgotPasswordFormValues } from "@/features/auth/schemas/auth.schemas";
-import { showFormResultToast, showValidationToast } from "@/lib/form-feedback";
+import { forgotPasswordSchema } from "@/features/auth/schemas/auth.schemas";
+import type { ForgotPasswordFormValues } from "@/features/auth/types/auth.types";
+import { toast } from "@/components/ui/toast";
 import { RecoveryProgress } from "../RecoveryLayout/RecoveryLayout";
 import type { ForgotPasswordFormProps } from "../../types/recovery-page.types";
 
@@ -25,20 +26,20 @@ export default function ForgotPasswordForm({ email = "" }: ForgotPasswordFormPro
       if (!result?.success) {
         if (result?.fieldErrors?.email) form.setError("email", { message: result.fieldErrors.email });
         form.setError("root.server", { message: result?.message ?? "Unable to send a reset code. Please try again." });
-        showFormResultToast(result, { success: "Reset code sent", error: "Password reset request failed", successFallback: "Check your email for the reset code.", errorFallback: "Unable to send a reset code. Please try again." });
+        toast.add({ title: "Password reset request failed", description: result.message, type: "error" });
         return;
       }
-      showFormResultToast(result, { success: "Reset code sent", error: "Password reset request failed", successFallback: "Check your email for the reset code.", errorFallback: "Unable to send a reset code. Please try again." });
+      toast.add({ title: "Reset code sent", description: result.message, type: "success" });
       router.push(`/verify-code?email=${encodeURIComponent(values.email)}`);
     } catch (error) {
       const message = error instanceof Error ? error.message : "Unable to send a reset code. Please try again.";
       form.setError("root.server", { message });
-      showFormResultToast({ success: false, message }, { success: "Reset code sent", error: "Password reset request failed", successFallback: "Check your email for the reset code.", errorFallback: "Unable to send a reset code. Please try again." });
+      toast.add({ title: "Password reset request failed", description: message, type: "error" });
     }
   }
 
   return <><h2 className="mt-4 text-2xl font-bold text-gray-800">Forgot Password?</h2><p className="mt-2 text-sm text-gray-600 sm:text-base">No worries, we&apos;ll send you a reset code</p><RecoveryProgress step={1}/>
-    <form onSubmit={form.handleSubmit(onSubmit, (errors) => showValidationToast(errors, "Password reset request failed"))} noValidate className="mt-7 text-left">
+    <form onSubmit={form.handleSubmit(onSubmit, (errors) => toast.add({ title: "Password reset request failed", description: errors[Object.keys(errors)[0] as keyof typeof errors]?.message ?? "Please check the highlighted fields and try again.", type: "error" }))} noValidate className="mt-7 text-left">
       <FieldGroup><Controller name="email" control={form.control} render={({ field, fieldState }) => (
         <Field data-invalid={fieldState.invalid} className="gap-2"><FieldLabel htmlFor={field.name} className="text-sm font-medium text-gray-700">Email Address</FieldLabel><span className="relative"><Mail className="absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-gray-400"/><Input {...field} id={field.name} type="email" autoComplete="email" placeholder="Enter your email address" className="h-13 pl-11" aria-invalid={fieldState.invalid}/></span><FieldError errors={[fieldState.error]}/></Field>
       )}/></FieldGroup>

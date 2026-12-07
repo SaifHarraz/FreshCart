@@ -1,10 +1,6 @@
 
-import type { Subcategory } from "../../types/subcategory.types";
+import type { SubcategoryGridProps } from "../../types/subcategory.types";
 import SubcategoryCard from "../SubcategoryCard/SubcategoryCard";
-
-interface SubcategoryGridProps {
-  subcategories: Subcategory[];
-}
 
 export default function SubcategoryGrid({
   subcategories,

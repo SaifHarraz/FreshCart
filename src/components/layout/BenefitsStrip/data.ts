@@ -1,9 +1,4 @@
-import {
-  FaTruckFast,
-  FaRotateLeft,
-  FaShieldHalved,
-  FaHeadset,
-} from "react-icons/fa6";
+import { Headset, RotateCcw, ShieldCheck, Truck } from "lucide-react";
 
 import type { BenefitItem } from "./types";
 
@@ -12,24 +7,24 @@ export const benefitItems: BenefitItem[] = [
     id: "free-shipping",
     title: "Free Shipping",
     description: "On orders over 500 EGP",
-    icon: FaTruckFast,
+    icon: Truck,
   },
   {
     id: "easy-returns",
     title: "Easy Returns",
     description: "14-day return policy",
-    icon: FaRotateLeft,
+    icon: RotateCcw,
   },
   {
     id: "secure-payment",
     title: "Secure Payment",
     description: "100% secure checkout",
-    icon: FaShieldHalved,
+    icon: ShieldCheck,
   },
   {
     id: "customer-support",
     title: "24/7 Support",
     description: "Contact us anytime",
-    icon: FaHeadset,
+    icon: Headset,
   },
 ];

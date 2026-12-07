@@ -13,7 +13,7 @@ import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Field, FieldError } from "@/components/ui/field";
 import { newsletterSchema, type NewsletterFormValues } from "@/features/home/schemas/newsletter.schema";
-import { showFormResultToast, showValidationToast } from "@/lib/form-feedback";
+import { toast } from "@/components/ui/toast";
 
 const benefits = [
   { label: "Fresh Picks Weekly", icon: Leaf },
@@ -32,7 +32,7 @@ export default function HomeNewsletter() {
     form.setError("root.server", {
       message,
     });
-    showFormResultToast({ success: false, message }, { success: "Subscribed", error: "Subscription unavailable", successFallback: "You are subscribed to FreshCart updates.", errorFallback: message });
+    toast.add({ title: "Subscription unavailable", description: message, type: "error" });
   }
 
   return (
@@ -152,7 +152,7 @@ export default function HomeNewsletter() {
               </div>
 
               {/* Subscribe form */}
-              <form className="pt-2" noValidate onSubmit={form.handleSubmit(onSubmit, (errors) => showValidationToast(errors, "Subscription failed"))}>
+              <form className="pt-2" noValidate onSubmit={form.handleSubmit(onSubmit, (errors) => toast.add({ title: "Subscription failed", description: errors[Object.keys(errors)[0] as keyof typeof errors]?.message ?? "Please check the highlighted fields and try again.", type: "error" }))}>
                 <div className="flex flex-col gap-3 sm:flex-row">
                   <Controller name="email" control={form.control} render={({ field, fieldState }) => (
                     <Field data-invalid={fieldState.invalid} className="min-w-0 flex-1 gap-1">

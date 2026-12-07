@@ -12,15 +12,10 @@ import {
   Settings,
   UserRound,
 } from "lucide-react";
-import type { HeaderUser } from "../../types";
+import type { AccountMenuProps } from "../../types";
 import { accountLinks } from "../../header-config";
 
 
-
-interface AccountMenuProps {
-  user: HeaderUser ;
-  onLogout?: () => void;
-}
 
 const accountIcons = [
   UserRound,

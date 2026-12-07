@@ -1,5 +1,5 @@
-import ProfileSettingsPageView from "@/features/account/components/ProfileSettingsPageView/ProfileSettingsPageView";
-import { accountProfile } from "@/features/account/data/account-page.data";
+import ProfileSettingsPageView from "@/features/profile/components/ProfileSettingsPageView/ProfileSettingsPageView";
+import { accountProfile } from "@/features/profile/data/profile.data";
 
 export default function Page() {
   return <ProfileSettingsPageView profile={accountProfile} />;

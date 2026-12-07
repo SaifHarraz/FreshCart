@@ -1,9 +1,8 @@
 import { Suspense } from "react";
 
 import SubcategoryPageSkeleton from "@/features/subcategories/components/SubcategoryPageSkeleton/SubcategoryPageSkeleton";
-import SubcategoryContent, {
-  SubcategoriesPageProps,
-} from "@/features/subcategories/components/SubcategoryContent/SubcategoryContent";
+import SubcategoryContent from "@/features/subcategories/components/SubcategoryContent/SubcategoryContent";
+import type { SubcategoriesPageProps } from "@/features/subcategories/types/subcategory.types";
 import SubcategoryPageHeader from "@/features/subcategories/components/SubcategoryPageHeader/SubcategoryPageHeader";
 
 export default function SubcategoriesPage({

@@ -5,14 +5,8 @@ import {
   UserPlus,
 } from "lucide-react";
 
-import type { HeaderUser, SessionStatus } from "../../types";
+import type { AccountLinksProps } from "../../types";
 import { Spinner } from "@/components/ui/spinner";
-
-type AccountLinksProps = {
-  sessionStatus: SessionStatus;
-  user?: HeaderUser | null;
-  onSignOut?: () => void;
-};
 
 export function AccountLinks({
   sessionStatus,

@@ -4,7 +4,7 @@ description: "Prevents overengineering when designing, implementing, refactoring
 license: MIT
 compatibility: Works in any Agent Skills-compatible runtime (Claude Code, Kiro, Cursor, GitHub Copilot, VS Code).
 metadata:
-  version: "1.1.0"
+   version: "1.2.0"
 ---
 
 # Boring Engineering
@@ -33,20 +33,48 @@ Search the codebase before implementing. Prefer extending an existing solution o
 
 Ask: what is the simplest correct implementation?
 
-First, name the built-in. Before writing any parsing, formatting, validation, retry, or data-shaping logic, name the standard library or platform feature that already does it. If you can name it, use it — even if you have to look up its exact API. Hand-rolling a built-in is a defect, not a style choice.
+First, identify whether a standard library or platform feature already solves the problem. Prefer established built-ins over hand-rolled implementations when they satisfy the actual requirements and improve clarity.
 
 Use current idiomatic language features — modern syntax is typically shorter and clearer. But existing project conventions win: a codebase on old style stays old style.
 
 Choose the implementation that a reasonably experienced developer can understand without explanation.
 
 Prefer:
-- Direct over indirect
-- Flat over nested
-- Explicit over generic
-- Inline over extracted (when logic is used only once)
-- Compact over sprawling: single-line statements where still readable (short object literals, simple returns); blank lines only between functions
+- Direct over unnecessarily indirect.
+- Flat over unnecessarily nested.
+- Explicit over unnecessarily generic.
+- Modern idiomatic language features when they improve clarity.
+- Reuse existing project conventions.
+- Extract functions when doing so meaningfully improves readability or separates a distinct responsibility.
+- Optimize for understandable code, not fewer lines or fewer characters.
 
-Two correct solutions? Take the one with fewer moving parts.
+Two correct solutions? Choose the one that best balances simplicity, readability, correctness, and maintainability.
+
+## Human-Readable Code
+
+Write code that feels natural, intentional, and easy for another developer to understand.
+
+The goal is not to make code look artificially minimal or to imitate a particular coding style. It should read like thoughtful engineering, not generated output.
+
+Prefer:
+- Natural, descriptive names that communicate the actual purpose of variables, functions, and components.
+- Straightforward control flow that a developer can follow without mentally untangling unnecessary layers.
+- Clear, conventional patterns over unusual or overly clever syntax.
+- Comments only when they explain *why* something is done, not repeat what the code already says.
+- Consistent code that fits naturally into the surrounding codebase.
+- Practical solutions that solve the problem directly, without unnecessary helpers, wrappers, abstractions, or boilerplate.
+
+Avoid code that:
+- Looks unnecessarily sophisticated for the problem being solved.
+- Introduces generic names, excessive comments, or redundant explanations.
+- Splits simple logic across multiple functions or files without a meaningful reason.
+- Uses excessive defensive checks, nested conditions, or elaborate error handling without a real requirement.
+- Follows repetitive patterns simply for the sake of consistency when a simpler approach is clearer.
+- Adds unnecessary types, interfaces, configuration, or intermediate variables that contribute no meaningful clarity.
+
+**The standard:** A developer reviewing the code should be able to understand what it does, why it is structured that way, and where to make changes without having to decode an unnecessarily complicated implementation.
+
+Never sacrifice correctness, readability, or maintainability just to make code appear less AI-generated.
 
 Implement that. Continue to Step 4.
 
@@ -66,20 +94,29 @@ For detailed decision trees and worked examples, read `references/decision-frame
 
 ## Step 5 — Final Review
 
-Before completing any task, run this checklist:
+Before completing any task, verify:
 
-- [ ] Could any block here be replaced by a standard library or platform built-in?
-- [ ] Does the exported name and signature match exactly what was asked?
-- [ ] Did I add anything the current requirement did not ask for?
-- [ ] Did I create an abstraction without enough proven evidence?
+- [ ] The implementation uses suitable standard library or platform features where appropriate.
+- [ ] Exported names and signatures match what was requested.
+- [ ] All required functionality and existing behavior are preserved.
+- [ ] Every feature and abstraction serves an actual requirement.
+- [ ] The solution is understandable and consistent with the project.
+- [ ] Defensive checks address real scenarios rather than hypothetical ones.
+- [ ] Error handling and validation are justified by actual requirements.
 
-If any box is checked — revise before finishing.
+If any item cannot be verified, review the implementation before finishing.
 
 Use `assets/decision-tree.md` as a quick reference for the full decision flow in one view.
 
 ## Output
+Keep responses proportional to the task.
 
-Solution code first. Then at most three short lines: what you skipped, when it becomes worth adding. Do not narrate which check fired or walk through the examples unless asked. If the explanation is longer than the code, cut the explanation.
+- Simple implementation: code first, followed by a brief explanation.
+- Complex implementation: explain important architectural decisions when useful.
+- Code review: provide actual findings, reasoning, and suggested improvements.
+- Learning requests: explain concepts and trade-offs clearly when asked.
+
+Avoid unnecessary narration, but never sacrifice important explanations just to keep the response short.
 
 ## Avoid
 
@@ -93,9 +130,9 @@ Solution code first. Then at most three short lines: what you skipped, when it b
 - Excessive file splitting for small, cohesive modules
 - Large architectural layers (service/repository/domain) for features that need three lines
 
-## When Complexity Is Allowed
+## When Complexity Is Justified
 
-Do not simplify by removing legitimate requirements. Complexity is always acceptable for:
+Additional complexity may be necessary for:
 
 - Security and authentication
 - Input validation and error handling
@@ -103,7 +140,17 @@ Do not simplify by removing legitimate requirements. Complexity is always accept
 - Measured performance requirements
 - Reliability and fault tolerance
 - Existing project architecture and conventions
-- Explicit requirements from stakeholders
+- Explicit stakeholder requirements
+
+The existence of a legitimate engineering concern does not justify unlimited defensive code.
+
+For example:
+- Handle actual API errors, not hypothetical response formats.
+- Validate inputs according to real application requirements.
+- Implement security checks required by the authentication flow.
+- Avoid repeating checks already guaranteed by an established contract.
+
+Complexity must still be proportional to the actual problem.
 
 ## Examples
 

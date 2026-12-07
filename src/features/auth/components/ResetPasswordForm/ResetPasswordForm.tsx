@@ -9,10 +9,11 @@ import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { resetPassword } from "@/features/auth/actions/auth.actions";
-import { resetPasswordSchema, type ResetPasswordFormValues } from "@/features/auth/schemas/auth.schemas";
+import { resetPasswordSchema } from "@/features/auth/schemas/auth.schemas";
+import type { ResetPasswordFormValues } from "@/features/auth/types/auth.types";
 import { RecoveryProgress } from "../RecoveryLayout/RecoveryLayout";
 import type { ResetPasswordFormProps } from "../../types/recovery-page.types";
-import { showFormResultToast, showValidationToast } from "@/lib/form-feedback";
+import { toast } from "@/components/ui/toast";
 
 export default function ResetPasswordForm({ email = "" }: ResetPasswordFormProps) {
   const router = useRouter();
@@ -28,20 +29,20 @@ export default function ResetPasswordForm({ email = "" }: ResetPasswordFormProps
         if (result?.fieldErrors?.email) form.setError("email", { message: result.fieldErrors.email });
         if (result?.fieldErrors?.newPassword) form.setError("newPassword", { message: result.fieldErrors.newPassword });
         form.setError("root.server", { message: result?.message ?? "Unable to reset your password. Please try again." });
-        showFormResultToast(result, { success: "Password reset", error: "Password reset failed", successFallback: "Your password has been updated. You can sign in.", errorFallback: "Unable to reset your password. Please try again." });
+        toast.add({ title: "Password reset failed", description: result.message, type: "error" });
         return;
       }
-      showFormResultToast(result, { success: "Password reset", error: "Password reset failed", successFallback: "Your password has been updated. You can sign in.", errorFallback: "Unable to reset your password. Please try again." });
+      toast.add({ title: "Password reset", description: result.message, type: "success" });
       router.push("/login?passwordReset=1");
     } catch (error) {
       const message = error instanceof Error ? error.message : "Unable to reset your password. Please try again.";
       form.setError("root.server", { message });
-      showFormResultToast({ success: false, message }, { success: "Password reset", error: "Password reset failed", successFallback: "Your password has been updated. You can sign in.", errorFallback: "Unable to reset your password. Please try again." });
+      toast.add({ title: "Password reset failed", description: message, type: "error" });
     }
   }
 
   return <><h2 className="mt-4 text-2xl font-bold text-gray-800">Create New Password</h2><p className="mt-2 text-sm text-gray-600">Your new password must be different from previous passwords</p><RecoveryProgress step={3}/>
-    <form onSubmit={form.handleSubmit(onSubmit, (errors) => showValidationToast(errors, "Password reset failed"))} noValidate className="mt-7 text-left">
+    <form onSubmit={form.handleSubmit(onSubmit, (errors) => toast.add({ title: "Password reset failed", description: errors[Object.keys(errors)[0] as keyof typeof errors]?.message ?? "Please check the highlighted fields and try again.", type: "error" }))} noValidate className="mt-7 text-left">
       <FieldGroup className="gap-5">
         <Controller name="newPassword" control={form.control} render={({ field, fieldState }) => (
           <Field data-invalid={fieldState.invalid} className="gap-2"><FieldLabel htmlFor={field.name} className="text-sm font-medium text-gray-700">New Password</FieldLabel><span className="relative"><LockKeyhole className="absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-gray-400"/><Input {...field} id={field.name} type={showPassword ? "text" : "password"} autoComplete="new-password" placeholder="Enter new password" className="h-13 pl-11 pr-11" aria-invalid={fieldState.invalid}/><button type="button" aria-label={showPassword ? "Hide new password" : "Show new password"} onClick={() => setShowPassword(!showPassword)} className="absolute top-1/2 right-3.5 -translate-y-1/2 text-gray-400">{showPassword ? <EyeOff className="size-4"/> : <Eye className="size-4"/>}</button></span><FieldError errors={[fieldState.error]}/></Field>

@@ -20,7 +20,7 @@ import {
 } from "@/components/ui/sheet";
 import { Field } from "@/components/ui/field";
 import { searchQuerySchema, type SearchQueryValues } from "@/features/search/schema/search-query.schema";
-import { showFormResultToast, showValidationToast } from "@/lib/form-feedback";
+import { toast } from "@/components/ui/toast";
 
 import type { MobileNavigationSheetProps } from "./types";
 
@@ -46,9 +46,9 @@ export default function MobileNavigationSheet({
     try {
       onSearch?.(values.query);
       closeSheet();
-      showFormResultToast({ success: true, message: values.query.trim() ? `Showing results for “${values.query.trim()}”.` : "Showing all products." }, { success: "Search submitted", error: "Search failed", successFallback: "Your search was submitted.", errorFallback: "Unable to search products. Please try again." });
+      toast.add({ title: "Search submitted", description: values.query.trim() ? `Showing results for “${values.query.trim()}”.` : "Showing all products.", type: "success" });
     } catch (error) {
-      showFormResultToast({ success: false, message: error instanceof Error ? error.message : undefined }, { success: "Search submitted", error: "Search failed", successFallback: "Your search was submitted.", errorFallback: "Unable to search products. Please try again." });
+      toast.add({ title: "Search failed", description: error instanceof Error ? error.message : "Unable to search products. Please try again.", type: "error" });
     }
   }
 
@@ -78,7 +78,7 @@ export default function MobileNavigationSheet({
         </div>
 
         {/* Search */}
-        <form onSubmit={searchForm.handleSubmit(handleSearch, (errors) => showValidationToast(errors, "Search failed"))} className="border-b border-gray-100 p-4">
+        <form onSubmit={searchForm.handleSubmit(handleSearch, (errors) => toast.add({ title: "Search failed", description: errors[Object.keys(errors)[0] as keyof typeof errors]?.message ?? "Please check the highlighted fields and try again.", type: "error" }))} className="border-b border-gray-100 p-4">
           <Controller name="query" control={searchForm.control} render={({ field }) => (
             <Field className="gap-0">
               <label htmlFor="mobile-search" className="sr-only">Search products</label>

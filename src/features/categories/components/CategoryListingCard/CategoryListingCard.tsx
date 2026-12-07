@@ -2,12 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Category } from "../../types/category.types";
-
-
-interface CategoryListingCardProps {
-  category: Category;
-}
+import type { CategoryListingCardProps } from "../../types/category.types";
 
 export default function CategoryListingCard({
   category,

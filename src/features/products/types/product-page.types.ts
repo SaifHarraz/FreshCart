@@ -23,3 +23,11 @@ export interface ProductInfoProps {
 export interface ProductBreadcrumbProps {
   product: Pick<Product, "title" | "category" | "subcategory">;
 }
+export type ProductCardProps = { product: Product };
+export type ProductsContentProps = { searchParams: Promise<{ page?: string }> };
+export type ProductsPaginationProps = {
+  currentPage: number;
+  totalPages: number;
+  getPageHref: (page: number) => string;
+};
+export type ProductPageProps = { params: Promise<{ id: string }> };
