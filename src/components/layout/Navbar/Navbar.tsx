@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Headset, Heart, Menu, ShoppingCart, UserRound } from "lucide-react";
@@ -12,6 +12,9 @@ import HeaderAction from "./HeaderAction/HeaderAction";
 import AccountMenu from "./AccountMenu/AccountMenu";
 import BrandLogo from "../BrandLogo/BrandLogo";
 import { Spinner } from "@/components/ui/spinner";
+import { getCartUser } from "@/features/cart/actions/cart.action";
+import { useCart } from "@/context/CartContext";
+import { authenticatedAccountLinks } from './../Footer/data';
 
 export default function Navbar({
   user,
@@ -25,6 +28,9 @@ export default function Navbar({
   onSearch,
 }: NavbarProps) {
   const [isMobileSheetOpen, setIsMobileSheetOpen] = useState(false);
+  const {numOfCartItems, updateNumOfCartItems}=useCart()
+  console.log("numOfCartItems",numOfCartItems);
+  
   const router = useRouter();
   const resolvedNavItems = navItems.map((item) => {
     if (item.href !== "/categories") return item;
@@ -42,7 +48,14 @@ export default function Navbar({
       children: [allCategoriesLink, ...categoryLinks],
     };
   });
-
+   useEffect(() => {
+    if (sessionStatus ==="authenticated") {
+      getCartUser().then(function (data) {
+        updateNumOfCartItems(data.numOfCartItems)
+      })
+    }
+   }, [updateNumOfCartItems,sessionStatus,numOfCartItems])
+   // as a better solution u can initialize the value of the context using props assigned to the contextProvider
   function handleSearch(query: string) {
     if (onSearch) {
       onSearch(query);
@@ -104,7 +117,7 @@ export default function Navbar({
                 <HeaderAction
                   href="/cart"
                   label="Cart"
-                  count={cartCount}
+                  count={numOfCartItems}
                   icon={<ShoppingCart className="h-5 w-5" />}
                 />
                 {user && <AccountMenu user={user} onLogout={onLogout} />}

@@ -10,9 +10,9 @@ import {
   Search,
   ShoppingCart,
   UserRound,
-  X,
+  X,ChevronDown
 } from "lucide-react";
-
+import { useState } from "react";
 import {
   Sheet,
   SheetContent,
@@ -33,6 +33,7 @@ export default function MobileNavigationSheet({
   onLogout,
   onSearch,
 }: MobileNavigationSheetProps) {
+  const [expandedItem, setExpandedItem] = useState<string | null>(null);
   const searchForm = useForm<SearchQueryValues>({
     resolver: zodResolver(searchQuerySchema),
     defaultValues: { query: "" },
@@ -91,40 +92,64 @@ export default function MobileNavigationSheet({
         </form>
 
         {/* Main navigation */}
-        <nav className="p-4">
-          <div className="space-y-1">
-            {navItems.map((item) => (
-              <div key={item.href}>
-                <Link
-                  href={item.href}
-                  onClick={closeSheet}
-                  className="flex items-center rounded-xl px-4 py-3 text-base font-medium text-gray-700 transition-colors hover:text-primary"
-                >
-                  {item.label}
-                </Link>
-                {item.children?.length ? (
-                  <div className="mb-2 ml-4 flex flex-col border-l border-gray-200 pl-3">
-                    {item.children.map((child) => (
-                      <Link
-                        key={child.href}
-                        href={child.href}
-                        onClick={closeSheet}
-                        className="py-2 text-sm text-gray-500 transition-colors hover:text-primary"
-                      >
-                        {child.label}
-                      </Link>
-                    ))}
-                  </div>
-                ) : null}
+<nav className="p-4">
+  <div className="space-y-1">
+    {navItems.map((item) => (
+      <div key={item.href}>
+        {item.children?.length ? (
+          <>
+            <button
+              type="button"
+              aria-expanded={expandedItem === item.href}
+              onClick={() =>
+                setExpandedItem((current) =>
+                  current === item.href ? null : item.href,
+                )
+              }
+              className="flex w-full items-center justify-between rounded-xl px-4 py-3 text-base font-medium text-gray-700 transition-colors hover:text-primary"
+            >
+              {item.label}
+
+              <ChevronDown
+                className={`size-4 transition-transform ${
+                  expandedItem === item.href ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+
+            {expandedItem === item.href && (
+              <div className="mb-2 ml-4 flex flex-col border-l border-gray-200 pl-3">
+                {item.children.map((child) => (
+                  <Link
+                    key={child.href}
+                    href={child.href}
+                    onClick={closeSheet}
+                    className="py-2 text-sm text-gray-500 transition-colors hover:text-primary"
+                  >
+                    {child.label}
+                  </Link>
+                ))}
               </div>
-            ))}
-          </div>
-        </nav>
+            )}
+          </>
+        ) : (
+          <Link
+            href={item.href}
+            onClick={closeSheet}
+            className="flex items-center rounded-xl px-4 py-3 text-base font-medium text-gray-700 transition-colors hover:text-primary"
+          >
+            {item.label}
+          </Link>
+        )}
+      </div>
+    ))}
+  </div>
+</nav>
 
         <div className="mx-4 border-t border-gray-100" />
 
         {/* Shopping links */}
-        <div className="space-y-1 p-4">
+        {user &&<div className="space-y-1 p-4">
           <Link
             href="/wishlist"
             onClick={closeSheet}
@@ -150,7 +175,7 @@ export default function MobileNavigationSheet({
               Cart
             </span>
           </Link>
-        </div>
+        </div>}
 
         <div className="mx-4 border-t border-gray-100" />
 

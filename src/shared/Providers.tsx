@@ -1,4 +1,5 @@
 "use client";
+import CartProvider from '@/context/CartContext';
 import { SessionProvider } from 'next-auth/react'
 import { ReactNode } from 'react';
 
@@ -9,7 +10,11 @@ export default function Providers(
   {children}: ProvidersProps
 ) {
   return (  
-    <SessionProvider>{children}</SessionProvider>
+    <SessionProvider>
+      <CartProvider>
+      {children}
+      </CartProvider>
+      </SessionProvider>
   )
 
 }

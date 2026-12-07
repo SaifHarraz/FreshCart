@@ -13,8 +13,8 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import AccountContentHeading from "../AccountContentHeading/AccountContentHeading";
-import AccountProductImage from "../AccountProductImage/AccountProductImage";
+import AccountContentHeading from "../../../account/components/AccountContentHeading/AccountContentHeading";
+import AccountProductImage from "../../../account/components/AccountProductImage/AccountProductImage";
 
 import type { CartPageProps} from "../../types/cart.types";
 
@@ -60,7 +60,7 @@ export default function CartPageView({
             <Button
               className="mt-5"
               nativeButton={false}
-              render={<Link href="/products">Continue Shopping</Link>}
+              render={<Link href="/products">Start Shopping</Link>}
             />
           </div>
         ) : (

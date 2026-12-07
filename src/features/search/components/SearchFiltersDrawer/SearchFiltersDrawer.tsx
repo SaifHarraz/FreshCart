@@ -120,7 +120,32 @@ export default function SearchFiltersDrawer({
 
             <section className="space-y-3">
               <h3 className="font-semibold text-gray-700">Brand</h3>
-              <Controller name="brand" control={control} render={({ field, fieldState }) => <Field data-invalid={fieldState.invalid} className="gap-1"><FieldLabel htmlFor="brand-filter" className="sr-only">Brand</FieldLabel><Select value={field.value || null} onValueChange={(value) => field.onChange(value ?? "")}><SelectTrigger id="brand-filter" aria-invalid={fieldState.invalid} className="h-11 w-full cursor-pointer rounded-lg border bg-white px-3 focus:border-[#16A34A]"><SelectValue placeholder="All brands"/></SelectTrigger><SelectContent><SelectItem value="all-brands">All brands</SelectItem>{brands.map((brand) => <SelectItem key={brand._id} value={brand._id}>{brand.name}</SelectItem>)}</SelectContent></Select><FieldError errors={[fieldState.error]} reserveSpace={false}/></Field>}/>
+              <Controller name="brand" control={control} render={({ field, fieldState }) => <Field data-invalid={fieldState.invalid} className="gap-1"><FieldLabel htmlFor="brand-filter" className="sr-only">Brand</FieldLabel>
+              <Select
+  items={[
+    { value: "all-brands", label: "All brands" },
+    ...brands.map((brand) => ({
+      value: brand._id,
+      label: brand.name,
+    })),
+  ]}
+  value={field.value || null}
+  onValueChange={(value) => field.onChange(value ?? "")}
+>
+  <SelectTrigger>
+    <SelectValue placeholder="All brands" />
+  </SelectTrigger>
+
+  <SelectContent>
+    <SelectItem value="all-brands">All brands</SelectItem>
+
+    {brands.map((brand) => (
+      <SelectItem key={brand._id} value={brand._id}>
+        {brand.name}
+      </SelectItem>
+    ))}
+  </SelectContent>
+</Select><FieldError errors={[fieldState.error]} reserveSpace={false}/></Field>}/>
             </section>
             </FieldGroup>
           </div>
