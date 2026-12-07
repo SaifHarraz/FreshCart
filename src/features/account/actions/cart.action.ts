@@ -3,8 +3,14 @@ export async function getCartUser() {
   
   const  ApiToken = await getApiToken(); 
   if (!ApiToken) {
-    return {message : "Please sign in first"}
-  }
+  return {
+    data: {
+      products: [],
+      totalCartPrice: 0,
+    },
+    numOfCartItems: 0,
+  };
+}
   const response = await fetch(
     "https://ecommerce.routemisr.com/api/v2/cart",
     {
