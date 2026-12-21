@@ -2,6 +2,7 @@
 
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useState,
@@ -44,13 +45,25 @@ export default function CartProvider({ children }: { children: ReactNode }) {
   const [cartItemsIDs, setCartItemsIDs] = useState<string[]>([]);
   const [wishlistIds, setWishlistIds] = useState<string[]>([]);
 
-  function updateCartState(cart: Awaited<ReturnType<typeof getCartUser>>) {
+  const updateCartState = useCallback((cart: Awaited<ReturnType<typeof getCartUser>>) => {
     if (!cart) return;
 
     setCartId(cart.cartId);
     setNumOfCartItems(cart.numOfCartItems);
     setCartItemsIDs(cart.data.products.map((item) => item.product._id));
-  }
+  }, []);
+
+  const refreshCart = useCallback(async (): Promise<void> => {
+    try {
+      updateCartState(await getCartUser());
+    } catch (error) {
+      toast.add({
+        title: "Cart refresh failed",
+        description: error instanceof Error ? error.message : "Unable to refresh cart.",
+        type: "error",
+      });
+    }
+  }, [updateCartState]);
 
   useEffect(() => {
     if (status !== "authenticated") {
@@ -76,7 +89,21 @@ export default function CartProvider({ children }: { children: ReactNode }) {
           type: "error",
         });
       });
-  }, [status]);
+  }, [status, updateCartState]);
+
+  useEffect(() => {
+    if (status !== "authenticated") return;
+
+    const refreshWhenVisible = () => {
+      if (document.visibilityState === "visible") void refreshCart();
+    };
+    window.addEventListener("focus", refreshWhenVisible);
+    document.addEventListener("visibilitychange", refreshWhenVisible);
+    return () => {
+      window.removeEventListener("focus", refreshWhenVisible);
+      document.removeEventListener("visibilitychange", refreshWhenVisible);
+    };
+  }, [status, refreshCart]);
 
   async function addProductToCart(productId: string): Promise<boolean> {
     try {
@@ -140,18 +167,6 @@ export default function CartProvider({ children }: { children: ReactNode }) {
         type: "error",
       });
       return false;
-    }
-  }
-
-  async function refreshCart(): Promise<void> {
-    try {
-      updateCartState(await getCartUser());
-    } catch (error) {
-      toast.add({
-        title: "Cart refresh failed",
-        description: error instanceof Error ? error.message : "Unable to refresh cart.",
-        type: "error",
-      });
     }
   }
 

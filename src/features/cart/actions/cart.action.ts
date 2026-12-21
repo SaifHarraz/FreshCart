@@ -10,10 +10,11 @@ export async function getCartUser(): Promise<CartResponse | null> {
   const token = await getApiToken();
   if (!token) return null;
 
-  const userId = await getUserId();
   const response = await fetch(CART_API_URL, {
     headers: { token },
-    next: { tags: [`user-cart:${userId}`], revalidate: 60 },
+    // Cart contents can change outside the app during online checkout.
+    // Always read the API on refresh so a cached pre-payment cart is not restored.
+    cache: "no-store",
   });
   const cart: CartResponse = await response.json();
 
