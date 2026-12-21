@@ -35,6 +35,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { placeOrder } from "@/features/checkout/actions/checkout.actions";
 import { checkoutSchema } from "@/features/checkout/schemas/checkout.schema";
 import { toast } from "@/components/ui/toast";
+import { useCart } from "@/context/CartContext";
 import AccountContentHeading from "@/features/account/components/AccountContentHeading/AccountContentHeading";
 import AccountProductImage from "@/features/account/components/AccountProductImage/AccountProductImage";
 import type {
@@ -50,6 +51,7 @@ export default function CheckoutPageView({
   addresses,
 }: CheckoutPageProps) {
   const router = useRouter();
+  const { refreshCart } = useCart();
   const [shippingChoice, setShippingChoice] = useState(
     addresses[0]?._id ?? "new",
   );
@@ -104,6 +106,7 @@ export default function CheckoutPageView({
         window.location.assign(result.url);
         return;
       }
+      await refreshCart();
       router.push("/orders");
       router.refresh();
     } catch (error) {

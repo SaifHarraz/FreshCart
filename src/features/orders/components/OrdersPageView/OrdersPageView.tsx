@@ -47,10 +47,10 @@ function OrderCard({ order }: OrderCardProps) {
           {/* Product Image */}
           <div className="relative shrink-0">
             <AccountProductImage
-              src={firstItem.product.imageCover}
-              alt={firstItem.product.title}
-              className="size-24 rounded-2xl border border-gray-100 bg-gradient-to-br from-gray-50 to-white p-2.5 sm:size-28"
-            />
+  src={firstItem?.product?.imageCover ?? ""}
+  alt={firstItem?.product?.title ?? "Product image"}
+  className="size-24 rounded-2xl border border-gray-100 bg-gradient-to-br from-gray-50 to-white p-2.5 sm:size-28"
+/>
 
             {order.cartItems.length > 1 && (
               <span className="absolute -right-2 -top-2 flex size-7 items-center justify-center rounded-full bg-gray-900 text-xs font-bold text-white shadow-lg">
@@ -153,10 +153,10 @@ function OrderCard({ order }: OrderCardProps) {
             </span>
             Order Items
           </h3>
-
           <div className="space-y-3">
-            {order.cartItems.map((item) => (
-              <div
+  {order.cartItems.length > 0 ? (
+    order.cartItems.map((item) => (
+       <div
                 key={item._id}
                 className="flex items-center gap-4 rounded-xl border border-gray-100 bg-white p-4"
               >
@@ -186,8 +186,13 @@ function OrderCard({ order }: OrderCardProps) {
                   <p className="text-xs text-gray-400">EGP</p>
                 </div>
               </div>
-            ))}
-          </div>
+    ))
+  ) : (
+    <p className="rounded-xl border border-dashed bg-white p-6 text-center text-sm text-gray-500">
+      No product details available for this order.
+    </p>
+  )}
+</div>
         </div>
 
         {/* Address and Summary */}

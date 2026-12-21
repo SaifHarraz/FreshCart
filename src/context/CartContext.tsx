@@ -31,6 +31,7 @@ type CartContextValue = {
   removeProductFromCart: (id: string) => Promise<boolean>;
   setProductQuantity: (id: string, count: number) => Promise<boolean>;
   clearCart: () => Promise<boolean>;
+  refreshCart: () => Promise<void>;
   toggleWishlist: (id: string) => Promise<boolean>;
 };
 
@@ -142,6 +143,18 @@ export default function CartProvider({ children }: { children: ReactNode }) {
     }
   }
 
+  async function refreshCart(): Promise<void> {
+    try {
+      updateCartState(await getCartUser());
+    } catch (error) {
+      toast.add({
+        title: "Cart refresh failed",
+        description: error instanceof Error ? error.message : "Unable to refresh cart.",
+        type: "error",
+      });
+    }
+  }
+
   async function toggleWishlist(productId: string): Promise<boolean> {
     try {
       const isSaved = wishlistIds.includes(productId);
@@ -172,6 +185,7 @@ export default function CartProvider({ children }: { children: ReactNode }) {
     removeProductFromCart,
     setProductQuantity,
     clearCart,
+    refreshCart,
     toggleWishlist,
   };
 
