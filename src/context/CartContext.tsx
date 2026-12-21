@@ -104,8 +104,24 @@ export default function CartProvider({ children }: { children: ReactNode }) {
       document.removeEventListener("visibilitychange", refreshWhenVisible);
     };
   }, [status, refreshCart]);
+function requireAuthentication(action: "cart" | "wishlist") {
+  if (status === "authenticated") return true;
 
+  if (status === "unauthenticated") {
+    toast.add({
+      title: "Login required",
+      description:
+        action === "cart"
+          ? "Please sign in before adding products to your cart."
+          : "Please sign in before managing your wishlist.",
+      type: "warning",
+    });
+  }
+
+  return false;
+}
   async function addProductToCart(productId: string): Promise<boolean> {
+      if (!requireAuthentication("cart")) return false;
     try {
       const cart = await addToCart(productId);
       updateCartState(cart);
@@ -171,6 +187,7 @@ export default function CartProvider({ children }: { children: ReactNode }) {
   }
 
   async function toggleWishlist(productId: string): Promise<boolean> {
+      if (!requireAuthentication("wishlist")) return false;
     try {
       const isSaved = wishlistIds.includes(productId);
       const result = isSaved
