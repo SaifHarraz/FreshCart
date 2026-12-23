@@ -4,7 +4,12 @@ import { getWishlist } from "@/features/wishlist/actions/wishlist.actions";
 
 async function WishlistContent() {
   const response = await getWishlist();
-  return <WishlistPageView products={response.data} />;
+   return (
+  <WishlistPageView
+    products={response?.data ?? []}
+    apiTokenAvailable={!!response}
+  />
+);
 }
 
 export default function Page() {

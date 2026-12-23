@@ -1,7 +1,7 @@
 "use server";
 
-import { revalidatePath, updateTag } from "next/cache";
-import { getApiToken, getUserId } from "@/lib/server-utils/get-api-token";
+import { revalidatePath  } from "next/cache";
+import { getApiToken } from "@/lib/server-utils/get-api-token";
 import { checkoutSchema } from "@/features/checkout/schemas/checkout.schema";
 import type { CheckoutFormValues } from "@/features/checkout/types/checkout.types";
 import { placeOrder as placeOrderService } from "../services/checkout.service";
@@ -13,13 +13,15 @@ export async function placeOrder(cartId: string, values: CheckoutFormValues) {
   }
 
   const token = await getApiToken();
-  if (!token) return { success: false, message: "Please sign in to place your order." };
-
+if (!token) {
+  return {
+    success: false,
+    message: "No API token found. Please connect your store account.",
+  };
+}
   try {
     const result = await placeOrderService(token, cartId, parsed.data);
     if (parsed.data.paymentMethod === "cash") {
-      const userId = await getUserId();
-      if (userId) updateTag(`user-cart:${userId}`);
       revalidatePath("/orders");
       revalidatePath("/cart");
     }

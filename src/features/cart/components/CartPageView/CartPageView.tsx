@@ -1,9 +1,9 @@
-
 "use client";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { toast } from "@/components/ui/toast";
 import { useCart } from "@/context/CartContext";
 import {
   ArrowLeft,
@@ -22,8 +22,15 @@ import { Button } from "@/components/ui/button";
 import AccountContentHeading from "../../../account/components/AccountContentHeading/AccountContentHeading";
 import AccountProductImage from "../../../account/components/AccountProductImage/AccountProductImage";
 
-import type { CartPageProps} from "../../types/cart.types";
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle } from "@/components/ui/alert-dialog";
+import type { CartPageProps } from "../../types/cart.types";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 const currency = (amount: number) =>
   new Intl.NumberFormat("en-US").format(amount);
@@ -31,30 +38,39 @@ const currency = (amount: number) =>
 export default function CartPageView({
   cart,
   numOfCartItems,
+  apiTokenAvailable,
 }: CartPageProps) {
   const router = useRouter();
   const { setProductQuantity, removeProductFromCart, clearCart } = useCart();
   const [pendingProductId, setPendingProductId] = useState<string | null>(null);
   const [confirmClear, setConfirmClear] = useState(false);
-  const [confirmRemoveProductId, setConfirmRemoveProductId] = useState<string | null>(null);
+  const [confirmRemoveProductId, setConfirmRemoveProductId] = useState<
+    string | null
+  >(null);
   const items = cart?.products ?? [];
   const count = numOfCartItems;
   const subtotal = cart?.totalCartPrice ?? 0;
   const shipping = subtotal >= 500 ? 0 : 50;
   const shippingProgress = Math.min((subtotal / 500) * 100, 100);
+  useEffect(() => {
+    if (apiTokenAvailable) return;
 
+    toast.add({
+      title: "API token not found",
+      description: "Your account is not connected to the store API yet.",
+      type: "warning",
+    });
+  }, [apiTokenAvailable]);
   return (
     <div className="bg-gray-50/70">
       <div className="mx-auto w-full max-w-screen-2xl px-4 py-7 md:py-8">
-
         <AccountContentHeading
           title="Shopping Cart"
           icon={ShoppingCart}
           description={
             <span>
-              You have{" "}
-              <b className="text-green-600">{count} items</b>{" "}
-              in your cart
+              You have <b className="text-green-600">{count} items</b> in your
+              cart
             </span>
           }
         />
@@ -63,9 +79,7 @@ export default function CartPageView({
           <div className="my-10 rounded-2xl border bg-white px-5 py-14 text-center">
             <ShoppingCart className="mx-auto size-10 text-gray-300" />
 
-            <h2 className="mt-4 text-lg font-semibold">
-              Your cart is empty
-            </h2>
+            <h2 className="mt-4 text-lg font-semibold">Your cart is empty</h2>
 
             <p className="mt-1 text-sm text-gray-500">
               Browse the catalog and add products you love.
@@ -79,10 +93,8 @@ export default function CartPageView({
           </div>
         ) : (
           <div className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_480px] xl:gap-8">
-
             {/* Cart Items */}
             <section aria-label="Cart items" className="space-y-3">
-
               {items.map((item) => {
                 const product = item.product;
                 const itemTotal = item.price * item.count;
@@ -93,9 +105,15 @@ export default function CartPageView({
                     key={item._id}
                     className="relative rounded-2xl border border-gray-100 bg-white p-4 shadow-sm sm:p-5"
                   >
-                    {pendingProductId === product._id && <div className="absolute inset-0 z-20 flex items-center justify-center rounded-2xl bg-white/60"><LoaderCircle className="size-8 animate-spin text-green-600" aria-label="Updating cart item" /></div>}
+                    {pendingProductId === product._id && (
+                      <div className="absolute inset-0 z-20 flex items-center justify-center rounded-2xl bg-white/60">
+                        <LoaderCircle
+                          className="size-8 animate-spin text-green-600"
+                          aria-label="Updating cart item"
+                        />
+                      </div>
+                    )}
                     <div className="grid gap-4 sm:grid-cols-[112px_minmax(0,1fr)_auto] sm:items-center">
-
                       <AccountProductImage
                         src={product.imageCover}
                         alt={product.title}
@@ -104,7 +122,6 @@ export default function CartPageView({
 
                       {/* Product Information */}
                       <div className="min-w-0 self-start sm:self-center">
-
                         <h2 className="font-semibold text-gray-900">
                           {product.title}
                         </h2>
@@ -128,7 +145,6 @@ export default function CartPageView({
 
                         {/* Quantity */}
                         <div className="mt-4 inline-flex items-center gap-1 rounded-xl border bg-gray-50 p-1">
-
                           <Button
                             aria-label="Decrease quantity"
                             variant="outline"
@@ -136,7 +152,20 @@ export default function CartPageView({
                             className="size-8 bg-white"
                             type="button"
                             disabled={item.count <= 1}
-                            onClick={async () => { setPendingProductId(product._id); await setProductQuantity(product._id, item.count - 1); setPendingProductId(null); router.refresh(); }}
+                            onClick={async () => {
+                              setPendingProductId(product._id);
+
+                              try {
+                                const updated = await setProductQuantity(
+                                  product._id,
+                                  item.count - 1,
+                                );
+
+                                if (updated) router.refresh();
+                              } finally {
+                                setPendingProductId(null);
+                              }
+                            }}
                           >
                             <Minus className="size-4" />
                           </Button>
@@ -151,17 +180,28 @@ export default function CartPageView({
                             className="size-8"
                             type="button"
                             disabled={item.count >= product.quantity}
-                            onClick={async () => { setPendingProductId(product._id); await setProductQuantity(product._id, item.count + 1); setPendingProductId(null); router.refresh(); }}
+                            onClick={async () => {
+                              setPendingProductId(product._id);
+
+                              try {
+                                const updated = await setProductQuantity(
+                                  product._id,
+                                  item.count + 1,
+                                );
+
+                                if (updated) router.refresh();
+                              } finally {
+                                setPendingProductId(null);
+                              }
+                            }}
                           >
                             <Plus className="size-4" />
                           </Button>
-
                         </div>
                       </div>
 
                       {/* Item Total */}
                       <div className="flex items-end justify-between gap-4 sm:flex-col sm:items-end">
-
                         <div className="text-right">
                           <span className="block text-xs text-gray-400">
                             Total
@@ -170,7 +210,8 @@ export default function CartPageView({
                           <b className="text-lg text-gray-900">
                             {currency(itemTotal)}
                             <span className="text-xs font-normal text-gray-400">
-                              {" "}EGP
+                              {" "}
+                              EGP
                             </span>
                           </b>
                         </div>
@@ -185,7 +226,6 @@ export default function CartPageView({
                         >
                           <Trash2 className="size-4" />
                         </Button>
-
                       </div>
                     </div>
 
@@ -198,14 +238,12 @@ export default function CartPageView({
                       {inStock && <Check className="size-3" />}
                       {inStock ? "In Stock" : "Out of Stock"}
                     </span>
-
                   </article>
                 );
               })}
 
               {/* Cart Actions */}
               <div className="flex items-center justify-between border-t border-gray-200 pt-4 text-sm">
-
                 <Link
                   href="/products"
                   className="inline-flex items-center gap-2 text-green-700 hover:text-green-800"
@@ -223,15 +261,12 @@ export default function CartPageView({
                   <Trash2 className="size-4" />
                   Clear all items
                 </Button>
-
               </div>
             </section>
 
             {/* Order Summary */}
             <aside className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
-
               <div className="bg-gradient-to-r from-green-600 to-green-700 px-5 py-4 text-white">
-
                 <h2 className="flex items-center gap-2 text-lg font-semibold">
                   <LockKeyhole className="size-4" />
                   Order Summary
@@ -240,18 +275,35 @@ export default function CartPageView({
                 <p className="mt-1 text-sm text-white/90">
                   {count} items in your cart
                 </p>
-
               </div>
 
               <div className="space-y-5 p-5">
-
-                <div className={`rounded-xl p-4 ${shipping ? "bg-gradient-to-r from-orange-50 to-amber-50" : "bg-green-50"}`}>
-                  <div className="mb-2 flex items-center gap-2 text-sm font-medium text-gray-700"><Truck className={shipping ? "size-4 text-orange-500" : "size-4 text-green-600"}/>{shipping ? `Add ${currency(500 - subtotal)} EGP for free shipping` : "You qualify for free shipping"}</div>
-                  <div className={`h-2 overflow-hidden rounded-full ${shipping ? "bg-orange-100" : "bg-green-100"}`}><div className={`h-full rounded-full transition-all ${shipping ? "bg-gradient-to-r from-orange-400 to-amber-400" : "bg-green-500"}`} style={{ width: `${shippingProgress}%` }}/></div>
+                <div
+                  className={`rounded-xl p-4 ${shipping ? "bg-gradient-to-r from-orange-50 to-amber-50" : "bg-green-50"}`}
+                >
+                  <div className="mb-2 flex items-center gap-2 text-sm font-medium text-gray-700">
+                    <Truck
+                      className={
+                        shipping
+                          ? "size-4 text-orange-500"
+                          : "size-4 text-green-600"
+                      }
+                    />
+                    {shipping
+                      ? `Add ${currency(500 - subtotal)} EGP for free shipping`
+                      : "You qualify for free shipping"}
+                  </div>
+                  <div
+                    className={`h-2 overflow-hidden rounded-full ${shipping ? "bg-orange-100" : "bg-green-100"}`}
+                  >
+                    <div
+                      className={`h-full rounded-full transition-all ${shipping ? "bg-gradient-to-r from-orange-400 to-amber-400" : "bg-green-500"}`}
+                      style={{ width: `${shippingProgress}%` }}
+                    />
+                  </div>
                 </div>
 
                 <dl className="space-y-3 text-sm">
-
                   <div className="flex justify-between text-gray-600">
                     <dt>Subtotal</dt>
                     <dd>{currency(subtotal)} EGP</dd>
@@ -259,7 +311,11 @@ export default function CartPageView({
 
                   <div className="flex justify-between text-gray-600">
                     <dt>Shipping</dt>
-                    <dd className={shipping ? "text-gray-900" : "text-green-600"}>{shipping ? `${currency(shipping)} EGP` : "FREE"}</dd>
+                    <dd
+                      className={shipping ? "text-gray-900" : "text-green-600"}
+                    >
+                      {shipping ? `${currency(shipping)} EGP` : "FREE"}
+                    </dd>
                   </div>
 
                   <div className="flex justify-between border-t border-dashed pt-3 font-semibold text-gray-900">
@@ -268,11 +324,11 @@ export default function CartPageView({
                     <dd className="text-xl">
                       {currency(subtotal + shipping)}
                       <span className="text-xs font-normal text-gray-400">
-                        {" "}EGP
+                        {" "}
+                        EGP
                       </span>
                     </dd>
                   </div>
-
                 </dl>
 
                 <Button
@@ -311,14 +367,46 @@ export default function CartPageView({
                 >
                   ← Continue Shopping
                 </Link>
-
               </div>
             </aside>
-
           </div>
         )}
       </div>
-      <AlertDialog open={confirmClear || confirmRemoveProductId !== null} onOpenChange={(open) => { if (!open) { setConfirmClear(false); setConfirmRemoveProductId(null); } }}><AlertDialogContent><AlertDialogTitle>{confirmClear ? "Clear your cart?" : "Remove this item?"}</AlertDialogTitle><AlertDialogDescription>{confirmClear ? "This will remove every item from your cart." : "This product will be removed from your cart."}</AlertDialogDescription><div className="mt-5 flex justify-end gap-2"><AlertDialogCancel>Cancel</AlertDialogCancel><AlertDialogAction onClick={async () => { if (confirmClear) await clearCart(); else if (confirmRemoveProductId) await removeProductFromCart(confirmRemoveProductId); setConfirmClear(false); setConfirmRemoveProductId(null); router.refresh(); }}>{confirmClear ? "Clear cart" : "Remove item"}</AlertDialogAction></div></AlertDialogContent></AlertDialog>
+      <AlertDialog
+        open={confirmClear || confirmRemoveProductId !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setConfirmClear(false);
+            setConfirmRemoveProductId(null);
+          }
+        }}
+      >
+        <AlertDialogContent>
+          <AlertDialogTitle>
+            {confirmClear ? "Clear your cart?" : "Remove this item?"}
+          </AlertDialogTitle>
+          <AlertDialogDescription>
+            {confirmClear
+              ? "This will remove every item from your cart."
+              : "This product will be removed from your cart."}
+          </AlertDialogDescription>
+          <div className="mt-5 flex justify-end gap-2">
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={async () => {
+                if (confirmClear) await clearCart();
+                else if (confirmRemoveProductId)
+                  await removeProductFromCart(confirmRemoveProductId);
+                setConfirmClear(false);
+                setConfirmRemoveProductId(null);
+                router.refresh();
+              }}
+            >
+              {confirmClear ? "Clear cart" : "Remove item"}
+            </AlertDialogAction>
+          </div>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

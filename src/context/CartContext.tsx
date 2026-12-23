@@ -46,12 +46,13 @@ export default function CartProvider({ children }: { children: ReactNode }) {
   const [wishlistIds, setWishlistIds] = useState<string[]>([]);
 
   const updateCartState = useCallback((cart: Awaited<ReturnType<typeof getCartUser>>) => {
-    if (!cart) return;
+  setCartId(cart?.cartId ?? "");
+  setNumOfCartItems(cart?.numOfCartItems ?? 0);
 
-    setCartId(cart.cartId);
-    setNumOfCartItems(cart.numOfCartItems);
-    setCartItemsIDs(cart.data.products.map((item) => item.product._id));
-  }, []);
+  setCartItemsIDs(
+    cart?.data.products.map((item) => item.product._id) ?? [],
+  );
+}, []);
 
   const refreshCart = useCallback(async (): Promise<void> => {
     try {
@@ -81,14 +82,16 @@ export default function CartProvider({ children }: { children: ReactNode }) {
       });
 
     getWishlist()
-      .then((wishlist) => setWishlistIds(wishlist.data.map((product) => product._id)))
-      .catch((error: unknown) => {
-        toast.add({
-          title: "Wishlist error",
-          description: error instanceof Error ? error.message : "Unable to load wishlist.",
-          type: "error",
-        });
-      });
+  .then((wishlist) => {
+    setWishlistIds(wishlist?.data.map((product) => product._id) ?? []);
+  })
+  .catch((error) => {
+    toast.add({
+      title: "Wishlist error",
+      description: error instanceof Error ? error.message : "Unable to load wishlist.",
+      type: "error",
+    });
+  });
   }, [status, updateCartState]);
 
   useEffect(() => {

@@ -1,15 +1,66 @@
 "use server";
+
 import { getApiToken } from "@/lib/server-utils/get-api-token";
-import type { WishlistMutationResponse, WishlistResponse } from "../types/wishlist.types";
-const base = "https://ecommerce.routemisr.com/api/v1/wishlist";
-async function request<T extends { status: "success"; message?: string }>(path: string, init: RequestInit = {}): Promise<T> {
+
+const WISHLIST_API_URL =
+  "https://ecommerce.routemisr.com/api/v1/wishlist";
+
+export async function getWishlist() {
   const token = await getApiToken();
-  if (!token) throw new Error("Please sign in to use your wishlist.");
-  const response = await fetch(path, { ...init, headers: { token, "Content-Type": "application/json", ...init.headers }, cache: "no-store" });
-  const data = await response.json() as T;
-  if (!response.ok || data.status !== "success") throw new Error(data.message ?? "Wishlist request failed.");
+
+  if (!token) return null;
+
+  const response = await fetch(WISHLIST_API_URL, {
+    headers: { token },
+    cache: "no-store",
+  });
+
+  const data = await response.json();
+
+  if (!response.ok || data.status !== "success") {
+    throw new Error(data.message || "Could not load wishlist.");
+  }
+
   return data;
 }
-export async function getWishlist(): Promise<WishlistResponse> { return request<WishlistResponse>(base); }
-export async function addWishlistProduct(productId: string): Promise<WishlistMutationResponse> { return request<WishlistMutationResponse>(base, { method: "POST", body: JSON.stringify({ productId }) }); }
-export async function removeWishlistProduct(productId: string): Promise<WishlistMutationResponse> { return request<WishlistMutationResponse>(`${base}/${encodeURIComponent(productId)}`, { method: "DELETE" }); }
+
+async function updateWishlist(
+  url: string,
+  method: string,
+  body?: object,
+) {
+  const token = await getApiToken();
+
+  if (!token) {
+    throw new Error("No API token found. Please connect your store account.");
+  }
+
+  const response = await fetch(url, {
+    method,
+    headers: {
+      token,
+      "Content-Type": "application/json",
+    },
+    body: body !== undefined ? JSON.stringify(body) : undefined,
+    cache: "no-store",
+  });
+
+  const data = await response.json();
+
+  if (!response.ok || data.status !== "success") {
+    throw new Error(data.message || "Wishlist request failed.");
+  }
+
+  return data;
+}
+
+export async function addWishlistProduct(productId: string) {
+  return updateWishlist(WISHLIST_API_URL, "POST", { productId });
+}
+
+export async function removeWishlistProduct(productId: string) {
+  return updateWishlist(
+    `${WISHLIST_API_URL}/${encodeURIComponent(productId)}`,
+    "DELETE",
+  );
+}

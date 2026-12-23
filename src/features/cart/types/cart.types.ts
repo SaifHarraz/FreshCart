@@ -54,4 +54,6 @@ export type CartResponse = {
 export type CartPageProps = {
   cart: CartData | null;
   numOfCartItems: number;
+  apiTokenAvailable: boolean;
+
 };

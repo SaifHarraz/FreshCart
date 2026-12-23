@@ -11,6 +11,7 @@ async function CartContent() {
     <CartPageView
       cart={cartResponse?.data ?? null}
       numOfCartItems={cartResponse?.numOfCartItems ?? 0}
+      apiTokenAvailable={!!cartResponse}
     />
   );
 }

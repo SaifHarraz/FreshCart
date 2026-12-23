@@ -33,6 +33,6 @@ declare module "next-auth/jwt" {
             email: string,
             phone?: string,
         },
-    ApiToken: string    
+    ApiToken?: string    
     }
 }

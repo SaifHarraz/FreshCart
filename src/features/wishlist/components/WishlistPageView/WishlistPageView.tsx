@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Heart, ShoppingCart, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -10,13 +10,23 @@ import type { WishlistPageProps } from "@/features/wishlist/types/wishlist.types
 import { useCart } from "@/context/CartContext";
 import { Check } from "lucide-react";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle } from "@/components/ui/alert-dialog";
+import { toast } from "@/components/ui/toast";
 
 const currency = (amount: number) => new Intl.NumberFormat("en-US").format(amount);
 
-export default function WishlistPageView({ products }: WishlistPageProps) {
+export default function WishlistPageView({ products,apiTokenAvailable }: WishlistPageProps) {
   const [visibleItems, setVisibleItems] = useState(products);
   const [removingProductId, setRemovingProductId] = useState<string | null>(null);
   const { addProductToCart, toggleWishlist, cartItemsIDs } = useCart();
+  useEffect(() => {
+  if (apiTokenAvailable) return;
+
+  toast.add({
+    title: "API token not found",
+    description: "Your account is not connected to the store API yet.",
+    type: "warning",
+  });
+}, [apiTokenAvailable]);
   return <div className="bg-gray-50/70">
     <header className="border-b border-gray-100 bg-white"><div className="mx-auto w-full max-w-screen-2xl px-4 py-6">
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500"><Link href="/" className="hover:text-green-700">Home</Link><span>/</span><span className="text-gray-800">Wishlist</span></nav>
