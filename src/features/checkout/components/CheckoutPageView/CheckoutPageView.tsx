@@ -137,6 +137,7 @@ export default function CheckoutPageView({
         />
 
         <form
+          className="w-full min-w-0"
           onSubmit={form.handleSubmit(submitOrder, (errors) =>
             toast.add({
               title: "Order failed",
@@ -149,8 +150,8 @@ export default function CheckoutPageView({
           )}
           noValidate
         >
-          <div className="mt-8 grid items-start gap-8 lg:grid-cols-3">
-            <div className="space-y-6 lg:col-span-2">
+          <div className="mt-8 grid w-full min-w-0 grid-cols-1 items-start gap-8 lg:grid-cols-3">
+            <div className="min-w-0 space-y-6 lg:col-span-2">
               <Card className="rounded-2xl border border-gray-100 py-0 shadow-sm ring-0">
                 <div className="bg-gradient-to-r from-green-600 to-green-700 px-6 py-4 text-white">
                   <h2 className="flex items-center gap-2 text-lg font-bold">
@@ -161,7 +162,7 @@ export default function CheckoutPageView({
                   </p>
                 </div>
 
-                <CardContent className="space-y-5 p-6">
+                <CardContent className="min-w-0 space-y-5 p-4 sm:p-6">
                   <div className="border-b border-gray-100 pb-5">
                     <h3 className="mb-3 flex items-center gap-2 font-semibold text-gray-800">
                       <Bookmark className="size-4 text-green-700" />
@@ -238,10 +239,10 @@ export default function CheckoutPageView({
                           form.setValue("phone", "");
                         }}
                         className={`flex h-auto w-full items-center justify-start gap-3 rounded-xl border-2 border-dashed bg-transparent p-4 text-left whitespace-normal transition-all duration-200 ${
-  shippingChoice === "new"
-    ? "border-green-500 text-green-700 hover:bg-gray-50"
-    : "border-gray-200 text-gray-700 hover:border-green-200 hover:bg-gray-50"
-}`}
+                          shippingChoice === "new"
+                            ? "border-green-500 text-green-700 hover:bg-gray-50"
+                            : "border-gray-200 text-gray-700 hover:border-green-200 hover:bg-gray-50"
+                        }`}
                       >
                         <span
                           className={`flex size-10 shrink-0 items-center justify-center rounded-lg ${
@@ -263,7 +264,7 @@ export default function CheckoutPageView({
                         </span>
                       </Button>
                     </div>
-                  </div>  
+                  </div>
 
                   <div className="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50 p-4 text-blue-700">
                     <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-blue-100">
@@ -479,9 +480,9 @@ export default function CheckoutPageView({
               </Card>
             </div>
 
-            <aside className="lg:col-span-1">
+            <aside className="min-w-0 lg:col-span-1">
               <Card className="sticky top-4 rounded-2xl border border-gray-100 py-0 shadow-sm ring-0">
-                <div className="bg-gradient-to-r from-green-600 to-green-700 px-6 py-4 text-white">
+                <div className="min-w-0 bg-gradient-to-r from-green-600 to-green-700 px-4 py-4 text-white sm:px-6">
                   <h2 className="flex items-center gap-2 text-lg font-bold">
                     <LockKeyhole className="size-4" /> Order Summary
                   </h2>
@@ -489,7 +490,7 @@ export default function CheckoutPageView({
                     {itemCount} {itemCount === 1 ? "item" : "items"}
                   </p>
                 </div>
-                <CardContent className="p-5">
+                <CardContent className="min-w-0 space-y-4 p-4 sm:p-6">
                   <div className="mb-5 max-h-56 space-y-3 overflow-y-auto pr-1">
                     {items.map((item) => (
                       <div

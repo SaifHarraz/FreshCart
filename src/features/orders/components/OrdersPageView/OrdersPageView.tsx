@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import {
   ArrowRight,
@@ -26,10 +25,7 @@ const currency = (amount: number) =>
   new Intl.NumberFormat("en-US").format(amount);
 
 function OrderCard({ order }: OrderCardProps) {
-  const itemCount = order.cartItems.reduce(
-    (sum, item) => sum + item.count,
-    0
-  );
+  const itemCount = order.cartItems.reduce((sum, item) => sum + item.count, 0);
 
   const firstItem = order.cartItems[0];
   const isDelivered = order.isDelivered;
@@ -42,15 +38,15 @@ function OrderCard({ order }: OrderCardProps) {
   return (
     <details className="group overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-300 open:border-green-200 open:shadow-lg open:shadow-green-100/50">
       {/* Collapsed / Header */}
-      <summary className="cursor-pointer list-none p-5 sm:p-6 [&::-webkit-details-marker]:hidden">
-        <div className="flex gap-4 sm:gap-5">
+      <summary className="cursor-pointer list-none p-4 sm:p-6 [&::-webkit-details-marker]:hidden">
+        <div className="flex min-w-0 gap-3 sm:gap-5">
           {/* Product Image */}
           <div className="relative shrink-0">
             <AccountProductImage
-  src={firstItem?.product?.imageCover ?? ""}
-  alt={firstItem?.product?.title ?? "Product image"}
-  className="size-24 rounded-2xl border border-gray-100 bg-gradient-to-br from-gray-50 to-white p-2.5 sm:size-28"
-/>
+              src={firstItem?.product?.imageCover ?? ""}
+              alt={firstItem?.product?.title ?? "Product image"}
+              className="size-[72px] rounded-2xl border border-gray-100 bg-gradient-to-br from-gray-50 to-white p-2 sm:size-24 lg:size-28"
+            />
 
             {order.cartItems.length > 1 && (
               <span className="absolute -right-2 -top-2 flex size-7 items-center justify-center rounded-full bg-gray-900 text-xs font-bold text-white shadow-lg">
@@ -61,8 +57,8 @@ function OrderCard({ order }: OrderCardProps) {
 
           {/* Order Information */}
           <div className="min-w-0 flex-1">
-            <div className="mb-3 flex items-start justify-between gap-3">
-              <div className="min-w-0">
+            <div className="mb-3 flex min-w-0 items-start justify-between gap-2 sm:gap-3">
+              <div className="min-w-0 flex-1">
                 <Badge
                   variant="secondary"
                   className={`mb-2 gap-1.5 rounded-lg px-2.5 py-1 ${
@@ -79,9 +75,9 @@ function OrderCard({ order }: OrderCardProps) {
                   {status}
                 </Badge>
 
-                <h2 className="flex items-center gap-2 truncate text-lg font-bold text-gray-900">
-                  <span className="text-xs text-gray-400">#</span>
-                  {order._id}
+                <h2 className="flex min-w-0 items-center gap-2 text-lg font-bold text-gray-900">
+                  <span className="shrink-0 text-xs text-gray-400">#</span>
+                  <span className="min-w-0 truncate">{order._id}</span>
                 </h2>
               </div>
 
@@ -154,45 +150,45 @@ function OrderCard({ order }: OrderCardProps) {
             Order Items
           </h3>
           <div className="space-y-3">
-  {order.cartItems.length > 0 ? (
-    order.cartItems.map((item) => (
-       <div
-                key={item._id}
-                className="flex items-center gap-4 rounded-xl border border-gray-100 bg-white p-4"
-              >
-                <AccountProductImage
-                  src={item.product.imageCover}
-                  alt={item.product.title}
-                  className="size-16 shrink-0 rounded-xl bg-gray-50 p-2"
-                />
+            {order.cartItems.length > 0 ? (
+              order.cartItems.map((item) => (
+                <div
+                  key={item._id}
+                  className="flex items-center gap-4 rounded-xl border border-gray-100 bg-white p-4"
+                >
+                  <AccountProductImage
+                    src={item.product.imageCover}
+                    alt={item.product.title}
+                    className="size-16 shrink-0 rounded-xl bg-gray-50 p-2"
+                  />
 
-                <div className="min-w-0 flex-1">
-                  <p className="truncate font-medium text-gray-900">
-                    {item.product.title}
-                  </p>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate font-medium text-gray-900">
+                      {item.product.title}
+                    </p>
 
-                  <p className="mt-1 text-sm text-gray-500">
-                    <span className="font-medium text-gray-700">
-                      {item.count}
-                    </span>{" "}
-                    × {currency(item.price)} EGP
-                  </p>
+                    <p className="mt-1 text-sm text-gray-500">
+                      <span className="font-medium text-gray-700">
+                        {item.count}
+                      </span>{" "}
+                      × {currency(item.price)} EGP
+                    </p>
+                  </div>
+
+                  <div className="shrink-0 text-right">
+                    <p className="text-lg font-bold text-gray-900">
+                      {currency(item.count * item.price)}
+                    </p>
+                    <p className="text-xs text-gray-400">EGP</p>
+                  </div>
                 </div>
-
-                <div className="shrink-0 text-right">
-                  <p className="text-lg font-bold text-gray-900">
-                    {currency(item.count * item.price)}
-                  </p>
-                  <p className="text-xs text-gray-400">EGP</p>
-                </div>
-              </div>
-    ))
-  ) : (
-    <p className="rounded-xl border border-dashed bg-white p-6 text-center text-sm text-gray-500">
-      No product details available for this order.
-    </p>
-  )}
-</div>
+              ))
+            ) : (
+              <p className="rounded-xl border border-dashed bg-white p-6 text-center text-sm text-gray-500">
+                No product details available for this order.
+              </p>
+            )}
+          </div>
         </div>
 
         {/* Address and Summary */}
