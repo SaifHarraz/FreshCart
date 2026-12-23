@@ -25,7 +25,7 @@ export default function Navbar({
   onSearch,
 }: NavbarProps) {
   const [isMobileSheetOpen, setIsMobileSheetOpen] = useState(false);
-  const {numOfCartItems, wishlistIds }=useCart()
+  const { numOfCartItems, wishlistIds } = useCart();
   const router = useRouter();
   const resolvedNavItems = navItems.map((item) => {
     if (item.href !== "/categories") return item;
@@ -50,7 +50,7 @@ export default function Navbar({
   //     })
   //   }
   //  }, [updateNumOfCartItems,sessionStatus])
-   // as a better solution u can initialize the value of the context using props assigned to the contextProvider
+  // as a better solution u can initialize the value of the context using props assigned to the contextProvider
   function handleSearch(query: string) {
     if (onSearch) {
       onSearch(query);
@@ -67,8 +67,8 @@ export default function Navbar({
   }
   return (
     <header className="sticky top-0 z-40 bg-white shadow-sm">
-      <div className="container mx-auto px-4">
-        <div className="flex h-16 items-center justify-between gap-4 lg:h-18 lg:gap-8">
+      <div className="container mx-auto px-3 sm:px-4">
+        <div className="flex h-16 min-w-0 items-center justify-between gap-2 sm:gap-3 lg:h-18 lg:gap-8">
           {/* Logo */}
           <BrandLogo variant="navbar" />
 
@@ -79,7 +79,7 @@ export default function Navbar({
           <NavigationLinks items={resolvedNavItems} />
 
           {/* Header actions */}
-          <div className="flex items-center gap-1 lg:gap-2">
+          <div className="flex shrink-0 items-center gap-0.5 sm:gap-1 lg:gap-2">
             {/* Support */}
             <Link
               href={supportHref}
@@ -133,7 +133,7 @@ export default function Navbar({
               type="button"
               aria-label="Open navigation"
               onClick={() => setIsMobileSheetOpen(true)}
-              className="lg:hidden cursor-pointer"
+              className="h-10 w-10 shrink-0 p-0 lg:hidden"
             >
               <Menu className="size-6" />
             </Button>

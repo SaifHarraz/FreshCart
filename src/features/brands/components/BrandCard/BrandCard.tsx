@@ -20,7 +20,7 @@ export default function BrandCard({ name, logo ,id}: BrandCardProps) {
         xl:h-72
       "
     >
-      <div className="relative size-34.25 shrink-0 overflow-hidden rounded-xl bg-gray-50 p-4 md:size-[106.67px] xl:size-48">
+      <div className="relative size-24 shrink-0 overflow-hidden rounded-xl bg-gray-50 p-3 sm:size-28 md:size-[106.67px] xl:size-48">
         <Image
           src={logo}
           alt={`${name} logo`}

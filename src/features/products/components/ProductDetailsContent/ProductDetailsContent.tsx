@@ -14,37 +14,45 @@ import { selectRelatedProducts } from "@/features/products/utils/related-product
 import type { ProductPageProps } from "@/features/products/types/product-page.types";
 
 export default async function ProductContent({ params }: ProductPageProps) {
- const { id } = await params;
+  const { id } = await params;
 
-const product = await getProductById(id);
+  const product = await getProductById(id);
 
-if (!product) {
-  notFound();
-}
+  if (!product) {
+    notFound();
+  }
 
-const [reviewsResponse, categoryProductsResponse] = await Promise.all([
-  getProductReviews(id),
-  getProducts({
-    category: product.category._id,
-  }),
-]);
+  const [reviewsResponse, categoryProductsResponse] = await Promise.all([
+    getProductReviews(id),
+    getProducts({
+      category: product.category._id,
+    }),
+  ]);
 
-const relatedProducts = selectRelatedProducts(
-  product,
-  categoryProductsResponse.data
-);
+  const relatedProducts = selectRelatedProducts(
+    product,
+    categoryProductsResponse.data,
+  );
   return (
     <>
       <div className="mb-4">
         <ProductBreadcrumb product={product} />
       </div>
 
-      <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-[376px_minmax(0,1fr)]">
-        <ProductGallery product={product} />
-        <ProductInfo product={product} />
+      <div className="grid min-w-0 w-full grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,376px)_minmax(0,1fr)] lg:gap-8">
+        <div className="w-full min-w-0">
+          <ProductGallery product={product} />
+        </div>
+        <div className="w-full min-w-0">
+          <ProductInfo product={product} />
+        </div>
       </div>
-      <ProductTabs product={product} reviewsResponse={reviewsResponse} />
-      <YouMayAlsoLike products={relatedProducts} />
+      <div className="w-full min-w-0">
+        <ProductTabs product={product} reviewsResponse={reviewsResponse} />
+      </div>
+      <div className="w-full min-w-0">
+        <YouMayAlsoLike products={relatedProducts} />
+      </div>
     </>
   );
 }

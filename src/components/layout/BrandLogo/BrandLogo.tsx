@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 import Link from "next/link";
 
@@ -24,7 +23,11 @@ export default function BrandLogo({
         src={logo}
         alt="FreshCart"
         priority
-        className="h-auto w-40"
+        className={
+          isFooter
+            ? "h-auto w-40"
+            : "h-auto w-24 min-[360px]:w-28 sm:w-32 lg:w-40"
+        }
       />
     </Link>
   );

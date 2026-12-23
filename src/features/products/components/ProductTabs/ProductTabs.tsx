@@ -8,12 +8,7 @@ import {
   Star,
   Truck,
 } from "lucide-react";
-import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "@/components/ui/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 import type { ProductTabsProps } from "@/features/products/types/product-tabs.types";
 
@@ -33,18 +28,24 @@ function RatingStars({ rating }: { rating: number }) {
       {Array.from({ length: 5 }).map((_, index) => {
         const fillPercentage = Math.min(
           100,
-          Math.max(0, (safeRating - index) * 100)
+          Math.max(0, (safeRating - index) * 100),
         );
 
         return (
           <span key={index} className="relative inline-flex">
-            <Star className="size-4 fill-current text-gray-200" strokeWidth={0} />
+            <Star
+              className="size-4 fill-current text-gray-200"
+              strokeWidth={0}
+            />
 
             <span
               className="absolute inset-0 overflow-hidden"
               style={{ width: `${fillPercentage}%` }}
             >
-              <Star className="size-4 max-w-none fill-current text-[#FACC15]" strokeWidth={0} />
+              <Star
+                className="size-4 max-w-none fill-current text-[#FACC15]"
+                strokeWidth={0}
+              />
             </span>
           </span>
         );
@@ -52,7 +53,6 @@ function RatingStars({ rating }: { rating: number }) {
     </div>
   );
 }
-
 
 function ReviewCard({
   review,
@@ -106,7 +106,6 @@ function ReviewCard({
   );
 }
 
-
 function ProductDetails({ product }: Pick<ProductTabsProps, "product">) {
   const information: [string, string][] = [
     ["Category", product.category.name],
@@ -146,10 +145,11 @@ function ProductDetails({ product }: Pick<ProductTabsProps, "product">) {
             {information.map(([label, value]) => (
               <div
                 key={label}
-                className="flex items-start justify-between gap-4 text-sm leading-5"
+                className="flex min-w-0 items-start justify-between gap-3 text-sm leading-5"
               >
                 <dt className="shrink-0 text-gray-500">{label}</dt>
-                <dd className="text-right font-medium text-gray-900">
+
+                <dd className="min-w-0 max-w-full break-words [overflow-wrap:anywhere] text-right font-medium text-gray-900">
                   {value}
                 </dd>
               </div>
@@ -179,15 +179,9 @@ function ProductDetails({ product }: Pick<ProductTabsProps, "product">) {
   );
 }
 
-
-
-function ReviewsContent({
-  product,
-  reviewsResponse,
-}: ProductTabsProps) {
+function ReviewsContent({ product, reviewsResponse }: ProductTabsProps) {
   const hasRatings =
-    product.ratingsQuantity > 0 &&
-    Number.isFinite(product.ratingsAverage);
+    product.ratingsQuantity > 0 && Number.isFinite(product.ratingsAverage);
 
   const rating = hasRatings
     ? Math.min(5, Math.max(0, product.ratingsAverage))
@@ -209,9 +203,7 @@ function ReviewsContent({
                   <span className="text-5xl font-semibold tracking-tight text-gray-900">
                     {rating.toFixed(1)}
                   </span>
-                  <span className="mb-1 text-sm text-[#8A929E]">
-                    out of 5
-                  </span>
+                  <span className="mb-1 text-sm text-[#8A929E]">out of 5</span>
                 </div>
 
                 <div className="mt-3">
@@ -219,9 +211,7 @@ function ReviewsContent({
                 </div>
               </>
             ) : (
-              <p className="mt-3 text-sm text-[#98A2B3]">
-                No ratings yet
-              </p>
+              <p className="mt-3 text-sm text-[#98A2B3]">No ratings yet</p>
             )}
           </div>
 
@@ -270,9 +260,7 @@ function ReviewsContent({
               <Star className="size-5 fill-current" />
             </div>
 
-            <h4 className="mt-4 font-semibold text-gray-900">
-              No reviews yet
-            </h4>
+            <h4 className="mt-4 font-semibold text-gray-900">No reviews yet</h4>
 
             <p className="mt-1 max-w-xs text-sm leading-6 text-gray-500">
               There are no customer reviews for this product yet.
@@ -283,8 +271,6 @@ function ReviewsContent({
     </div>
   );
 }
-
-
 
 function ShippingContent() {
   const items = [
@@ -344,26 +330,26 @@ export default function ProductTabs({
   reviewsResponse,
 }: ProductTabsProps) {
   return (
-    <section className="mt-14 w-full">
+    <section className="mt-14 w-full min-w-0">
       <div className="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-[0px_1px_3px_0px_rgba(0,0,0,0.1),0px_1px_2px_-1px_rgba(0,0,0,0.1)]">
         <Tabs defaultValue="details" className="w-full gap-0">
           <TabsList
             variant="line"
             className="flex h-18.25 w-full justify-start gap-0 overflow-x-auto rounded-none border-b border-gray-200 bg-white p-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:h-14.5"
           >
-            <TabsTrigger
-              value="details"
-              className={productTabTriggerClassName}
-            >
-              <Package className="size-4.5 shrink-0 fill-current" strokeWidth={1.8} />
+            <TabsTrigger value="details" className={productTabTriggerClassName}>
+              <Package
+                className="size-4.5 shrink-0 fill-current"
+                strokeWidth={1.8}
+              />
               <span>Product Details</span>
             </TabsTrigger>
 
-            <TabsTrigger
-              value="reviews"
-              className={productTabTriggerClassName}
-            >
-              <Star className="size-4.5 shrink-0 fill-current" strokeWidth={1.8} />
+            <TabsTrigger value="reviews" className={productTabTriggerClassName}>
+              <Star
+                className="size-4.5 shrink-0 fill-current"
+                strokeWidth={1.8}
+              />
               <span>Reviews ({reviewsResponse.results})</span>
             </TabsTrigger>
 
@@ -371,7 +357,10 @@ export default function ProductTabs({
               value="shipping"
               className={productTabTriggerClassName}
             >
-              <Truck className="size-4.5 shrink-0 fill-current" strokeWidth={1.8} />
+              <Truck
+                className="size-4.5 shrink-0 fill-current"
+                strokeWidth={1.8}
+              />
               <span>Shipping & Returns</span>
             </TabsTrigger>
           </TabsList>
