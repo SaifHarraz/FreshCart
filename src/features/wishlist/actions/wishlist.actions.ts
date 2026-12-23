@@ -1,11 +1,14 @@
 "use server";
 
 import { getApiToken } from "@/lib/server-utils/get-api-token";
-
+import type {
+  WishlistResponse,
+  WishlistMutationResponse,
+} from "@/features/wishlist/types/wishlist.types";
 const WISHLIST_API_URL =
   "https://ecommerce.routemisr.com/api/v1/wishlist";
 
-export async function getWishlist() {
+export async function getWishlist(): Promise<WishlistResponse | null> {
   const token = await getApiToken();
 
   if (!token) return null;
@@ -28,12 +31,14 @@ async function updateWishlist(
   url: string,
   method: string,
   body?: object,
-) {
+): Promise<WishlistMutationResponse>  {
   const token = await getApiToken();
 
   if (!token) {
-    throw new Error("No API token found. Please connect your store account.");
-  }
+  throw new Error(
+    "Your account is not connected to the store API. Please sign in with your store account.",
+  );
+}
 
   const response = await fetch(url, {
     method,

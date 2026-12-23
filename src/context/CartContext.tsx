@@ -10,6 +10,7 @@ import {
 } from "react";
 import { useSession } from "next-auth/react";
 import { toast } from "@/components/ui/toast";
+
 import {
   addToCart,
   clearCart as clearCartAction,
@@ -17,6 +18,7 @@ import {
   removeFromCart,
   updateProductQuantity,
 } from "@/features/cart/actions/cart.action";
+
 import {
   addWishlistProduct,
   getWishlist,
@@ -38,184 +40,224 @@ type CartContextValue = {
 
 const CartContext = createContext<CartContextValue | null>(null);
 
-export default function CartProvider({ children }: { children: ReactNode }) {
+export default function CartProvider({
+  children,
+}: {
+  children: ReactNode;
+}) {
   const { status } = useSession();
+
   const [cartId, setCartId] = useState("");
   const [numOfCartItems, setNumOfCartItems] = useState(0);
   const [cartItemsIDs, setCartItemsIDs] = useState<string[]>([]);
   const [wishlistIds, setWishlistIds] = useState<string[]>([]);
 
-  const updateCartState = useCallback((cart: Awaited<ReturnType<typeof getCartUser>>) => {
-  setCartId(cart?.cartId ?? "");
-  setNumOfCartItems(cart?.numOfCartItems ?? 0);
+  const updateCartState = useCallback(
+    (cart: Awaited<ReturnType<typeof getCartUser>>) => {
+      setCartId(cart?.cartId ?? "");
+      setNumOfCartItems(cart?.numOfCartItems ?? 0);
 
-  setCartItemsIDs(
-    cart?.data.products.map((item) => item.product._id) ?? [],
+      setCartItemsIDs(
+        cart?.data.products.map((item) => item.product._id) ?? [],
+      );
+    },
+    [],
   );
-}, []);
 
-  const refreshCart = useCallback(async (): Promise<void> => {
-    try {
-      updateCartState(await getCartUser());
-    } catch (error) {
+  function requireAuthentication(action: "cart" | "wishlist") {
+    if (status === "authenticated") return true;
+
+    if (status === "unauthenticated") {
       toast.add({
-        title: "Cart refresh failed",
-        description: error instanceof Error ? error.message : "Unable to refresh cart.",
-        type: "error",
+        title: "Login required",
+        description:
+          action === "cart"
+            ? "Please sign in before adding products to your cart."
+            : "Please sign in before managing your wishlist.",
+        type: "warning",
       });
     }
-  }, [updateCartState]);
 
+    return false;
+  }
+
+  function showOperationError(title: string, error: unknown) {
+    toast.add({
+      title,
+      description:
+        error instanceof Error ? error.message : "Please try again.",
+      type: "error",
+    });
+  }
+
+  // Load cart and wishlist when the user is authenticated.
   useEffect(() => {
-    if (status !== "authenticated") {
-      return;
-    }
+    if (status !== "authenticated") return;
 
     getCartUser()
       .then(updateCartState)
       .catch((error: unknown) => {
-        toast.add({
-          title: "Cart error",
-          description: error instanceof Error ? error.message : "Unable to load cart.",
-          type: "error",
-        });
+        showOperationError("Cart error", error);
       });
 
     getWishlist()
-  .then((wishlist) => {
-    setWishlistIds(wishlist?.data.map((product) => product._id) ?? []);
-  })
-  .catch((error) => {
-    toast.add({
-      title: "Wishlist error",
-      description: error instanceof Error ? error.message : "Unable to load wishlist.",
-      type: "error",
-    });
-  });
+      .then((wishlist) => {
+        setWishlistIds(
+          wishlist?.data.map((product) => product._id) ?? [],
+        );
+      })
+      .catch((error: unknown) => {
+        showOperationError("Wishlist error", error);
+      });
   }, [status, updateCartState]);
+
+  // Refresh cart when the user returns to the application.
+  const refreshCart = useCallback(async (): Promise<void> => {
+    try {
+      const cart = await getCartUser();
+      updateCartState(cart);
+    } catch (error) {
+      showOperationError("Cart refresh failed", error);
+    }
+  }, [updateCartState]);
 
   useEffect(() => {
     if (status !== "authenticated") return;
 
     const refreshWhenVisible = () => {
-      if (document.visibilityState === "visible") void refreshCart();
+      if (document.visibilityState === "visible") {
+        void refreshCart();
+      }
     };
+
     window.addEventListener("focus", refreshWhenVisible);
     document.addEventListener("visibilitychange", refreshWhenVisible);
+
     return () => {
       window.removeEventListener("focus", refreshWhenVisible);
-      document.removeEventListener("visibilitychange", refreshWhenVisible);
+      document.removeEventListener(
+        "visibilitychange",
+        refreshWhenVisible,
+      );
     };
   }, [status, refreshCart]);
-function requireAuthentication(action: "cart" | "wishlist") {
-  if (status === "authenticated") return true;
 
-  if (status === "unauthenticated") {
-    toast.add({
-      title: "Login required",
-      description:
-        action === "cart"
-          ? "Please sign in before adding products to your cart."
-          : "Please sign in before managing your wishlist.",
-      type: "warning",
-    });
-  }
+  // Add product to cart.
+  async function addProductToCart(
+    productId: string,
+  ): Promise<boolean> {
+    if (!requireAuthentication("cart")) return false;
 
-  return false;
-}
-  async function addProductToCart(productId: string): Promise<boolean> {
-      if (!requireAuthentication("cart")) return false;
     try {
       const cart = await addToCart(productId);
+
       updateCartState(cart);
-      toast.add({ title: "Added to cart", description: cart.message, type: "success" });
+
+      toast.add({
+        title: "Added to cart",
+        description: cart.message,
+        type: "success",
+      });
+
       return true;
     } catch (error) {
-      toast.add({
-        title: "Could not add to cart",
-        description: error instanceof Error ? error.message : "Please try again.",
-        type: "error",
-      });
+      showOperationError("Could not add to cart", error);
       return false;
     }
   }
 
-  async function removeProductFromCart(productId: string): Promise<boolean> {
+  // Remove product from cart.
+  async function removeProductFromCart(
+    productId: string,
+  ): Promise<boolean> {
     try {
       const cart = await removeFromCart(productId);
+
       updateCartState(cart);
-      toast.add({ title: "Removed from cart", type: "success" });
+
+      toast.add({
+        title: "Removed from cart",
+        type: "success",
+      });
+
       return true;
     } catch (error) {
-      toast.add({
-        title: "Could not remove product",
-        description: error instanceof Error ? error.message : "Please try again.",
-        type: "error",
-      });
+      showOperationError("Could not remove product", error);
       return false;
     }
   }
 
-  async function setProductQuantity(productId: string, count: number): Promise<boolean> {
-    if (count <= 0) return removeProductFromCart(productId);
-
+  // Update product quantity.
+  async function setProductQuantity(
+    productId: string,
+    count: number,
+  ): Promise<boolean> {
     try {
       const cart = await updateProductQuantity(productId, count);
+
       updateCartState(cart);
+
       return true;
     } catch (error) {
-      toast.add({
-        title: "Could not update quantity",
-        description: error instanceof Error ? error.message : "Please try again.",
-        type: "error",
-      });
+      showOperationError("Could not update quantity", error);
       return false;
     }
   }
 
+  // Clear cart.
   async function clearCart(): Promise<boolean> {
     try {
       const cart = await clearCartAction();
+
       updateCartState(cart);
-      toast.add({ title: "Cart cleared", type: "success" });
+
+      toast.add({
+        title: "Cart cleared",
+        type: "success",
+      });
+
       return true;
     } catch (error) {
-      toast.add({
-        title: "Could not clear cart",
-        description: error instanceof Error ? error.message : "Please try again.",
-        type: "error",
-      });
+      showOperationError("Could not clear cart", error);
       return false;
     }
   }
 
-  async function toggleWishlist(productId: string): Promise<boolean> {
-      if (!requireAuthentication("wishlist")) return false;
+  // Add or remove product from wishlist.
+  async function toggleWishlist(
+    productId: string,
+  ): Promise<boolean> {
+    if (!requireAuthentication("wishlist")) return false;
+
     try {
       const isSaved = wishlistIds.includes(productId);
+
       const result = isSaved
         ? await removeWishlistProduct(productId)
         : await addWishlistProduct(productId);
 
       setWishlistIds(result.data);
-      toast.add({ title: result.message, type: "success" });
+
+      toast.add({
+        title: result.message,
+        type: "success",
+      });
+
       return true;
     } catch (error) {
-      toast.add({
-        title: "Wishlist update failed",
-        description: error instanceof Error ? error.message : "Please try again.",
-        type: "error",
-      });
+      showOperationError("Wishlist update failed", error);
       return false;
     }
   }
 
   const isAuthenticated = status === "authenticated";
+
   const value: CartContextValue = {
     cartId: isAuthenticated ? cartId : "",
     numOfCartItems: isAuthenticated ? numOfCartItems : 0,
     cartItemsIDs: isAuthenticated ? cartItemsIDs : [],
     wishlistIds: isAuthenticated ? wishlistIds : [],
+
     addProductToCart,
     removeProductFromCart,
     setProductQuantity,
@@ -224,11 +266,19 @@ function requireAuthentication(action: "cart" | "wishlist") {
     toggleWishlist,
   };
 
-  return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
+  return (
+    <CartContext.Provider value={value}>
+      {children}
+    </CartContext.Provider>
+  );
 }
 
 export function useCart() {
   const value = useContext(CartContext);
-  if (!value) throw new Error("useCart must be used within CartProvider");
+
+  if (!value) {
+    throw new Error("useCart must be used within CartProvider");
+  }
+
   return value;
 }

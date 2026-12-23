@@ -22,8 +22,9 @@ export default function WishlistPageView({ products,apiTokenAvailable }: Wishlis
   if (apiTokenAvailable) return;
 
   toast.add({
-    title: "API token not found",
-    description: "Your account is not connected to the store API yet.",
+    title: "Store account required",
+    description:
+      "Your account is not connected to the store API. Please sign in with your store account.",
     type: "warning",
   });
 }, [apiTokenAvailable]);

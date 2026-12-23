@@ -53,14 +53,15 @@ export default function CartPageView({
   const shipping = subtotal >= 500 ? 0 : 50;
   const shippingProgress = Math.min((subtotal / 500) * 100, 100);
   useEffect(() => {
-    if (apiTokenAvailable) return;
+  if (apiTokenAvailable) return;
 
-    toast.add({
-      title: "API token not found",
-      description: "Your account is not connected to the store API yet.",
-      type: "warning",
-    });
-  }, [apiTokenAvailable]);
+  toast.add({
+    title: "Store account required",
+    description:
+      "Your account is not connected to the store API. Please sign in with your store account.",
+    type: "warning",
+  });
+}, [apiTokenAvailable]);
   return (
     <div className="bg-gray-50/70">
       <div className="mx-auto w-full max-w-screen-2xl px-4 py-7 md:py-8">

@@ -1,10 +1,10 @@
 "use server";
 
 import { getApiToken } from "@/lib/server-utils/get-api-token";
-
+import type { CartResponse } from "@/features/cart/types/cart.types";
 const CART_API_URL = "https://ecommerce.routemisr.com/api/v2/cart";
 
-export async function getCartUser() {
+export async function getCartUser(): Promise<CartResponse | null> {
   const token = await getApiToken();
 
   if (!token) return null;
@@ -27,12 +27,14 @@ async function updateCart(
   url: string,
   method: string,
   body?: object,
-) {
+):Promise<CartResponse>  {
   const token = await getApiToken();
 
   if (!token) {
-    throw new Error("No API token found. Please connect your store account.");
-  }
+  throw new Error(
+    "Your account is not connected to the store API. Please sign in with your store account.",
+  );
+}
 
   const response = await fetch(url, {
     method,
