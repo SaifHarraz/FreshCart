@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -40,6 +41,30 @@ type CartContextValue = {
 
 const CartContext = createContext<CartContextValue | null>(null);
 
+function showOperationError(title: string, error: unknown) {
+  toast.add({
+    title,
+    description:
+      error instanceof Error ? error.message : "Please try again.",
+    type: "error",
+  });
+}
+
+function showMutationError(
+  error: { error: string; code?: "NO_API_TOKEN" },
+  fallbackTitle: string,
+) {
+  const missingToken = error.code === "NO_API_TOKEN";
+
+  toast.add({
+    title: missingToken ? "No API token found" : fallbackTitle,
+    description: missingToken
+      ? "Please sign in with your store account to use this feature."
+      : error.error,
+    type: missingToken ? "warning" : "error",
+  });
+}
+
 export default function CartProvider({
   children,
 }: {
@@ -56,7 +81,6 @@ export default function CartProvider({
     (cart: Awaited<ReturnType<typeof getCartUser>>) => {
       setCartId(cart?.cartId ?? "");
       setNumOfCartItems(cart?.numOfCartItems ?? 0);
-
       setCartItemsIDs(
         cart?.data.products.map((item) => item.product._id) ?? [],
       );
@@ -81,16 +105,7 @@ export default function CartProvider({
     return false;
   }
 
-  function showOperationError(title: string, error: unknown) {
-    toast.add({
-      title,
-      description:
-        error instanceof Error ? error.message : "Please try again.",
-      type: "error",
-    });
-  }
-
-  // Load cart and wishlist when the user is authenticated.
+  // Load cart and wishlist.
   useEffect(() => {
     if (status !== "authenticated") return;
 
@@ -111,7 +126,7 @@ export default function CartProvider({
       });
   }, [status, updateCartState]);
 
-  // Refresh cart when the user returns to the application.
+  // Refresh cart when returning to the application.
   const refreshCart = useCallback(async (): Promise<void> => {
     try {
       const cart = await getCartUser();
@@ -151,6 +166,11 @@ export default function CartProvider({
     try {
       const cart = await addToCart(productId);
 
+      if ("error" in cart) {
+        showMutationError(cart, "Could not add to cart");
+        return false;
+      }
+
       updateCartState(cart);
 
       toast.add({
@@ -172,6 +192,11 @@ export default function CartProvider({
   ): Promise<boolean> {
     try {
       const cart = await removeFromCart(productId);
+
+      if ("error" in cart) {
+        showMutationError(cart, "Could not remove product");
+        return false;
+      }
 
       updateCartState(cart);
 
@@ -195,8 +220,12 @@ export default function CartProvider({
     try {
       const cart = await updateProductQuantity(productId, count);
 
-      updateCartState(cart);
+      if ("error" in cart) {
+        showMutationError(cart, "Could not update quantity");
+        return false;
+      }
 
+      updateCartState(cart);
       return true;
     } catch (error) {
       showOperationError("Could not update quantity", error);
@@ -208,6 +237,11 @@ export default function CartProvider({
   async function clearCart(): Promise<boolean> {
     try {
       const cart = await clearCartAction();
+
+      if ("error" in cart) {
+        showMutationError(cart, "Could not clear cart");
+        return false;
+      }
 
       updateCartState(cart);
 
@@ -223,7 +257,7 @@ export default function CartProvider({
     }
   }
 
-  // Add or remove product from wishlist.
+  // Toggle wishlist product.
   async function toggleWishlist(
     productId: string,
   ): Promise<boolean> {
@@ -235,6 +269,11 @@ export default function CartProvider({
       const result = isSaved
         ? await removeWishlistProduct(productId)
         : await addWishlistProduct(productId);
+
+      if ("error" in result) {
+        showMutationError(result, "Wishlist update failed");
+        return false;
+      }
 
       setWishlistIds(result.data);
 
@@ -257,7 +296,6 @@ export default function CartProvider({
     numOfCartItems: isAuthenticated ? numOfCartItems : 0,
     cartItemsIDs: isAuthenticated ? cartItemsIDs : [],
     wishlistIds: isAuthenticated ? wishlistIds : [],
-
     addProductToCart,
     removeProductFromCart,
     setProductQuantity,

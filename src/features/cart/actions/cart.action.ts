@@ -2,7 +2,15 @@
 
 import { getApiToken } from "@/lib/server-utils/get-api-token";
 import type { CartResponse } from "@/features/cart/types/cart.types";
+
 const CART_API_URL = "https://ecommerce.routemisr.com/api/v2/cart";
+
+type CartActionError = {
+  error: string;
+  code?: "NO_API_TOKEN";
+};
+
+export type CartMutationResult = CartResponse | CartActionError;
 
 export async function getCartUser(): Promise<CartResponse | null> {
   const token = await getApiToken();
@@ -27,32 +35,41 @@ async function updateCart(
   url: string,
   method: string,
   body?: object,
-):Promise<CartResponse>  {
-  const token = await getApiToken();
+): Promise<CartMutationResult> {
+  try {
+    const token = await getApiToken();
 
-  if (!token) {
-  throw new Error(
-    "Your account is not connected to the store API. Please sign in with your store account.",
-  );
-}
+    if (!token) {
+      return {
+        code: "NO_API_TOKEN",
+        error: "Your account is not connected to the store API.",
+      };
+    }
 
-  const response = await fetch(url, {
-    method,
-    headers: {
-      token,
-      "Content-Type": "application/json",
-    },
-    body: body !== undefined ? JSON.stringify(body) : undefined,
-    cache: "no-store",
-  });
+    const response = await fetch(url, {
+      method,
+      headers: {
+        token,
+        "Content-Type": "application/json",
+      },
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+      cache: "no-store",
+    });
 
-  const data = await response.json();
+    const data = await response.json();
 
-  if (!response.ok || data.status !== "success") {
-    throw new Error(data.message || "Cart request failed.");
+    if (!response.ok || data.status !== "success") {
+      return {
+        error: data.message || "Cart request failed.",
+      };
+    }
+
+    return data;
+  } catch {
+    return {
+      error: "Something went wrong. Please try again.",
+    };
   }
-
-  return data;
 }
 
 export async function addToCart(productId: string) {
